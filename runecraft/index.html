@@ -12,25 +12,29 @@
     -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%; }
   html.touch, html.touch body { touch-action: none; position: fixed; inset: 0; }
   #unity-canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; background: #0b0d15; outline: none; touch-action: none; }
-  #loader { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
-    background: radial-gradient(ellipse at 50% 42%, #1c2236 0%, #0b0d15 62%, #050609 100%);
-    color: #e9e3d3; font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "SimSun", serif; transition: opacity .6s ease; z-index: 10; }
+  @font-face { font-family: "RCComic"; src: url("loader.woff2") format("woff2"); font-display: swap; }
+  #loader { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end;
+    background: #16121c url("loading.jpg") center / cover no-repeat;
+    color: #16121c; font-family: "RCComic", "PingFang SC", "Microsoft YaHei", sans-serif; transition: opacity .6s ease; z-index: 10; }
+  #loader::before { content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(circle, rgba(22,18,28,.22) 1.2px, transparent 1.6px) 0 0 / 7px 7px, linear-gradient(0deg, rgba(22,18,28,.55), transparent 55%); }
   #loader.done { opacity: 0; pointer-events: none; }
-  .frame { position: relative; padding: 44px 64px 38px; border: 1px solid rgba(232,194,106,.55); box-shadow: inset 0 0 0 4px rgba(7,8,13,.9), inset 0 0 0 5px rgba(232,194,106,.25), 0 0 60px rgba(0,0,0,.6);
-    background: linear-gradient(180deg, rgba(36,30,20,.35), rgba(10,11,18,.2)); text-align: center; min-width: 300px; }
-  .frame::before, .frame::after { content: ""; position: absolute; width: 14px; height: 14px; border: 2px solid #e8c26a; }
-  .frame::before { top: -7px; left: -7px; border-right: 0; border-bottom: 0; }
-  .frame::after { bottom: -7px; right: -7px; border-left: 0; border-top: 0; }
-  h1 { margin: 0; font-size: 56px; letter-spacing: .12em; color: #e8c26a; font-weight: 900; text-shadow: 0 0 18px rgba(245,166,35,.35), 0 2px 0 #000; }
-  .en { margin-top: 6px; font: 600 13px/1 "Segoe UI", Arial, sans-serif; letter-spacing: .5em; color: #a99a78; }
-  .bar { margin: 30px auto 0; width: 320px; height: 8px; background: #141824; border: 1px solid rgba(232,194,106,.4); position: relative; overflow: hidden; }
-  .fill { position: absolute; left: 0; top: 0; bottom: 0; width: 0%; background: linear-gradient(90deg, #8a6a2a, #e8c26a 70%, #fff1c4); box-shadow: 0 0 12px #f5a623; transition: width .2s ease; }
-  .keys { margin-top: 26px; font: 14px/1.6 "Microsoft YaHei", "PingFang SC", sans-serif; color: #9aa0b2; letter-spacing: .04em; }
-  .keys b { color: #e9e3d3; font-weight: 600; }
+  /* 漫画说明框：纸色底 + 粗墨框 + 右下硬投影，略微倾斜 */
+  .frame { position: relative; margin: 0 0 7vh 6vw; padding: 26px 34px 24px; background: #f3ead6; border: 4px solid #16121c;
+    box-shadow: 9px 9px 0 #16121c; transform: rotate(-1.2deg); text-align: left; min-width: 300px; }
+  h1 { margin: 0; font-size: 64px; line-height: 1; letter-spacing: .06em; color: #f7cc4d; font-weight: 400;
+    -webkit-text-stroke: 3px #16121c; paint-order: stroke fill; text-shadow: 4px 4px 0 #16121c; }
+  .en { display: inline-block; margin-top: 12px; padding: 5px 10px; font: 700 13px/1 "Segoe UI", Arial, sans-serif; letter-spacing: .4em;
+    color: #16121c; background: #f7cc4d; border: 2px solid #16121c; transform: rotate(1deg); }
+  .bar { margin: 22px 0 0; width: 340px; height: 14px; background: #f3ead6; border: 3px solid #16121c; position: relative; overflow: hidden; }
+  .fill { position: absolute; left: 0; top: 0; bottom: 0; width: 0%; transition: width .2s ease;
+    background: repeating-linear-gradient(-45deg, #c8322a 0 6px, #e0503c 6px 12px); border-right: 3px solid #16121c; }
+  .keys { margin-top: 16px; font: 15px/1.6 "RCComic", "PingFang SC", "Microsoft YaHei", sans-serif; color: #3a3240; letter-spacing: .03em; }
+  .keys b { color: #c8322a; font-weight: 400; }
   html.touch .keys { display: none; }
-  #err { margin-top: 16px; font: 13px/1.5 sans-serif; color: #ff8a7a; max-width: 420px; display: none; }
-  @media (max-width: 600px) { h1 { font-size: 40px; } .frame { padding: 32px 24px; } .bar { width: 240px; } .keys { font-size: 12px; } }
-  @media (max-height: 430px) { h1 { font-size: 40px; } .frame { padding: 26px 40px 24px; } .bar { margin-top: 20px; } }
+  #err { margin-top: 16px; font: 13px/1.5 sans-serif; color: #c8322a; max-width: 420px; display: none; }
+  @media (max-width: 600px) { h1 { font-size: 44px; } .frame { padding: 22px 20px; margin: 0 16px 6vh; } .bar { width: 240px; } .keys { font-size: 12px; } }
+  @media (max-height: 430px) { h1 { font-size: 42px; } .frame { padding: 16px 24px 16px; margin-bottom: 5vh; } .bar { margin-top: 14px; } }
 
   /* ---- 触屏虚拟按键（只在触屏设备、局内显示） ---- */
   #tc { position: fixed; inset: 0; z-index: 5; pointer-events: none; display: none; }
@@ -38,20 +42,19 @@
   #tc .zone { position: absolute; left: 0; bottom: 0; width: 50%; height: 74%; pointer-events: auto; touch-action: none; }
   .stick { position: absolute; left: calc(env(safe-area-inset-left, 0px) + 26px); bottom: calc(env(safe-area-inset-bottom, 0px) + 24px);
     width: 124px; height: 124px; border-radius: 50%; pointer-events: none;
-    background: radial-gradient(circle, rgba(10,12,20,.18) 0%, rgba(10,12,20,.42) 70%); border: 1.5px solid rgba(232,194,106,.38);
-    box-shadow: inset 0 0 18px rgba(0,0,0,.35); opacity: .55; transition: opacity .15s; }
+    background: radial-gradient(circle, rgba(22,18,28,.10) 1.4px, transparent 1.8px) 0 0 / 8px 8px, rgba(22,18,28,.28); border: 3px solid rgba(243,234,214,.55);
+    box-shadow: 4px 4px 0 rgba(22,18,28,.55); opacity: .6; transition: opacity .15s; }
   .stick.on { opacity: 1; }
   .knob { position: absolute; left: 50%; top: 50%; width: 54px; height: 54px; margin: -27px 0 0 -27px; border-radius: 50%;
-    background: radial-gradient(circle at 40% 35%, rgba(255,241,196,.55), rgba(232,194,106,.32) 60%, rgba(138,106,42,.35));
-    border: 1.5px solid rgba(255,236,180,.6); box-shadow: 0 2px 8px rgba(0,0,0,.4); }
-  .stick.on .knob { background: radial-gradient(circle at 40% 35%, rgba(255,246,214,.8), rgba(232,194,106,.55) 60%, rgba(138,106,42,.5)); }
+    background: rgba(243,234,214,.82); border: 3px solid #16121c; box-shadow: 3px 3px 0 #16121c; }
+  .stick.on .knob { background: #f7cc4d; }
   .tb { position: absolute; border-radius: 50%; pointer-events: auto; touch-action: none; display: flex; align-items: center; justify-content: center;
-    background: rgba(10,12,20,.42); border: 1.5px solid rgba(232,194,106,.42); color: rgba(240,230,205,.92);
-    box-shadow: inset 0 0 14px rgba(0,0,0,.35); transition: transform .08s ease, background .08s ease, opacity .2s ease; }
+    background: rgba(243,234,214,.78); border: 3px solid #16121c; color: #16121c;
+    box-shadow: 4px 4px 0 rgba(22,18,28,.75); transition: transform .08s ease, background .08s ease, opacity .2s ease; }
   .tb svg { width: 50%; height: 50%; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
-  .tb.on { transform: scale(.88); background: rgba(232,194,106,.34); border-color: rgba(255,240,200,.9); color: #fff; }
+  .tb.on { transform: scale(.88); background: #f7cc4d; color: #c8322a; box-shadow: 1px 1px 0 rgba(22,18,28,.75); }
   .tb .ring { position: absolute; inset: -4px; border-radius: 50%; pointer-events: none;
-    background: conic-gradient(var(--c, #e8c26a) calc(var(--p, 0) * 360deg), rgba(255,255,255,.08) 0);
+    background: conic-gradient(var(--c, #c8322a) calc(var(--p, 0) * 360deg), rgba(22,18,28,.15) 0);
     -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 3px));
             mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 3px)); }
   /* 右下按键簇：攻击居中，冲刺在左，交互左上，大招在上 */
@@ -59,7 +62,7 @@
   #b-fire { left: 0; top: 0; width: 96px; height: 96px; border-width: 2px; }
   #b-fire svg { width: 46%; height: 46%; }
   #b-fire .dir { position: absolute; inset: 6px; border-radius: 50%; pointer-events: none; opacity: 0; transition: opacity .1s;
-    background: conic-gradient(from calc(var(--a, 0) * 1deg - 22deg), rgba(255,236,180,.55) 0 44deg, transparent 44deg);
+    background: conic-gradient(from calc(var(--a, 0) * 1deg - 22deg), rgba(200,50,42,.45) 0 44deg, transparent 44deg);
     -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 7px), #000 calc(100% - 6px));
             mask: radial-gradient(farthest-side, transparent calc(100% - 7px), #000 calc(100% - 6px)); }
   #b-fire.aim .dir { opacity: 1; }
@@ -76,9 +79,9 @@
   /* 竖屏提示（不强制） */
   #rot { position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom, 0px) + 232px); z-index: 20; transform: translateX(-50%);
     display: none; align-items: center; gap: 8px; padding: 8px 14px 8px 10px; border-radius: 999px; white-space: nowrap;
-    background: rgba(8,10,16,.82); border: 1px solid rgba(232,194,106,.5); color: #efe6cf;
+    background: #f3ead6; border: 3px solid #16121c; color: #16121c; box-shadow: 4px 4px 0 #16121c;
     font: 14px/1 "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif; letter-spacing: .04em; transition: opacity .5s ease; }
-  #rot svg { width: 22px; height: 22px; fill: none; stroke: #e8c26a; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  #rot svg { width: 22px; height: 22px; fill: none; stroke: #c8322a; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
   html.touch.portrait #rot { display: flex; }
   #rot.gone { opacity: 0; pointer-events: none; }
 </style>

@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>雨过天青 · 宋韵汝釉茶器六件套 — 霁云造物</title>
+<meta name="description" content="霁云造物「雨过天青」汝釉茶器六件套产品页：可 360° 赏玩的三维执壶、三种釉色切换、六件器型规格与限量选配。演示作品，品牌与产品均为虚构。">
+<meta name="theme-color" content="#141818">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='1' y='1' width='14' height='14' rx='1' fill='%23B5463A'/%3E%3Ctext x='8' y='12' font-size='10' text-anchor='middle' fill='%23F4F1EA' font-family='serif'%3E霁%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+<script>(function(){var d=document.documentElement,r=matchMedia('(prefers-reduced-motion: reduce)').matches,m=matchMedia('(pointer: coarse)').matches||innerWidth<861,c=navigator.hardwareConcurrency||8,g=navigator.deviceMemory||8,w=false;try{w=!!document.createElement('canvas').getContext('webgl2')}catch(e){}d.dataset.tier=(!w||r)?'low':m?((c<=4||g<=3)?'low':'mid'):'high';})();</script>
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js" } }</script>
+</head>
+<body>
+<!-- 预加载幕布 -->
+<div class="preloader" id="preloader" aria-hidden="true">
+  <div class="pre-inner">
+    <svg class="seal" viewBox="0 0 40 40"><rect x="2" y="2" width="36" height="36" rx="2"/><text x="20" y="28" text-anchor="middle">霁</text></svg>
+    <div class="pre-count"><span id="preCount">00</span><i>/ 100</i></div>
+    <p class="pre-line">霁云造物 · 秋季窑口 No.01</p>
+  </div>
+</div>
+<!-- 页面过渡幕 -->
+<canvas class="ink-bg" id="inkBg" aria-hidden="true"></canvas>
+<canvas class="ink-fx" id="inkFx" aria-hidden="true"></canvas>
+<div class="transition" id="transition" aria-hidden="true"><span class="tr-label" id="trLabel">器韵</span></div>
+<!-- 自定义光标 -->
+<div class="cursor" id="cursor" aria-hidden="true"><span class="cursor-dot"></span><span class="cursor-ring"><em id="cursorText"></em></span></div>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#top" data-go="#top" data-label="序章">
+    <svg class="seal-sm" viewBox="0 0 16 16"><rect x="1" y="1" width="14" height="14" rx="1"/><text x="8" y="11.6" text-anchor="middle">霁</text></svg>
+    <span>霁云造物 · JIYUN</span>
+  </a>
+  <nav class="nav-links" aria-label="章节">
+    <a href="#origin" data-go="#origin" data-label="器韵">器韵</a>
+    <a href="#stage" data-go="#stage" data-label="釉色赏玩">釉色赏玩</a>
+    <a href="#craft" data-go="#craft" data-label="七十二道工">七十二道工</a>
+    <a href="#pieces" data-go="#pieces" data-label="六件器型">六件器型</a>
+    <a href="#edition" data-go="#edition" data-label="礼盒藏品">礼盒藏品</a>
+  </nav>
+  <a class="nav-cta magnetic" href="#edition" data-go="#edition" data-label="礼盒藏品"><span>收藏此套 · ¥1,280</span></a>
+</header>
+
+<main id="top">
+  <!-- 1 序章 -->
+  <section class="hero" id="hero" data-bg="#141818">
+    <div class="hero-stage" id="heroStage">
+      <div class="hero-media"><img src="img/hero.webp" alt="暗调茶室里的一席茶器" class="hero-img" loading="lazy"></div>
+      <div class="hero-shade"></div>
+      <canvas class="hero-canvas" id="heroCanvas" data-cursor="拖拽" aria-label="可左右拖拽旋转的三维天青执壶"></canvas>
+      <div class="hero-copy" data-beat="-1,0.15">
+        <h1 class="hero-title" aria-label="雨过天青"><span class="line"><span>雨过</span></span><span class="line"><span>天青</span></span></h1>
+        <div class="seal-stamp" id="heroSeal" aria-hidden="true"><span>造</span><span>霁</span><span>物</span><span>云</span></div>
+        <p class="hero-sub"><span class="line"><span>宋韵汝釉茶器六件套</span></span></p>
+        <div class="hero-btns">
+          <a class="btn btn-ghost magnetic" href="#origin" data-go="#origin" data-label="器韵"><span>了解器物</span></a>
+          <a class="btn btn-solid magnetic" href="#stage" data-go="#stage" data-label="釉色赏玩"><span>360° 查看</span></a>
+        </div>
+      </div>
+      <div class="beat beat-crack" data-beat="0.3,0.58"><p class="beat-v">冰裂</p><p class="beat-day mono">DAY <b id="heroDay">30</b></p></div>
+      <div class="beat beat-glaze" data-beat="0.64,0.88"><p class="beat-v">釉色</p>
+        <div class="hero-sw" role="group" aria-label="釉色">
+          <button class="hsw is-on" data-glaze="tianqing"><i style="--c:#7FA3A0"></i>天青</button>
+          <button class="hsw" data-glaze="yuebai"><i style="--c:#D3DEDC"></i>月白</button>
+          <button class="hsw" data-glaze="fenqing"><i style="--c:#8DAA9C"></i>粉青</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 溯源 -->
+  <section class="origin" id="origin" data-bg="#F4F1EA">
+    <div class="origin-text">
+      <p class="chapter mono">01 / 溯源 · ORIGIN</p>
+      <h2 class="h2 reveal-lines"><span class="line"><span>不复刻古董，</span></span><span class="line"><span>只留住那一瞬天光</span></span></h2>
+      <div class="prose">
+        <p class="fade-up">九百年前，汝窑匠人以玛瑙入釉，在千三百度松柴烈焰中烧出“似玉、非玉、而胜玉”的天青色。</p>
+        <p class="fade-up">我们没有照搬仅供远观的陈设礼器，而是重新推敲壶嘴断水弧度与执柄握持重心——让宋人的极简器型，真正回到今天每一次注水、闻香与停顿里。</p>
+      </div>
+    </div>
+    <div class="origin-media">
+      <figure class="om-big"><div class="img-wrap"><img src="img/origin.webp" alt="斜窗光下的一把侧把壶" loading="lazy"></div></figure>
+      <figure class="om-small"><div class="img-wrap"><img src="img/origin-detail.webp" alt="光影里的壶身弧线" loading="lazy"></div></figure>
+    </div>
+  </section>
+
+  <!-- 3 赏器 -->
+  <section class="stage" id="stage" data-bg="#141818">
+    <div class="stage-head">
+      <p class="chapter mono">02 / 赏器 · 3D INSPECTION</p>
+      <h2 class="h2 reveal-lines"><span class="line"><span>在掌心转一圈，</span></span><span class="line"><span>细看釉下冰裂与天光</span></span></h2>
+    </div>
+    <div class="stage-body">
+      <div class="stage-view" id="stageView" data-cursor="拖拽">
+        <div class="stage-glow" id="stageGlow"></div>
+        <canvas id="stageCanvas" aria-label="可旋转的三维天青执壶"></canvas>
+        <div class="hotspots" id="hotspots">
+          <button class="hs" data-hs="spout" aria-label="壶嘴细节"><i></i></button>
+          <button class="hs" data-hs="body" aria-label="壶身细节"><i></i></button>
+          <button class="hs" data-hs="foot" aria-label="壶底细节"><i></i></button>
+        </div>
+        <div class="hs-card" id="hsCard" role="dialog" aria-live="polite">
+          <p class="mono hs-k" id="hsK"></p><h3 id="hsT"></h3><p id="hsD"></p>
+          <button class="hs-back" id="hsBack">← 返回全景</button>
+        </div>
+        <p class="stage-loading mono" id="stageLoading">加载中…</p>
+      </div>
+      <aside class="stage-panel">
+        <p class="panel-k mono">GLAZE / 釉色</p>
+        <div class="swatches" role="radiogroup" aria-label="釉色">
+          <button class="swatch is-on" data-glaze="tianqing" role="radio" aria-checked="true"><i style="--c:#7FA3A0"></i><span>天青<em class="mono">#7FA3A0</em></span></button>
+          <button class="swatch" data-glaze="yuebai" role="radio" aria-checked="false"><i style="--c:#D6DFDD"></i><span>月白<em class="mono">#D6DFDD</em></span></button>
+          <button class="swatch" data-glaze="fenqing" role="radio" aria-checked="false"><i style="--c:#8EA69B"></i><span>粉青<em class="mono">#8EA69B</em></span></button>
+        </div>
+        <p class="panel-k mono">CRACKLE / 开片滋养</p>
+        <label class="age">
+          <input type="range" id="age" min="0" max="100" value="22" aria-label="养壶时间">
+          <span class="age-scale"><span>初开窑</span><span id="ageVal" class="mono">第 22 天</span><span>养壶百日</span></span>
+        </label>
+        <button class="toggle" id="autoRotate" aria-pressed="true"><span class="tg"></span>自动慢旋</button>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 4 釉 胎 烟 -->
+  <section class="macro" id="macro" data-bg="#F4F1EA">
+    <div class="macro-track" id="macroTrack">
+      <div class="macro-intro">
+        <p class="chapter mono">03 / 材质 · TACTILE</p>
+        <h2 class="h2">釉、胎、烟<br><span class="h2-sub">三幕近看</span></h2>
+      </div>
+      <article class="panel"><div class="panel-img"><img src="img/glaze.webp" alt="天青釉面的冰裂开片微距" loading="lazy"></div>
+        <div class="panel-copy"><p class="mono">幕一 · GLAZE</p><h3>釉</h3><p>入窑一色，出窑万彩。以天然长石与微量玛瑙研磨成浆，三遍荡釉，方得温润如脂的半失透玉质感。</p></div></article>
+      <article class="panel"><div class="panel-img"><img src="img/clay.webp" alt="陶轮上拉坯的双手" loading="lazy"></div>
+        <div class="panel-copy"><p class="mono">幕二 · CLAY</p><h3>胎</h3><p>采景德镇高岭与原矿紫金土按七比三陈腐半年，烧成后叩之声如磬石，久握不烫手。</p></div></article>
+      <article class="panel"><div class="panel-img"><img src="img/smoke.webp" alt="暗处升起的一缕线香青烟" loading="lazy"></div>
+        <div class="panel-copy"><p class="mono">幕三 · INCENSE</p><h3>烟</h3><p>一壶茶的功夫，恰是一支线香燃尽的二十分钟。铜盖经手工做旧拉丝，随时间沉淀深棕包浆。</p></div></article>
+    </div>
+  </section>
+
+  <!-- 5 六件器物 -->
+  <section class="pieces" id="pieces" data-bg="#EAE4D7">
+    <div class="sec-head">
+      <p class="chapter mono">04 / 六件 · THE SIX PIECES</p>
+      <h2 class="h2 reveal-lines"><span class="line"><span>一壶、一海、两杯，</span></span><span class="line"><span>一承、一炉、一匣</span></span></h2>
+    </div>
+    <div class="grid6">
+      <article class="piece"><span class="pno mono">01</span><div class="pimg"><img src="img/piece-01.webp" alt="天青执壶" loading="lazy"></div><h3>天青执壶</h3><p class="spec mono">220 ML · H 88 MM · W 132 MM</p><p>滤网 14 孔梅花球孔，适合乌龙、白茶、普洱。</p></article>
+      <article class="piece"><span class="pno mono">02</span><div class="pimg"><img src="img/piece-02.webp" alt="莲瓣公道杯" loading="lazy"></div><h3>莲瓣公道杯</h3><p class="spec mono">180 ML · H 76 MM · Ø 78 MM</p><p>十瓣莲弧分茶匀净，久倾不滴。</p></article>
+      <article class="piece"><span class="pno mono">03</span><div class="pimg"><img src="img/piece-03.webp" alt="斗笠品茗杯一对" loading="lazy"></div><h3>斗笠品茗杯（一对）</h3><p class="spec mono">55 ML · H 44 MM · Ø 72 MM</p><p>敞口聚香，贴唇微外撇。</p></article>
+      <article class="piece"><span class="pno mono">04</span><div class="pimg"><img src="img/piece-04.webp" alt="粗陶素烧壶承" loading="lazy"></div><h3>粗陶素烧壶承</h3><p class="spec mono">Ø 175 MM · T 16 MM</p><p>表面手工压印细水纹，防滑吸余水。</p></article>
+      <article class="piece"><span class="pno mono">05</span><div class="pimg"><img src="img/piece-05.webp" alt="莲盖黄铜线香座" loading="lazy"></div><h3>莲盖黄铜线香座</h3><p class="spec mono">Ø 68 MM · H 24 MM</p><p>适配 1.5–2.2 mm 线香，可拆卸清灰。附沉香线香 12 支。</p></article>
+      <article class="piece"><span class="pno mono">06</span><div class="pimg"><img src="img/piece-06.webp" alt="桐木收藏礼盒" loading="lazy"></div><h3>桐木收藏礼盒与窑口证书</h3><p class="spec mono">360 × 240 × 115 MM</p><p>榫卯滑盖结构，附手写编号收藏卡与养壶册。</p></article>
+    </div>
+  </section>
+
+  <!-- 6 工艺 -->
+  <section class="craft" id="craft" data-bg="#F4F1EA">
+    <div class="craft-aside">
+      <p class="chapter mono">05 / 窑火 · CRAFT</p>
+      <h2 class="h2 reveal-lines"><span class="line"><span>七十二道工，</span></span><span class="line"><span>成器不过三成八</span></span></h2>
+      <figure class="craft-fig"><div class="img-wrap"><img src="img/workshop.webp" alt="窗边阴干的素坯与成器" loading="lazy"></div></figure>
+      <p class="kiln mono"><span id="kilnTemp">0</span>°C</p>
+    </div>
+    <ol class="timeline" id="timeline">
+      <li class="tl-line" aria-hidden="true"><i id="tlFill"></i></li>
+      <li class="step"><span class="node"></span><p class="mono">STEP 01 · 180 天</p><h3>揉泥陈腐</h3><p>手工踩练排除气泡，令胎体致密不易变形。</p></li>
+      <li class="step"><span class="node"></span><p class="mono">STEP 02 · 3 天</p><h3>手工拉坯与利坯</h3><p>拉出莲瓣弧度后阴干至皮革状，再以钢刀精修至 2.4 mm 薄壁。</p></li>
+      <li class="step"><span class="node"></span><p class="mono">STEP 03 · 900°C</p><h3>荡釉与素烧</h3><p>800°C 素烧定型，再浸入玛瑙天青釉浆，控制釉厚 1.1 mm。</p></li>
+      <li class="step"><span class="node"></span><p class="mono">STEP 04 · 1310°C · 18 小时</p><h3>还原焰成瓷</h3><p>满窑升温后自然焖窑降温 36 小时，开窑时可闻清脆“叮当”开片声，成品率仅 38%。</p></li>
+    </ol>
+  </section>
+
+  <!-- 7 茶事 -->
+  <section class="brew" id="brew" data-bg="#F4F1EA">
+    <div class="sec-head">
+      <p class="chapter mono">06 / 茶事 · BREWING &amp; CARE</p>
+      <h2 class="h2 reveal-lines"><span class="line"><span>一席茶事指南</span></span></h2>
+    </div>
+    <div class="brew-grid">
+      <div class="brew-card">
+        <p class="panel-k mono">推荐茶席配比</p>
+        <div class="tabs" role="tablist" id="teaTabs">
+          <button role="tab" class="is-on" data-tea="0" aria-selected="true">岩茶 / 乌龙</button>
+          <button role="tab" data-tea="1" aria-selected="false">福鼎老白茶</button>
+          <button role="tab" data-tea="2" aria-selected="false">江南绿茶</button>
+          <span class="tab-bar" id="tabBar"></span>
+        </div>
+        <dl class="ratios" id="ratios">
+          <div><dt>投茶</dt><dd class="mono" data-k="g">6 g</dd></div>
+          <div><dt>水温</dt><dd class="mono" data-k="t">95°C</dd></div>
+          <div><dt>首泡出汤</dt><dd class="mono" data-k="s">12 秒</dd></div>
+          <div><dt>配香</dt><dd data-k="x">海南沉香</dd></div>
+        </dl>
+        <figure class="brew-fig"><div class="img-wrap"><img src="img/pour.webp" alt="执壶出汤时升起的水汽" loading="lazy"></div></figure>
+      </div>
+      <div class="care">
+        <p class="panel-k mono">汝瓷养壶三记</p>
+        <article><span class="mono">壹</span><div><h3>温水开器</h3><p>初用以温水浸润一刻钟，忌沸水骤冲，让釉面与胎骨慢慢醒来。</p></div></article>
+        <article><span class="mono">贰</span><div><h3>茶汤润纹</h3><p>每次饮毕以余汤淋壶，开片会随茶色日渐显出金丝铁线。</p></div></article>
+        <article><span class="mono">叁</span><div><h3>静置阴干</h3><p>清水冲净后倒扣阴干，不用洗洁剂，不入洗碗机。</p></div></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8 选配 -->
+  <section class="edition" id="edition" data-bg="#F4F1EA">
+    <div class="ed-media">
+      <div class="ed-imgs" id="edImgs">
+        <img src="img/set-tianqing.webp" alt="天青釉六件套与桐木礼盒" data-glaze="tianqing" class="is-on" loading="lazy">
+        <img src="img/set-yuebai.webp" alt="月白釉六件套与桐木礼盒" data-glaze="yuebai" loading="lazy">
+        <img src="img/set-fenqing.webp" alt="粉青釉六件套与桐木礼盒" data-glaze="fenqing" loading="lazy">
+      </div>
+      <div class="engrave-badge" id="engraveBadge" aria-hidden="true"><span id="engraveText">霁云</span></div>
+    </div>
+    <div class="ed-card">
+      <p class="chapter mono">07 / 藏品 · EDITION</p>
+      <h2 class="ed-title">雨过天青 · 茶器六件套<small>2026 秋季窑口限量版</small></h2>
+      <p class="stock"><span class="dot"></span>本批限量 500 套 · 当前剩余 <b class="mono" id="stockLeft">42</b> 套（预计 3 个工作日内顺丰保价发出）</p>
+      <fieldset class="opt">
+        <legend class="panel-k mono">釉色</legend>
+        <label><input type="radio" name="glaze" value="tianqing" checked><span>天青釉（经典）</span></label>
+        <label><input type="radio" name="glaze" value="yuebai"><span>月白釉</span></label>
+        <label><input type="radio" name="glaze" value="fenqing"><span>粉青釉</span></label>
+      </fieldset>
+      <div class="opt engrave">
+        <label class="check"><input type="checkbox" id="engraveOn"><span class="box"></span>+¥0 免费礼盒底款落字</label>
+        <div class="engrave-field" id="engraveField"><div class="ef-inner">
+          <input type="text" id="engraveInput" maxlength="12" placeholder="限 6 个汉字或 12 个字母" autocomplete="off" aria-label="落款文字">
+          <div class="font-switch" role="radiogroup" aria-label="落款字体">
+            <button class="is-on" data-font="seal">篆意</button><button data-font="song">宋体</button>
+          </div>
+        </div></div>
+      </div>
+      <div class="price-row">
+        <p class="price"><span class="mono">¥</span>1,280<small>礼盒装 · 含手作桐木盒与窑口收藏证书</small></p>
+      </div>
+      <button class="btn-buy" id="buyBtn"><span>立即收藏</span></button>
+    </div>
+  </section>
+
+  <!-- 9 结语 -->
+  <footer class="closing" id="closing" data-bg="#3E5957">
+    <div class="foot-cols">
+      <div><p class="mono">STUDIO</p><p>景德镇陶溪川窑区 · 工作室</p><p>杭州西湖龙井村 · 展厅</p></div>
+      <div><p class="mono">SERVICE</p><p>客服与收藏咨询：周二至周日 10:00–18:00</p></div>
+      <div><p class="mono">©</p><p>© 2026 霁云造物 JIYUN CRAFT</p><p class="disclaimer">演示作品，品牌与产品均为虚构。</p></div>
+    </div>
+  </footer>
+</main>
+
+<!-- 预约确认弹窗 -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+  <div class="modal-card">
+    <p class="mono modal-k">RESERVATION · 礼盒预约确认</p>
+    <h3 id="modalTitle">已为你保留一套</h3>
+    <p class="modal-no mono">NO. <b id="modalNo">459</b> / 500</p>
+    <dl class="modal-list">
+      <div><dt>釉色</dt><dd id="modalGlaze">天青釉</dd></div>
+      <div><dt>底款落字</dt><dd id="modalEngrave">不落字</dd></div>
+      <div><dt>金额</dt><dd class="mono">¥1,280</dd></div>
+    </dl>
+    <button class="btn-buy" id="modalClose"><span>好的</span></button>
+  </div>
+</div>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script src="js/main.js"></script>
+<script type="module" src="js/fx.js"></script>
+<script type="module" src="js/stage.js"></script>
+</body>
+</html>

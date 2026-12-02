@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ETF 截面排序模型对比 · 回测分析报告</title>
+<meta name="description" content="六类机器学习模型在 10 只 ETF 上的样本外回测对比：净值曲线、滚动 RankIC、模型对比表与结论。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d2939'/%3E%3Cpath d='M6 22l6-7 5 4 9-10' stroke='%2384b9f3' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+:root {
+  color-scheme: light;
+  --page: #f6f6f3;
+  --surface: #ffffff;
+  --ink: #1b1f24;
+  --ink-2: #5d636b;
+  --ink-3: #8b9098;
+  --rule: #e6e6e1;
+  --grid: #ececec;
+  --axis: #c2c2c2;
+  --accent: #1757ac;
+  --accent-soft: #eaf2fd;
+  --good: #006c10;
+  --good-soft: #e8f5ea;
+  --bad: #b3261e;
+  --bad-soft: #fbeceb;
+  --s1: #257de0; --s2: #f47230; --s3: #00b894; --s4: #f2a600; --s5: #ee7fac; --s6: #008a17;
+  --bench1: #7d828a; --bench2: #b4b8bd;
+  --radius: 14px;
+  --sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --num: "SF Mono", "Cascadia Mono", Consolas, "Roboto Mono", monospace;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 16px/1.75 var(--sans); }
+a { color: var(--accent); }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 28px; }
+
+/* ---------- 头部 ---------- */
+header.hero { background: #1d2939; color: #eef2f7; padding: 64px 0 56px; position: relative; overflow: hidden; }
+header.hero::after { content: ""; position: absolute; inset: auto -10% -60% 40%; height: 120%; background: radial-gradient(closest-side, rgba(51,140,237,.28), transparent); pointer-events: none; }
+h1 { font-size: clamp(28px, 4.2vw, 42px); line-height: 1.3; margin: 0 0 12px; font-weight: 650; letter-spacing: .01em; max-width: none; }
+.ib { display: inline-block; }
+.deliv { font-size: 15px; color: #c9d3df; margin: 0; position: relative; z-index: 1; }
+
+/* ---------- 关键数字 ---------- */
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin: -28px auto 0; position: relative; z-index: 2; }
+.stat { background: var(--surface); border-radius: var(--radius); padding: 20px 20px 18px; box-shadow: 0 1px 2px rgba(16,24,40,.05), 0 8px 24px rgba(16,24,40,.06); }
+.stat b { display: block; font: 600 32px/1.15 var(--sans); letter-spacing: -.01em; }
+.stat b small { font-size: 15px; font-weight: 500; color: var(--ink-3); margin-left: 4px; }
+.stat span { display: block; margin-top: 8px; font-size: 14px; color: var(--ink-2); line-height: 1.55; }
+
+/* ---------- 正文块 ---------- */
+section { margin: 72px 0; }
+.sec-head { display: grid; grid-template-columns: 56px 1fr; gap: 0 8px; margin-bottom: 22px; }
+.sec-no { font: 600 13px/2.3 var(--num); color: var(--ink-3); }
+h2 { margin: 0; font-size: 24px; line-height: 1.4; font-weight: 650; }
+.sec-sub { grid-column: 2; margin: 6px 0 0; color: var(--ink-2); font-size: 15px; max-width: 46em; }
+.card { background: var(--surface); border-radius: var(--radius); border: 1px solid var(--rule); padding: 22px 22px 18px; }
+.prose { max-width: 46em; color: var(--ink); }
+.prose p { margin: 0 0 12px; }
+
+/* 方法 */
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.step { background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius); padding: 18px 18px 16px; }
+.step h3 { margin: 0 0 6px; font-size: 16px; font-weight: 650; display: flex; gap: 10px; align-items: baseline; }
+.step h3 i { font: 600 12px var(--num); font-style: normal; color: var(--accent); background: var(--accent-soft); border-radius: 6px; padding: 1px 7px; }
+.step p { margin: 0; font-size: 14.5px; color: var(--ink-2); line-height: 1.7; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.tags span { font-size: 12.5px; padding: 2px 9px; border-radius: 6px; background: #f2f3f1; color: var(--ink-2); }
+
+/* 图表控件 */
+.chart-top { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.chart-title { font-size: 15px; font-weight: 600; }
+.chart-title small { display: block; font-weight: 400; color: var(--ink-3); font-size: 13px; }
+.seg { display: inline-flex; background: #f0f1ee; border-radius: 10px; padding: 3px; }
+.seg button { border: 0; background: transparent; font: 500 13.5px var(--sans); color: var(--ink-2); padding: 6px 14px; border-radius: 8px; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 4px; margin: 4px 0 6px; padding: 0; list-style: none; }
+.legend button { display: inline-flex; align-items: center; gap: 7px; border: 0; background: transparent; padding: 4px 9px; border-radius: 8px; font: 13px var(--sans); color: var(--ink); cursor: pointer; }
+.legend button:hover { background: #f3f4f2; }
+.legend button[aria-pressed="false"] { color: var(--ink-3); }
+.legend button[aria-pressed="false"] .key { opacity: .25; }
+.key { width: 18px; height: 0; border-top: 2.5px solid currentColor; border-radius: 2px; }
+.key.dash { border-top-style: dashed; }
+.key.dot { border-top-style: dotted; border-top-width: 3px; }
+.chart { width: 100%; height: 400px; }
+.chart.sm { height: 300px; }
+.note { font-size: 13.5px; color: var(--ink-2); margin: 10px 2px 0; line-height: 1.7; }
+.grid2 { display: grid; grid-template-columns: 1.35fr 1fr; gap: 16px; }
+.reading { margin-top: 16px; padding: 16px 18px; border-left: 3px solid var(--accent); background: var(--surface); border-radius: 0 10px 10px 0; font-size: 15px; color: var(--ink); }
+
+/* 表格 */
+.table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--rule); border-radius: var(--radius); background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th, td { padding: 11px 8px; text-align: right; white-space: nowrap; border-bottom: 1px solid var(--rule); }
+th:first-child, td:first-child { text-align: left; position: sticky; left: 0; background: var(--surface); }
+thead th { font-weight: 600; font-size: 12.5px; color: var(--ink-2); background: #fafaf8; vertical-align: bottom; line-height: 1.45; }
+thead th:first-child { background: #fafaf8; }
+thead tr.grp th { text-align: center; border-bottom: 0; padding-bottom: 0; color: var(--ink-3); font-weight: 500; }
+tbody tr:last-child td { border-bottom: 0; }
+th:last-child, td:last-child { padding-right: 16px; white-space: normal; min-width: 118px; }
+th:first-child, td:first-child { padding-left: 16px; }
+tbody tr:hover td { background: #fafbfd; }
+td { font-family: var(--num); font-variant-numeric: tabular-nums; font-size: 13px; }
+td:first-child { font-family: var(--sans); font-size: 14px; font-weight: 600; }
+td:first-child .sw { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 9px; vertical-align: 0; }
+td:first-child small { display: block; font-weight: 400; color: var(--ink-3); font-size: 12px; padding-left: 19px; }
+tr.bench td { color: var(--ink-2); }
+.pill { display: inline-flex; align-items: center; gap: 5px; font: 500 12.5px var(--sans); padding: 2px 9px; border-radius: 999px; }
+.pill.ok { color: var(--good); background: var(--good-soft); }
+.pill.no { color: var(--bad); background: var(--bad-soft); }
+.neg { color: var(--bad); }
+
+/* 结论 */
+.findings { counter-reset: f; display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
+.findings li { background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius); padding: 18px 20px 16px 64px; position: relative; }
+.findings li::before { counter-increment: f; content: counter(f, decimal-leading-zero); position: absolute; left: 20px; top: 18px; font: 600 14px var(--num); color: var(--accent); }
+.findings h3 { margin: 0 0 4px; font-size: 16.5px; }
+.findings p { margin: 0; color: var(--ink-2); font-size: 15px; }
+
+footer { border-top: 1px solid var(--rule); margin-top: 80px; padding: 28px 0 48px; color: var(--ink-2); font-size: 13.5px; }
+footer .disclaimer { color: var(--ink); font-weight: 600; font-size: 14.5px; margin: 0 0 8px; }
+footer p { margin: 0 0 6px; }
+
+@media (max-width: 860px) {
+  .stats { grid-template-columns: repeat(2, 1fr); }
+  .steps { grid-template-columns: repeat(2, 1fr); }
+  .grid2 { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .wrap { padding: 0 16px; }
+  table { min-width: 880px; }
+  header.hero { padding: 44px 0 52px; }
+  .lede { font-size: 15.5px; }
+  .stats { gap: 10px; }
+  .stat { padding: 16px 14px 14px; }
+  .stat b { font-size: 26px; }
+  .stat span { font-size: 13px; }
+  section { margin: 52px 0; }
+  .sec-head { grid-template-columns: 1fr; }
+  .sec-no { line-height: 1.6; }
+  .sec-sub { grid-column: 1; }
+  h2 { font-size: 21px; }
+  .steps { grid-template-columns: 1fr; }
+  .card { padding: 16px 12px 14px; }
+  .chart { height: 330px; }
+  .chart.sm { height: 280px; }
+  .findings li { padding: 16px 16px 14px 52px; }
+  .findings li::before { left: 16px; top: 16px; }
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <h1>六类机器学习模型<span class="ib">在 ETF 截面排序上的样本外对比</span></h1>
+    <p class="deliv">交付内容：回测数据（静态 JSON）、净值与 RankIC 交互图表、模型对比表、结论</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="stats" id="stats"></div>
+
+  <section id="method">
+    <div class="sec-head"><span class="sec-no">01</span><h2>研究方法</h2></div>
+    <div class="steps">
+      <div class="step"><h3><i>数据</i>标的与行情</h3><p>10 只成交活跃的 ETF 日线行情，覆盖大中小盘、成长 / 价值风格和三个行业。</p><div class="tags" id="universe"></div></div>
+      <div class="step"><h3><i>特征</i>12 个价量因子</h3><p>动量、反转、波动、区间位置、隔夜与日内收益、成交量等；每天在 10 只标的之间做横截面排序，归一到 0–1。</p><div class="tags" id="factors"></div></div>
+      <div class="step"><h3><i>标签</i>未来 5 日收益</h3><p>T+1 开盘买入、T+6 开盘卖出的收益，用开盘价计算，更接近实际可成交的价格。</p></div>
+      <div class="step"><h3><i>模型</i>六个算法族</h3><p>ElasticNet（线性，L1+L2 正则）、LightGBM、XGBoost、RandomForest、CatBoost（树模型）、MLP（两层神经网络）。</p></div>
+      <div class="step"><h3><i>评估</i>信号与两种用法</h3><p>每日 RankIC 与 ICIR 衡量排序能力；再看两种用法的净值：多空组合（买预测前 2、卖后 2）和只买第一名，均持有 1 天。用 Deflated Sharpe（DSR）校正「试了 6 个模型挑最好」的偏差。</p></div>
+      <div class="step"><h3><i>规则</i>事先写定的门槛</h3><p>ICIR &gt; 0.5 且多空最大回撤不差于 −15% 才算合格；合格者按多空 Sharpe 选一个。规则在跑结果之前定好，跑完不改。</p></div>
+    </div>
+  </section>
+
+  <section id="nav">
+    <div class="sec-head"><span class="sec-no">02</span><h2>样本外净值曲线</h2></div>
+    <div class="card">
+      <div class="chart-top">
+        <div class="chart-title" id="nav-title">多空组合净值</div>
+        <div class="seg" role="group" aria-label="切换用法">
+          <button type="button" data-mode="ls" aria-pressed="true">多空组合</button>
+          <button type="button" data-mode="top1" aria-pressed="false">只买第一名</button>
+        </div>
+      </div>
+      <ul class="legend" id="legend-nav"></ul>
+      <div class="chart" id="chart-nav" role="img" aria-label="六个模型与两个基准的样本外净值曲线"></div>
+    </div>
+  </section>
+
+  <section id="ic">
+    <div class="sec-head"><span class="sec-no">03</span><h2>排序能力：RankIC</h2></div>
+    <div class="grid2">
+      <div class="card">
+        <div class="chart-top"><div class="chart-title">滚动 20 日 RankIC 均值</div></div>
+        <ul class="legend" id="legend-ic"></ul>
+        <div class="chart" id="chart-ic" role="img" aria-label="六个模型的滚动 20 日 RankIC"></div>
+      </div>
+      <div class="card">
+        <div class="chart-top"><div class="chart-title">ICIR 与采用门槛</div></div>
+        <div class="chart" id="chart-icir" role="img" aria-label="六个模型的 ICIR 条形图与门槛线"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="table">
+    <div class="sec-head"><span class="sec-no">04</span><h2>模型对比表</h2>
+      <p class="sec-sub">样本外 90 个交易日；年化按 252 个交易日折算。</p></div>
+    <div class="table-wrap">
+      <table id="tbl">
+        <thead>
+          <tr class="grp"><th></th><th colspan="3">排序能力</th><th colspan="3">多空组合</th><th colspan="3">只买第一名</th><th colspan="2">判定</th></tr>
+          <tr><th>模型</th><th>RankIC 均值</th><th>RankIC 标准差</th><th>ICIR</th><th>年化收益</th><th>Sharpe</th><th>最大回撤</th><th>年化收益</th><th>Sharpe</th><th>最大回撤</th><th>DSR</th><th>事先门槛</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="findings">
+    <div class="sec-head"><span class="sec-no">05</span><h2>结论</h2></div>
+    <ol class="findings" id="findings-list">
+      <li><h3>小样本上，简单的线性模型更稳</h3><p id="f1"></p></li>
+      <li><h3>同一批预测，换一种用法结论会变</h3><p id="f2"></p></li>
+      <li><h3>门槛附近的结果要谨慎对待</h3><p id="f3"></p></li>
+      <li><h3>下一步</h3><p>用滚动重训（walk-forward）把样本外区间拉长，或把标的池扩到 30 只以上的 ETF 或个股，让横截面更宽，再检验 ElasticNet 的信号是否稳定存在。</p></li>
+    </ol>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="disclaimer">历史回测不代表未来收益，本页仅为分析能力展示。</p>
+    <p>本页不构成任何投资建议，不推荐买卖任何证券。</p>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
+<script>
+(function () {
+  "use strict";
+  var css = getComputedStyle(document.documentElement);
+  var v = function (n) { return css.getPropertyValue(n).trim(); };
+  var MODELS = ["ElasticNet", "LightGBM", "XGBoost", "RandomForest", "CatBoost", "MLP"];
+  var CN = { ElasticNet: "线性 · L1+L2 正则", LightGBM: "树模型 · GBDT", XGBoost: "树模型 · GBDT", RandomForest: "树模型 · Bagging", CatBoost: "树模型 · Ordered Boosting", MLP: "神经网络 · 两层" };
+  var COLOR = {}; MODELS.forEach(function (m, i) { COLOR[m] = v("--s" + (i + 1)); });
+  var BENCH = [
+    { key: "sse", name: "上证指数", color: v("--bench1"), dash: "dash" },
+    { key: "eq", name: "10 只 ETF 等权", color: v("--bench2"), dash: "dot" }
+  ];
+  var FACTORS = { MOM_20D: "20 日动量", REV_5D: "5 日反转", LOWVOL_20D: "20 日低波动", VOL_RATIO_5_20: "量比 5/20", POS_20D: "20 日区间位置", OVERNIGHT_AVG5: "隔夜收益", INTRADAY_AVG5: "日内收益", AMPLITUDE_5D: "5 日振幅", GAP_5D: "5 日跳空", TR_20D: "20 日真实波幅", POS_5D: "5 日区间位置", VOL_Z_20D: "成交量 Z 分数" };
+  var pct = function (x, d) { return (x * 100).toFixed(d == null ? 1 : d) + "%"; };
+  var fx = function (x, d) { return Number(x).toFixed(d); };
+  var mobile = function () { return window.innerWidth < 560; };
+
+  fetch("data/r1-oos.json").then(function (r) { return r.json(); }).then(render);
+
+  function render(D) {
+    var S = function (m) { return D.models[m].stats; };
+    var meta = D.meta;
+        document.getElementById("universe").innerHTML = meta.universe.map(function (u) { return "<span>" + u[1] + "</span>"; }).join("");
+    document.getElementById("factors").innerHTML = meta.features.map(function (f) { return "<span>" + (FACTORS[f] || f) + "</span>"; }).join("");
+
+    // ---------- 关键数字 ----------
+    var en = S("ElasticNet");
+    var nonlin = MODELS.slice(1).map(function (m) { return S(m).rank_ic_mean; });
+    var nonlinMean = nonlin.reduce(function (a, b) { return a + b; }, 0) / nonlin.length;
+    var first = meta.first_run.ElasticNet;
+    var tiles = [
+      [fx(en.rank_ic_mean, 3), "", "ElasticNet RankIC 均值"],
+      [fx(nonlinMean, 3), "", "树模型与 MLP RankIC 均值"],
+      [fx(en.icir, 2), " / 0.5", "ElasticNet ICIR / 门槛"],
+      [fx(en.dsr, 2), " / 0.95", "ElasticNet DSR / 门槛"]
+    ];
+    document.getElementById("stats").innerHTML = tiles.map(function (t) {
+      return '<div class="stat"><b>' + t[0] + (t[1] ? "<small>" + t[1] + "</small>" : "") + "</b><span>" + t[2] + "</span></div>";
+    }).join("");
+
+    // ---------- 公共 ----------
+    var dates = D.dates;
+    var axisStyle = {
+      axisLine: { lineStyle: { color: v("--axis") } }, axisTick: { show: false },
+      axisLabel: { color: v("--ink-2"), fontSize: 11.5, fontFamily: v("--num") },
+      splitLine: { lineStyle: { color: v("--grid") } }
+    };
+    var baseText = { fontFamily: v("--sans"), color: v("--ink") };
+    function tooltip(fmt) {
+      return {
+        trigger: "axis", confine: true,
+        axisPointer: { type: "line", lineStyle: { color: "#9aa0a6", width: 1 } },
+        backgroundColor: "#ffffff", borderColor: "#e3e3df", borderWidth: 1, padding: [10, 12],
+        textStyle: { color: v("--ink"), fontSize: 12.5, fontFamily: v("--sans") },
+        extraCssText: "box-shadow:0 6px 20px rgba(16,24,40,.12);border-radius:10px;",
+        formatter: function (ps) {
+          var rows = ps.filter(function (p) { return p.value != null; }).sort(function (a, b) { return b.value - a.value; });
+          return '<div style="font-weight:600;margin-bottom:6px">' + ps[0].axisValue + "</div>" + rows.map(function (p) {
+            return '<div style="display:flex;align-items:center;gap:8px;line-height:1.75"><i style="width:10px;height:3px;border-radius:2px;background:' + p.color + '"></i><span style="flex:1">' + p.seriesName + '</span><b style="font-family:' + v("--num") + ';font-weight:600;margin-left:14px">' + fmt(p.value) + "</b></div>";
+          }).join("");
+        }
+      };
+    }
+    function legend(el, items, chart) {
+      el.innerHTML = items.map(function (it) {
+        return '<li><button type="button" aria-pressed="true" data-name="' + it.name + '" style="--c:' + it.color + '"><span class="key ' + (it.dash || "") + '" style="color:' + it.color + '"></span>' + it.name + "</button></li>";
+      }).join("");
+      el.querySelectorAll("button").forEach(function (b) {
+        b.addEventListener("click", function () {
+          var on = b.getAttribute("aria-pressed") !== "true";
+          b.setAttribute("aria-pressed", on ? "true" : "false");
+          chart().dispatchAction({ type: on ? "legendSelect" : "legendUnSelect", name: b.dataset.name });
+        });
+        b.addEventListener("mouseenter", function () { chart().dispatchAction({ type: "highlight", seriesName: b.dataset.name }); });
+        b.addEventListener("mouseleave", function () { chart().dispatchAction({ type: "downplay", seriesName: b.dataset.name }); });
+      });
+    }
+    function lineSeries(name, data, color, opts) {
+      opts = opts || {};
+      return {
+        name: name, type: "line", data: data, showSymbol: false, symbolSize: 8, smooth: false,
+        lineStyle: { width: opts.width || 2, color: color, type: opts.type || "solid", cap: "round" },
+        itemStyle: { color: color, borderColor: "#fff", borderWidth: 2 },
+        emphasis: { focus: "series", lineStyle: { width: (opts.width || 2) + 1 } },
+        blur: { lineStyle: { opacity: 0.18 } },
+        z: opts.z || 2,
+        endLabel: opts.endLabel ? { show: !mobile(), formatter: function (p) { return p.seriesName; }, color: v("--ink"), fontSize: 12, fontWeight: 600, distance: 6 } : undefined
+      };
+    }
+
+    // ---------- 净值 ----------
+    var navChart = echarts.init(document.getElementById("chart-nav"), null, { renderer: "svg" });
+    var navItems = MODELS.map(function (m) { return { name: m, color: COLOR[m] }; }).concat(BENCH.map(function (b) { return { name: b.name, color: b.color, dash: b.dash }; }));
+    var mode = "ls";
+    function drawNav() {
+      var key = mode === "ls" ? "ls_nav" : "top1_nav";
+      var series = MODELS.map(function (m) { return lineSeries(m, D.models[m][key], COLOR[m], { endLabel: m === "ElasticNet", z: m === "ElasticNet" ? 4 : 2 }); })
+        .concat(BENCH.map(function (b) { return lineSeries(b.name, D.bench[b.key].nav, b.color, { type: b.dash === "dash" ? [6, 4] : [2, 3], width: 1.8, z: 1 }); }));
+      series[0].markLine = { silent: true, symbol: "none", label: { show: false }, lineStyle: { color: v("--axis"), type: "solid", width: 1 }, data: [{ yAxis: 1 }] };
+      var selected = {};
+      document.querySelectorAll("#legend-nav button").forEach(function (b) { selected[b.dataset.name] = b.getAttribute("aria-pressed") === "true"; });
+      navChart.setOption({
+        animationDuration: 700, textStyle: baseText,
+        grid: { left: 8, right: mobile() ? 12 : 92, top: 18, bottom: 8, containLabel: true },
+        legend: { show: false, selected: selected },
+        tooltip: tooltip(function (x) { return fx(x, 3); }),
+        xAxis: Object.assign({ type: "category", data: dates, boundaryGap: false, axisLabel: Object.assign({}, axisStyle.axisLabel, { formatter: function (s) { return s.slice(5); }, hideOverlap: true }) }, { axisLine: axisStyle.axisLine, axisTick: axisStyle.axisTick }),
+        yAxis: Object.assign({ type: "value", scale: true, splitNumber: 5 }, axisStyle, { axisLine: { show: false }, axisLabel: Object.assign({}, axisStyle.axisLabel, { formatter: function (x) { return x.toFixed(2); } }) }),
+        series: series
+      }, { replaceMerge: ["series"] });
+      var t = document.getElementById("nav-title");
+      t.textContent = mode === "ls" ? "多空组合净值" : "只买第一名净值";
+    }
+    legend(document.getElementById("legend-nav"), navItems, function () { return navChart; });
+    drawNav();
+    document.querySelectorAll(".seg button").forEach(function (b) {
+      b.addEventListener("click", function () {
+        mode = b.dataset.mode;
+        document.querySelectorAll(".seg button").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+        drawNav();
+      });
+    });
+
+    // ---------- 滚动 IC ----------
+    var icChart = echarts.init(document.getElementById("chart-ic"), null, { renderer: "svg" });
+    legend(document.getElementById("legend-ic"), MODELS.map(function (m) { return { name: m, color: COLOR[m] }; }), function () { return icChart; });
+    var icSeries = MODELS.map(function (m) { return lineSeries(m, D.models[m].ic_roll20, COLOR[m], { z: m === "ElasticNet" ? 4 : 2 }); });
+    icSeries[0].markLine = { silent: true, symbol: "none", label: { show: false }, lineStyle: { color: "#8b9098", width: 1 }, data: [{ yAxis: 0 }] };
+    icChart.setOption({
+      textStyle: baseText, animationDuration: 700,
+      grid: { left: 6, right: 12, top: 14, bottom: 6, containLabel: true },
+      legend: { show: false },
+      tooltip: tooltip(function (x) { return fx(x, 3); }),
+      xAxis: { type: "category", data: dates, boundaryGap: false, axisLine: axisStyle.axisLine, axisTick: axisStyle.axisTick, axisLabel: Object.assign({}, axisStyle.axisLabel, { formatter: function (s) { return s.slice(5); }, hideOverlap: true }) },
+      yAxis: Object.assign({ type: "value", splitNumber: 4 }, axisStyle, { axisLine: { show: false }, axisLabel: Object.assign({}, axisStyle.axisLabel, { formatter: function (x) { return x.toFixed(1); } }) }),
+      series: icSeries
+    });
+
+    // ---------- ICIR 条形 ----------
+    var icirChart = echarts.init(document.getElementById("chart-icir"), null, { renderer: "svg" });
+    var order = MODELS.slice().sort(function (a, b) { return S(a).icir - S(b).icir; });
+    icirChart.setOption({
+      textStyle: baseText, animationDuration: 700,
+      grid: { left: 6, right: 44, top: 30, bottom: 6, containLabel: true },
+      tooltip: {
+        trigger: "item", confine: true, backgroundColor: "#fff", borderColor: "#e3e3df", padding: [10, 12],
+        textStyle: { color: v("--ink"), fontSize: 12.5 }, extraCssText: "box-shadow:0 6px 20px rgba(16,24,40,.12);border-radius:10px;",
+        formatter: function (p) { var s = S(p.name); return "<b>" + p.name + "</b><br>ICIR " + fx(s.icir, 2) + "<br>RankIC 均值 " + fx(s.rank_ic_mean, 3) + "<br>RankIC 标准差 " + fx(s.rank_ic_std, 3); }
+      },
+      xAxis: Object.assign({ type: "value", min: -0.2, max: 0.6, interval: 0.2 }, axisStyle, { axisLine: { show: false }, axisLabel: Object.assign({}, axisStyle.axisLabel, { formatter: function (x) { return x.toFixed(1); } }) }),
+      yAxis: { type: "category", data: order, axisLine: { lineStyle: { color: v("--axis") } }, axisTick: { show: false }, axisLabel: { color: v("--ink"), fontSize: 12.5 } },
+      series: [{
+        type: "bar", barWidth: 14,
+        data: order.map(function (m) { var x = S(m).icir; return { value: x, itemStyle: { color: COLOR[m], borderRadius: x >= 0 ? [0, 4, 4, 0] : [4, 0, 0, 4] } }; }),
+        label: { show: true, position: "right", formatter: function (p) { return fx(p.value, 2); }, color: v("--ink-2"), fontFamily: v("--num"), fontSize: 12 },
+        markLine: { silent: true, symbol: "none", lineStyle: { color: v("--bad"), type: [5, 4], width: 1.5 }, label: { formatter: "门槛 0.5", color: v("--bad"), fontSize: 12, position: "end", distance: 6 }, data: [{ xAxis: 0.5 }] }
+      }]
+    });
+
+    // ---------- 表 ----------
+    function gate(s) {
+      var why = [];
+      if (!(s.icir > meta.gate.icir)) why.push("ICIR 不足");
+      if (!(s.ls_mdd >= meta.gate.mdd)) why.push("回撤超限");
+      return why.length ? '<span class="pill no">✕ 未通过</span><small style="display:block;color:#8b9098;font-family:var(--sans);font-size:11.5px;margin-top:2px">' + why.join(" · ") + "</small>" : '<span class="pill ok">✓ 通过</span>';
+    }
+    var neg = function (x, s) { return x < 0 ? '<span class="neg">' + s + "</span>" : s; };
+    var rows = MODELS.slice().sort(function (a, b) { return S(b).rank_ic_mean - S(a).rank_ic_mean; }).map(function (m) {
+      var s = S(m);
+      return "<tr><td><span class=\"sw\" style=\"background:" + COLOR[m] + "\"></span>" + m + "<small>" + CN[m] + "</small></td>" +
+        "<td>" + neg(s.rank_ic_mean, fx(s.rank_ic_mean, 4)) + "</td><td>" + fx(s.rank_ic_std, 4) + "</td><td>" + neg(s.icir, fx(s.icir, 2)) + "</td>" +
+        "<td>" + neg(s.ls_ann_ret, pct(s.ls_ann_ret)) + "</td><td>" + neg(s.ls_sharpe, fx(s.ls_sharpe, 2)) + "</td><td>" + pct(s.ls_mdd) + "</td>" +
+        "<td>" + neg(s.top1_ann_ret, pct(s.top1_ann_ret)) + "</td><td>" + fx(s.top1_sharpe, 2) + "</td><td>" + pct(s.top1_mdd) + "</td>" +
+        "<td>" + fx(s.dsr, 3) + "</td><td>" + gate(s) + "</td></tr>";
+    });
+    BENCH.forEach(function (b) {
+      var x = D.bench[b.key];
+      rows.push("<tr class=\"bench\"><td><span class=\"sw\" style=\"background:" + b.color + "\"></span>" + b.name + "<small>基准</small></td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>" + pct(x.ann) + "</td><td>" + fx(x.sharpe, 2) + "</td><td>" + pct(x.mdd) + "</td><td>—</td><td>—</td></tr>");
+    });
+    document.querySelector("#tbl tbody").innerHTML = rows.join("");
+
+    // ---------- 结论 ----------
+    document.getElementById("f1").textContent =
+      "ElasticNet 的 RankIC 均值 " + fx(en.rank_ic_mean, 3) + "，其余五个模型平均只有 " + fx(nonlinMean, 3) + "。12 个因子里的有效信号本来就稀疏，样本外只有 " + meta.n_days +
+      " 天 × 10 只标的，树模型和神经网络容易把训练期的噪声当成规律；带正则的线性模型记不住噪声，反而保住了那部分真实信号。这与动手前「树模型应该最强」的预期相反。";
+    document.getElementById("f2").textContent =
+      "LightGBM、XGBoost、RandomForest 在「只买第一名」口径下 Sharpe 都在 2 以上，但多空组合 Sharpe 为负或接近 0。单边持仓的收益里有市场方向和个别标的的贡献，判断模型好坏要看对冲后的多空结果和 RankIC。";
+    document.getElementById("f3").textContent =
+      "首轮计算（" + meta.first_run.date + "）ElasticNet 的 ICIR 为 " + fx(first.icir, 2) + "，差 0.01 未过门槛，按规则不采用；用更新后的行情数据复算为 " + fx(en.icir, 2) +
+      "，刚好越过门槛。DSR " + fx(en.dsr, 2) + " 仍低于 0.95，统计上还不能证明不是运气。结论随数据小幅修订就在门槛两侧翻转，本身说明证据还不够。";
+
+    window.addEventListener("resize", function () { navChart.resize(); icChart.resize(); icirChart.resize(); });
+    document.documentElement.dataset.ready = "1";
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>药包 · 配药</title>
+<link rel="stylesheet" href="../shared/base.css">
+<link rel="stylesheet" href="yaobao.css?v=20261115-photos1">
+<link rel="stylesheet" href="../shared/education.css?v=20261115-photos1">
+<script src="../shared/static-api.js"></script>
+</head>
+<body>
+<svg class="sr-only" aria-hidden="true">
+  <filter id="seal-rough"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="2.2"/></filter>
+</svg>
+
+<main class="counter">
+  <div class="grid" id="grid" aria-label="柜台上八个药包，四行两列"></div>
+</main>
+
+<button class="redo" id="restart" aria-label="重新配一方" title="重新配一方"></button>
+
+<!-- 两包相同：药方笺 -->
+<div class="modal" id="fang" hidden>
+  <div class="fang-sheet" role="dialog" aria-modal="true" aria-labelledby="fang-name">
+    <div class="fang-photos" id="fang-photos"></div>
+    <div class="fang-text" id="fang-text"></div>
+    <button class="seal fang-close" id="fang-close" aria-label="收好">收</button>
+  </div>
+</div>
+
+<!-- 配齐 -->
+<div class="modal" id="done" hidden>
+  <div class="done-sheet" role="dialog" aria-modal="true">
+    <ol id="done-list"></ol>
+    <span class="seal done-seal">配齊</span>
+    <button class="redo redo-inline again" id="again" aria-label="再配一方" title="再配一方"></button>
+  </div>
+</div>
+
+<script type="module" src="../shared/redo.js"></script>
+<script type="module" src="yaobao.js?v=20261115-photos1"></script>
+</body>
+</html>

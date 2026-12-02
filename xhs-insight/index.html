@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>小红书接单需求观察</title>
+<meta name="description" content="在小红书按关键词搜索、采集帖子，用大模型逐条判断是否是付费外包需求及其类别，汇总出的数据报告。">
+<meta name="color-scheme" content="dark">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="glow" aria-hidden="true"></div>
+
+<header class="hero wrap">
+  <p class="eyebrow">数据报告 · <span data-k="range">2026-10-17 至 10-24</span></p>
+  <h1>小红书接单需求观察</h1>
+
+  <div class="kpis">
+    <div class="kpi kpi-main">
+      <div class="kpi-num" data-k="posts">—</div>
+      <div class="kpi-label">篇帖子</div>
+    </div>
+    <div class="kpi kpi-main accent">
+      <div class="kpi-num" data-k="paid">—</div>
+      <div class="kpi-label">篇写明付费的需求</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-num" data-k="keywords">—</div>
+      <div class="kpi-label">个关键词</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-num" data-k="batches">—</div>
+      <div class="kpi-label">批采集 · <span data-k="searches">—</span> 次搜索</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-num" data-k="categories">—</div>
+      <div class="kpi-label">个类别</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-num" data-k="verdicts">—</div>
+      <div class="kpi-label">条逐条判断</div>
+    </div>
+  </div>
+
+  <section class="panel funnel-panel" aria-labelledby="t-funnel">
+    <div class="panel-head">
+      <h2 id="t-funnel">从搜索卡片到付费需求</h2>
+    </div>
+    <div class="chart" id="c-funnel" style="height:260px" role="img" aria-label="从搜索卡片到写明付费需求的逐层数量"></div>
+  </section>
+</header>
+
+<main class="wrap">
+
+  <section class="panel" aria-labelledby="t-cat">
+    <div class="panel-head">
+      <h2 id="t-cat">付费需求按类别</h2>
+    </div>
+    <div class="chart" id="c-cat" style="height:600px" role="img" aria-label="各类别的需求帖与写明付费需求数量"></div>
+  </section>
+
+  <section class="panel" aria-labelledby="t-daily">
+    <div class="panel-head">
+      <h2 id="t-daily">每天冒出多少条</h2>
+      <p class="note">按发布日期计，只数完整翻过的日子；区间为 95% 泊松区间。</p>
+    </div>
+    <div class="rate-tiles" id="rate-tiles"></div>
+    <div class="grid2">
+      <div>
+        <h3>四类每天新发的付费需求</h3>
+        <div class="chart" id="c-arrival" style="height:330px" role="img" aria-label="四类每天新发布的写明付费需求数量"></div>
+      </div>
+      <div>
+        <h3>每轮采集新入库的付费需求</h3>
+        <div class="chart" id="c-intake" style="height:330px" role="img" aria-label="每个采集日第一次见到的写明付费需求，按类别堆叠"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" aria-labelledby="t-eff">
+    <div class="panel-head">
+      <h2 id="t-eff">搜索效率：每 10 张卡片里有几条付费需求</h2>
+      <p class="note">横线为 95% 区间，虚线为平均值 <b data-k="overall">—</b>。</p>
+    </div>
+    <div class="tabs" role="tablist" data-for="eff">
+      <button role="tab" aria-selected="true" data-v="groups">按要找的类别</button>
+      <button role="tab" aria-selected="false" data-v="keywords">按搜索词（前 20）</button>
+    </div>
+    <div class="chart" id="c-eff" style="height:620px" role="img" aria-label="各类别或各搜索词每 10 张卡片中的写明付费需求数"></div>
+  </section>
+
+  <section class="panel" aria-labelledby="t-ai">
+    <div class="panel-head">
+      <h2 id="t-ai">怎么提到 AI</h2>
+      <p class="note">范围：电脑活帖子（不含广告）及已读帖子的评论。</p>
+    </div>
+    <div class="ai-facts" id="ai-facts"></div>
+    <div class="tabs" role="tablist" data-for="ai">
+      <button role="tab" aria-selected="true" data-v="帖子">帖子</button>
+      <button role="tab" aria-selected="false" data-v="评论">评论</button>
+    </div>
+    <div class="chart" id="c-ai" style="height:340px" role="img" aria-label="各类帖子或评论里提到 AI 的方式"></div>
+  </section>
+
+  <section class="panel" aria-labelledby="t-method">
+    <div class="panel-head">
+      <h2 id="t-method">怎么做的</h2>
+    </div>
+    <ol class="flow">
+      <li>
+        <span class="step">1</span>
+        <h3>搜索采集</h3>
+        <p>按「有偿 + 交付物」组词搜索，「最新」排序每天增量翻页；不记作者信息。</p>
+        <p class="figs"><span data-k="searches">—</span> 次搜索 · <span data-k="cards">—</span> 张卡片 · 打开 <span data-k="opened">—</span> 篇 · <span data-k="comments">—</span> 条评论</p>
+      </li>
+      <li>
+        <span class="step">2</span>
+        <h3>入库去重</h3>
+        <p>每轮从原始记录重建数据库，同一篇帖子只留一条。</p>
+        <p class="figs"><span data-k="posts">—</span> 篇不重复的帖子</p>
+      </li>
+      <li>
+        <span class="step">3</span>
+        <h3>大模型逐条判断</h3>
+        <p>判断是否电脑活、买家或卖家、是否写明付费、类别、怎么提到 AI。</p>
+        <p class="figs"><span data-k="verdicts">—</span> 条判断 · <span data-k="categories">—</span> 个电脑活类别</p>
+      </li>
+      <li>
+        <span class="step">4</span>
+        <h3>人工更正与校准</h3>
+        <p>人工更正覆盖模型判断。换模型前抽 150 条对照：付费需求 18/20 一致，角色 90%，付费意向 97%。</p>
+        <p class="figs">本期人工更正 <span data-k="human">—</span> 条</p>
+      </li>
+      <li>
+        <span class="step">5</span>
+        <h3>汇总</h3>
+        <p>每轮重算搜索效率（Wilson 95% 区间）与每日新增。</p>
+        <p class="figs">风控提示 <span data-k="risk">—</span> 次</p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="panel" aria-labelledby="t-samples">
+    <div class="panel-head">
+      <h2 id="t-samples">抽样的帖子</h2>
+      <p class="note"><span data-k="nsamples">—</span> 篇，作者信息已去除，联系方式打码。</p>
+    </div>
+    <div class="tabs" role="tablist" data-for="samples">
+      <button role="tab" aria-selected="true" data-v="all">全部</button>
+      <button role="tab" aria-selected="false" data-v="paid">写明付费的需求</button>
+      <button role="tab" aria-selected="false" data-v="other">其他判断</button>
+    </div>
+    <div class="cards" id="cards"></div>
+  </section>
+
+</main>
+
+<footer class="wrap foot">
+  <p>数据时间 <span data-k="range">—</span>，<span data-k="days">—</span> 个采集日。</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

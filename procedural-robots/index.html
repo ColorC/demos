@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>程序化建模动画渲染：机器人</title>
+<meta name="description" content="三个机器人角色和一整层办公楼全部由 Blender Python 脚本生成，动作由程序步态和物理仿真算出，Cycles 出片。不使用图像或视频生成模型。">
+<meta name="color-scheme" content="dark">
+<style>
+:root{
+  --bg:#0b0c0e; --bg2:#121418; --panel:#16191e; --line:#262a31;
+  --fg:#e9e7e3; --mute:#9aa0a8; --dim:#6c727b;
+  --accent:#e0825c; --teal:#4fc2a0; --blue:#7c8cff;
+  --mono:"JetBrains Mono","Cascadia Code",Consolas,"SFMono-Regular",Menlo,monospace;
+  --sans:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.75 var(--sans);overflow-x:hidden}
+img,video{display:block;max-width:100%;height:auto}
+a{color:inherit}
+.wrap{max-width:1160px;margin-left:auto;margin-right:auto;padding-left:24px;padding-right:24px}
+.narrow{max-width:760px}
+
+/* 头部 */
+.hero{padding-top:72px;padding-bottom:28px}
+.eyebrow{margin:0 0 14px;color:var(--mute);font-size:13px;letter-spacing:.14em}
+.eyebrow b{color:var(--accent);font-weight:600}
+h1{margin:0;font-size:clamp(28px,5vw,48px);line-height:1.2;font-weight:700;letter-spacing:.01em}
+.lede{margin:18px 0 0;max-width:680px;color:#c9c6c0;font-size:17px}
+.film{position:relative;margin:36px auto 0;max-width:1400px;padding-left:24px;padding-right:24px}
+.film video,.film img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;background:#000}
+.cap{margin:10px 0 0;color:var(--dim);font-size:13px}
+.cap code{font-family:var(--mono);color:var(--mute);font-size:12px}
+
+/* 段落 */
+section{padding-top:104px}
+.sec-head{display:flex;gap:18px;align-items:baseline;margin-bottom:28px}
+.idx{font-family:var(--mono);color:var(--accent);font-size:14px}
+h2{margin:0;font-size:clamp(22px,3vw,30px);font-weight:650}
+.sec-note{margin:-10px 0 28px;color:var(--mute);max-width:720px}
+h3{margin:0 0 6px;font-size:17px;font-weight:650}
+p{margin:0 0 12px}
+
+.wide img{width:100%;border-radius:10px;background:#000}
+
+/* 角色卡 */
+.cast{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
+.cast div{border-top:2px solid var(--c);padding:14px 2px 0}
+.cast p{color:var(--mute);font-size:14.5px;margin:0}
+.cast .tag{font-family:var(--mono);font-size:12px;color:var(--c);letter-spacing:.08em}
+
+/* 三联 */
+.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.tri figure{margin:0}
+.tri img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:8px;background:#000}
+.tri figcaption{margin-top:8px;font-size:14px;color:var(--mute)}
+.tri figcaption b{color:var(--fg);font-weight:600;margin-right:6px}
+
+/* 流程 */
+.steps{display:grid;gap:56px;grid-template-columns:minmax(0,1fr)}
+.step > div{min-width:0}
+.step{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:36px;align-items:start}
+.step .txt p{color:#c9c6c0}
+.step .txt .k{font-family:var(--mono);font-size:12px;color:var(--accent);letter-spacing:.1em;margin-bottom:8px;display:block}
+.step ul{margin:6px 0 0;padding-left:18px;color:var(--mute);font-size:15px}
+.step li{margin:2px 0}
+pre{margin:0;background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:16px 18px;overflow-x:auto;
+  font:12.5px/1.65 var(--mono);color:#d6d3cc;tab-size:4;-webkit-overflow-scrolling:touch}
+pre .c{color:#7d848e}
+pre .s{color:#c9a46a}
+pre .f{color:#86b6ff}
+pre .n{color:#e59a7a}
+.src{display:block;margin-top:6px;font:12px var(--mono);color:var(--dim)}
+
+/* 片段 */
+.clips{display:grid;gap:40px}
+.clip video{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;background:#000}
+.clip .meta{display:flex;justify-content:space-between;gap:16px;margin-top:10px;flex-wrap:wrap}
+.clip .meta p{margin:0;color:#c9c6c0;max-width:760px}
+.clip .meta code{font-family:var(--mono);font-size:12px;color:var(--dim);white-space:nowrap}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+
+/* 对比 */
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cmp figure{margin:0}
+.cmp img{width:100%;border-radius:8px;background:#000}
+.cmp figcaption{margin-top:6px;font-size:13.5px;color:var(--mute)}
+.cmp figcaption b{color:var(--fg);font-weight:600}
+.cmp .rec b{color:var(--accent)}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:22px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mute);font-weight:500;font-size:13px}
+td.num{font-family:var(--mono);font-size:13px;white-space:nowrap}
+tr.rec td{color:var(--fg)}
+tr.rec td:first-child{color:var(--accent)}
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch}
+
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:28px}
+.facts div{border-left:1px solid var(--line);padding-left:14px}
+.facts .v{font-family:var(--mono);font-size:22px;color:var(--fg)}
+.facts .l{font-size:13px;color:var(--mute)}
+
+footer{margin-top:110px;padding-top:28px;padding-bottom:48px;border-top:1px solid var(--line);color:var(--dim);font-size:13.5px}
+footer p{margin:0 0 8px;max-width:820px}
+
+@media (max-width:860px){
+  .step{grid-template-columns:minmax(0,1fr);gap:16px}
+  .facts{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:640px){
+  .wrap,.film{padding-left:16px;padding-right:16px}
+  .hero{padding-top:48px;padding-bottom:20px}
+  .lede{font-size:16px}
+  section{padding-top:76px}
+  .cast{grid-template-columns:minmax(0,1fr);gap:14px}
+  .tri{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;-webkit-overflow-scrolling:touch;padding-bottom:6px}
+  .tri figure{flex:0 0 78%;scroll-snap-align:start}
+  .pair,.cmp{grid-template-columns:minmax(0,1fr)}
+  pre{font-size:11.5px;padding:12px 14px}
+}
+</style>
+</head>
+<body>
+
+<header class="wrap hero">
+  <p class="eyebrow"><b>非 AIGC</b> · Blender Python · 程序步态与物理仿真 · Cycles</p>
+  <h1>程序化建模动画渲染：机器人</h1>
+</header>
+
+<div class="film">
+  <video src="media/opening.mp4" poster="img/poster-opening.webp" autoplay muted loop playsinline preload="auto" aria-label="片头：三个机器人在绿幕前站上升降台，绿幕被抠成白色空间，立体片名落下"></video>
+  <p class="cap">片头 <code>镜头 0-2 · 8.6 秒</code></p>
+</div>
+
+<main>
+
+<section class="wrap" id="cast">
+  <div class="sec-head"><span class="idx">01</span><h2>角色</h2></div>
+  <div class="wide"><img src="img/lineup.webp" width="2400" height="1200" alt="三个机器人同框：蓝色圆球形六足机器人、橙色文件柜四足机器人、绿色电视机履带机器人" loading="lazy"></div>
+  <div class="cast">
+    <div style="--c:var(--blue)"><span class="tag">ORB</span><h3>六足圆球</h3></div>
+    <div style="--c:var(--accent)"><span class="tag">CABINET</span><h3>四足文件柜</h3></div>
+    <div style="--c:var(--teal)"><span class="tag">TELLY</span><h3>履带电视机</h3></div>
+  </div>
+</section>
+
+<section class="wrap" id="breakdown">
+  <div class="sec-head"><span class="idx">02</span><h2>线框 · 白模 · 成品</h2></div>
+  <div class="tri">
+    <figure><img src="img/cabinet-wire.webp" width="1080" height="1350" alt="文件柜机器人的线框渲染" loading="lazy"><figcaption><b>线框</b></figcaption></figure>
+    <figure><img src="img/cabinet-clay.webp" width="1080" height="1350" alt="文件柜机器人的灰色白模渲染" loading="lazy"><figcaption><b>白模</b></figcaption></figure>
+    <figure><img src="img/cabinet-final.webp" width="1080" height="1350" alt="文件柜机器人的最终材质渲染" loading="lazy"><figcaption><b>成品</b></figcaption></figure>
+  </div>
+</section>
+
+<section class="wrap" id="pipeline">
+  <div class="sec-head"><span class="idx">03</span><h2>脚本 → 模型 → 动画 → 渲染</h2></div>
+  <div class="steps">
+
+    <div class="step">
+      <div class="txt">
+        <span class="k">STEP 1 · 脚本建模</span>
+        <h3>一个零件库，三个角色函数</h3>
+        <p>零件库提供圆角盒、车削体、铰链、螺钉等基础件，每个角色一个函数摆放零件，再一次布尔切出接缝和开口。</p>
+      </div>
+      <div>
+<pre><span class="c"># 柜子：一整块圆角壳，接缝、脸窗、抽屉口都是真切出来的开口</span>
+CS, CL, CB = (<span class="n">0.56</span>, <span class="n">0.48</span>, <span class="n">0.84</span>), V((<span class="n">0</span>, <span class="n">0</span>, <span class="n">0.895</span>)), <span class="n">0.04</span>
+cab = <span class="f">box</span>(<span class="s">"c_cabinet"</span>, CS, CL, sh, CB, seg=<span class="n">5</span>)
+cuts = [<span class="f">groove</span>(<span class="s">"c_lid_seam"</span>, <span class="f">box</span>(<span class="s">"c_g1"</span>, (<span class="n">0.8</span>, <span class="n">0.8</span>, <span class="n">0.0045</span>), (<span class="n">0</span>, <span class="n">0</span>, <span class="n">1.2937</span>), sh, <span class="n">0</span>),
+               <span class="f">inner_box</span>(<span class="s">"c_g1i"</span>, CS, CL, CB, <span class="n">0.0065</span>, seam), sh, seam)]
+<span class="c"># 脸窗：一圈开口，屏幕模组坐在里面，四周留 6 毫米的缝</span>
+cuts.append(<span class="f">rbox</span>(<span class="s">"c_face_open"</span>, (<span class="n">0.489</span>, <span class="n">0.349</span>, <span class="n">0.07</span>), (<span class="n">0</span>, -<span class="n">0.268</span>, <span class="n">1.10</span>), seam, <span class="n">0.036</span>,
+                 zdir=(<span class="n">0</span>, -<span class="n">1</span>, <span class="n">0</span>), xdir=X))
+g = <span class="f">box</span>(<span class="s">"c_face_glass"</span>, (<span class="n">0.44</span>, <span class="n">0.08</span>, <span class="n">0.30</span>), (<span class="n">0</span>, -<span class="n">0.214</span>, <span class="n">1.10</span>), M[<span class="s">"glass"</span>], <span class="n">0.03</span>, seg=<span class="n">5</span>)
+<span class="f">screen_face</span>(<span class="s">"c"</span>, <span class="s">"c_body"</span>, g, <span class="n">0.105</span>, <span class="s">"eye_dot.svg"</span>, glow, <span class="s">"#FFDDBE"</span>)
+<span class="f">nameplate</span>(<span class="s">"c_name"</span>, <span class="s">"CABINET"</span>, (<span class="n">0</span>, -<span class="n">0.249</span>, <span class="n">0.845</span>), <span class="n">0.30</span>, <span class="n">0.095</span>, glow,
+          sub=<span class="s">"HUNAO STUDIO  NO.01"</span>, depth=<span class="n">0.02</span>)
+<span class="c"># …… 背板环缝、散热槽、沉头螺钉、柜底凹槽</span>
+<span class="f">carve</span>(cab, cuts + vents_cuts, rim=<span class="n">0.002</span>)   <span class="c"># 一次减掉，切口倒小角</span></pre>
+        <span class="src">bots.py · build_cabinet()</span>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="txt">
+        <span class="k">STEP 2 · 屏幕脸与单眼</span>
+        <h3>脸是从玻璃上切下来的一片</h3>
+        <p>屏幕玻璃最前面的平面切成单独带 UV 的节点，用来画单眼和表情。</p>
+      </div>
+      <div>
+<pre><span class="f">def</span> <span class="f">screen_face</span>(prefix, parent, glass, eye_r, svg, m_glow, glow_hex):
+    <span class="c">"""把玻璃块 glass 最前面那片平面切下来，单独做成 &lt;prefix&gt;_face（带 UV，
+    网页在上面画眼睛和表情）。切下来而不是在玻璃前面再贴一片：两片面叠在一起，实时渲染会闪。"""</span>
+    y0 = min((mw @ v.co).y <span class="f">for</span> v <span class="f">in</span> bm.verts)
+    front = [f <span class="f">for</span> f <span class="f">in</span> bm.faces <span class="f">if</span> all((mw @ v.co).y &lt; y0 + <span class="n">1e-5</span> <span class="f">for</span> v <span class="f">in</span> f.verts)]
+    <span class="c"># …… 复制成新网格，按正面投影铺 UV</span>
+    <span class="f">for</span> f <span class="f">in</span> fb.faces:
+        <span class="f">for</span> lp <span class="f">in</span> f.loops:
+            lp[uv].uv = ((lp.vert.co.x - x0) / w, (lp.vert.co.z - z0) / h)
+    bmesh.ops.delete(bm, geom=front, context=<span class="s">"FACES"</span>)
+    <span class="c"># ……</span>
+    <span class="f">ring</span>(prefix + <span class="s">"_eye_ring"</span>, eye_r, eye_r * <span class="n">0.8</span>, f, m_glow)
+    <span class="f">glyph</span>(prefix + <span class="s">"_eye_pupil"</span>, svg, <span class="f">eye_size</span>(svg, eye_r), f, m_glow)</pre>
+        <span class="src">kit.py · screen_face()</span>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="txt">
+        <span class="k">STEP 3 · 动画</span>
+        <h3>程序步态 + 物理仿真</h3>
+        <p>走路先在刚体仿真里走一遍（关节力矩有上限、脚底有摩擦），走通的段落烘成轨迹，预演和出片共用。</p>
+      </div>
+      <div>
+<pre><span class="c">// 阻尼弹簧：x 追 target，k 刚度、c 阻尼</span>
+<span class="f">function</span> <span class="f">spring</span>(k, c) {
+  <span class="f">return</span> {
+    x: <span class="n">0</span>, v: <span class="n">0</span>,
+    <span class="f">step</span>(target, dt) { <span class="c">// 分小步积分，粗步长也不发散</span>
+      <span class="f">const</span> n = Math.max(<span class="n">1</span>, Math.ceil(dt * <span class="n">240</span>)); <span class="f">const</span> h = dt / n
+      <span class="f">for</span> (<span class="f">let</span> i = <span class="n">0</span>; i &lt; n; i += <span class="n">1</span>) { <span class="f">const</span> a = -k * (<span class="f">this</span>.x - target) - c * <span class="f">this</span>.v; <span class="f">this</span>.v += a * h; <span class="f">this</span>.x += <span class="f">this</span>.v * h }
+      <span class="f">return</span> <span class="f">this</span>.x
+    },
+  }
+}</pre>
+        <span class="src">gait.js · 身体弹簧</span>
+<pre style="margin-top:14px"><span class="c"># ---- 分力：摩擦金字塔内非负最小二乘 ----</span>
+beta, _ = <span class="f">nnls</span>(Abig, bbig, maxiter=<span class="n">200</span>)
+fsol = Dbig @ (beta + beta0)
+<span class="f">for</span> j, i <span class="f">in</span> enumerate(cl):
+    mujoco.<span class="f">mj_jacGeom</span>(model, data, jac, <span class="f">None</span>, fid[i])
+    tau[<span class="n">3</span> * i:<span class="n">3</span> * i + <span class="n">3</span>] = -jac[:, dadr[i]].T @ fsol[<span class="n">3</span> * j:<span class="n">3</span> * j + <span class="n">3</span>] + data.qfrc_bias[dadr[i]]</pre>
+        <span class="src">sim3.py · 支撑腿控制</span>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="txt">
+        <span class="k">STEP 4 · 渲染</span>
+        <h3>逐帧矩阵进 Blender，Cycles 出片</h3>
+        <p>导出每帧相机和节点矩阵，Blender 读入打关键帧，换出片材质后用 Cycles 渲染。</p>
+      </div>
+      <div>
+<pre><span class="f">for</span> fi, fr <span class="f">in</span> enumerate(frames):
+    f = fi + <span class="n">1</span>
+    <span class="f">for</span> o, n <span class="f">in</span> zip(anim, names):
+        o.matrix_world = C @ m3(fr[<span class="s">"nodes"</span>][n]) @ Ci   <span class="c"># three（Y 朝上）→ Blender（Z 朝上）</span>
+        o.keyframe_insert(<span class="s">"location"</span>, frame=f)
+        o.keyframe_insert(<span class="s">"rotation_quaternion"</span>, frame=f)
+        o.keyframe_insert(<span class="s">"scale"</span>, frame=f)
+
+<span class="f">elif</span> PRESET == <span class="s">"lite"</span>:   <span class="c"># 低采样但反弹次数照现行：误差主要来自砍反弹，不是采样</span>
+    cy.samples = int(opt(<span class="s">"--samples"</span>, <span class="n">8</span>))
+    cy.use_light_tree = <span class="f">True</span>
+    cy.denoising_input_passes, cy.denoising_prefilter, cy.denoising_quality = \
+        <span class="s">"RGB_ALBEDO_NORMAL"</span>, <span class="s">"ACCURATE"</span>, <span class="s">"HIGH"</span></pre>
+        <span class="src">film_render.py · 动作导入与渲染预设</span>
+      </div>
+    </div>
+
+  </div>
+  <div class="facts">
+    <div><div class="v">~7,000</div><div class="l">行 Blender 建模、出片脚本</div></div>
+    <div><div class="v">237,143</div><div class="l">个三角形（三个角色），共面 0、穿模 0</div></div>
+    <div><div class="v">9,945</div><div class="l">帧终渲，平均 6.8 秒/帧</div></div>
+    <div><div class="v">21 / 22</div><div class="l">个走路段落采用物理仿真轨迹</div></div>
+  </div>
+</section>
+
+<section class="wrap" id="clips">
+  <div class="sec-head"><span class="idx">04</span><h2>成片片段</h2></div>
+  <div class="clips">
+    <div class="clip">
+      <video src="media/walk.mp4" poster="img/poster-walk.webp" muted loop playsinline preload="none" data-autoplay aria-label="文件柜机器人抱着档案往前走，圆球机器人跟在旁边"></video>
+      <div class="meta"><code>镜头 1-7 · 8.7 秒</code></div>
+    </div>
+    <div class="clip">
+      <video src="media/lobby.mp4" poster="img/poster-lobby.webp" muted loop playsinline preload="none" data-autoplay aria-label="圆球机器人正面近景，接前厅低机位透视镜头"></video>
+      <div class="meta"><code>镜头 1-2 + 1-4 · 10.1 秒</code></div>
+    </div>
+    <div class="clip">
+      <video src="media/closeup.mp4" poster="img/poster-closeup.webp" muted loop playsinline preload="none" data-autoplay aria-label="圆球机器人和文件柜、电视机机器人的近景互动"></video>
+      <div class="meta"><code>镜头 3-8 + 5-6 + 5-7b · 12.3 秒</code></div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" id="office">
+  <div class="sec-head"><span class="idx">05</span><h2>办公楼</h2></div>
+  <div class="wide"><img src="img/floor.webp" width="1920" height="928" alt="整层办公楼的等角俯瞰渲染" loading="lazy"></div>
+</section>
+
+<section class="wrap" id="render">
+  <div class="sec-head"><span class="idx">06</span><h2>渲染方式对比</h2></div>
+  <p class="sec-note">同一前厅镜头各渲 48 帧，与 Cycles 512 采样参考画面比 SSIM（RTX 3060）。</p>
+  <div class="cmp">
+    <figure><img src="img/cmp-ref.webp" width="960" height="486" alt="Cycles 512 采样参考画面" loading="lazy"><figcaption><b>参考</b> · Cycles 512 采样 · 161 秒/帧</figcaption></figure>
+    <figure class="rec"><img src="img/cmp-lite.webp" width="960" height="486" alt="Cycles 8 采样保留反弹" loading="lazy"><figcaption><b>采用</b> · Cycles 8 采样，保留反弹 · 7.3 秒/帧</figcaption></figure>
+    <figure><img src="img/cmp-cycles32.webp" width="960" height="486" alt="Cycles 32 采样" loading="lazy"><figcaption><b>原先</b> · Cycles 32 采样 · 14.7 秒/帧</figcaption></figure>
+    <figure><img src="img/cmp-eevee.webp" width="960" height="486" alt="EEVEE 光追" loading="lazy"><figcaption><b>EEVEE</b> · 光追 · 18.1 秒/帧</figcaption></figure>
+  </div>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>方式</th><th>秒/帧（前厅 / 近景）</th><th>耗时</th><th>SSIM（前厅 / 近景）</th></tr></thead>
+      <tbody>
+        <tr><td>Cycles 32 采样</td><td class="num">14.7 / 14.0</td><td class="num">100%</td><td class="num">0.977 / 0.992</td></tr>
+        <tr class="rec"><td>Cycles 8 采样 · 保留反弹（采用）</td><td class="num">7.3 / 6.8</td><td class="num">约 48%</td><td class="num">0.963 / 0.987</td></tr>
+        <tr><td>Cycles 8 采样 · 砍反弹</td><td class="num">6.8 / 6.5</td><td class="num">约 46%</td><td class="num">0.949 / 0.982</td></tr>
+        <tr><td>EEVEE 光追</td><td class="num">18.1 / 5.5</td><td class="num">124% / 39%</td><td class="num">0.871 / 0.927</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+</main>
+
+<footer class="wrap">
+  <p>显示器、键盘、绿植等通用小件使用公开模型库成品。</p>
+</footer>
+
+<script>
+(function(){
+  var vids = document.querySelectorAll('video[data-autoplay]');
+  if (!('IntersectionObserver' in window)) { vids.forEach(function(v){ v.autoplay = true; v.play().catch(function(){}); }); return; }
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      var v = e.target;
+      if (e.isIntersecting) { var p = v.play(); if (p) p.catch(function(){}); }
+      else v.pause();
+    });
+  }, {threshold: 0.25});
+  vids.forEach(function(v){ io.observe(v); });
+})();
+</script>
+</body>
+</html>

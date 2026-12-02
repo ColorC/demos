@@ -1,0 +1,1431 @@
+{
+  "sourceRevision": "1bea61defdb48e50b6999c6e7e2223eb4552d531",
+  "sourceDirty": false,
+  "modules": [
+    {
+      "path": "public/js/ui/assetUrls.js",
+      "bytes": 8417
+    },
+    {
+      "path": "server/data.js",
+      "bytes": 7177593
+    },
+    {
+      "path": "server/match/board.js",
+      "bytes": 14630
+    },
+    {
+      "path": "server/match/finalAssault.js",
+      "bytes": 9530
+    },
+    {
+      "path": "server/match/gamedata.js",
+      "bytes": 30387
+    },
+    {
+      "path": "server/match/waves.js",
+      "bytes": 37119
+    },
+    {
+      "path": "server/modes/independent/battle.js",
+      "bytes": 11710
+    },
+    {
+      "path": "server/modes/independent/catalog.js",
+      "bytes": 5459298
+    },
+    {
+      "path": "server/modes/independent/display.js",
+      "bytes": 6770
+    },
+    {
+      "path": "server/modes/independent/enemyBalance.js",
+      "bytes": 1482
+    },
+    {
+      "path": "server/modes/independent/equipment.js",
+      "bytes": 14269
+    },
+    {
+      "path": "server/modes/independent/inheritance.js",
+      "bytes": 7047
+    },
+    {
+      "path": "server/modes/independent/keywordGear.js",
+      "bytes": 1959
+    },
+    {
+      "path": "server/modes/independent/native.js",
+      "bytes": 65692
+    },
+    {
+      "path": "server/modes/independent/prizes.js",
+      "bytes": 17455
+    },
+    {
+      "path": "server/modes/independent/session.js",
+      "bytes": 53725
+    },
+    {
+      "path": "server/modes/independent/summary.js",
+      "bytes": 12599
+    },
+    {
+      "path": "server/modes/independent/warbandPrep.js",
+      "bytes": 3596
+    },
+    {
+      "path": "server/sim/Battle.js",
+      "bytes": 13896
+    },
+    {
+      "path": "server/sim/ai.js",
+      "bytes": 58678
+    },
+    {
+      "path": "server/sim/battle/blocking.js",
+      "bytes": 8522
+    },
+    {
+      "path": "server/sim/battle/combat.js",
+      "bytes": 3691
+    },
+    {
+      "path": "server/sim/battle/deploy.js",
+      "bytes": 24834
+    },
+    {
+      "path": "server/sim/battle/displacement.js",
+      "bytes": 21804
+    },
+    {
+      "path": "server/sim/battle/economy.js",
+      "bytes": 5615
+    },
+    {
+      "path": "server/sim/battle/events.js",
+      "bytes": 6500
+    },
+    {
+      "path": "server/sim/battle/hooks.js",
+      "bytes": 8220
+    },
+    {
+      "path": "server/sim/battle/lifecycle.js",
+      "bytes": 15740
+    },
+    {
+      "path": "server/sim/battle/players.js",
+      "bytes": 13976
+    },
+    {
+      "path": "server/sim/battle/queries.js",
+      "bytes": 15371
+    },
+    {
+      "path": "server/sim/battle/spawns.js",
+      "bytes": 11938
+    },
+    {
+      "path": "server/sim/battle/status.js",
+      "bytes": 22896
+    },
+    {
+      "path": "server/sim/battle/summons.js",
+      "bytes": 12379
+    },
+    {
+      "path": "server/sim/battle/tiles.js",
+      "bytes": 15514
+    },
+    {
+      "path": "server/sim/battle/util.js",
+      "bytes": 567
+    },
+    {
+      "path": "server/sim/body.js",
+      "bytes": 6590
+    },
+    {
+      "path": "server/sim/buffs.js",
+      "bytes": 14520
+    },
+    {
+      "path": "server/sim/constants.js",
+      "bytes": 18606
+    },
+    {
+      "path": "server/sim/content/bands.js",
+      "bytes": 1307
+    },
+    {
+      "path": "server/sim/content/bands/battle.js",
+      "bytes": 14845
+    },
+    {
+      "path": "server/sim/content/bands/meta.js",
+      "bytes": 24909
+    },
+    {
+      "path": "server/sim/content/bonds.js",
+      "bytes": 2015
+    },
+    {
+      "path": "server/sim/content/bonds/addon.js",
+      "bytes": 823
+    },
+    {
+      "path": "server/sim/content/bonds/addon/battle.js",
+      "bytes": 41096
+    },
+    {
+      "path": "server/sim/content/bonds/addon/meta.js",
+      "bytes": 6853
+    },
+    {
+      "path": "server/sim/content/bonds/core.js",
+      "bytes": 41944
+    },
+    {
+      "path": "server/sim/content/bosses.js",
+      "bytes": 74257
+    },
+    {
+      "path": "server/sim/content/choices.js",
+      "bytes": 27237
+    },
+    {
+      "path": "server/sim/content/devices.js",
+      "bytes": 30538
+    },
+    {
+      "path": "server/sim/content/enemies.js",
+      "bytes": 22705
+    },
+    {
+      "path": "server/sim/content/enemies/archetypes.js",
+      "bytes": 39956
+    },
+    {
+      "path": "server/sim/content/enemies/dot.js",
+      "bytes": 10164
+    },
+    {
+      "path": "server/sim/content/enemies/element.js",
+      "bytes": 12494
+    },
+    {
+      "path": "server/sim/content/enemies/fly.js",
+      "bytes": 18967
+    },
+    {
+      "path": "server/sim/content/enemies/helpers.js",
+      "bytes": 20996
+    },
+    {
+      "path": "server/sim/content/enemies/invisible.js",
+      "bytes": 11459
+    },
+    {
+      "path": "server/sim/content/enemies/leaders.js",
+      "bytes": 56768
+    },
+    {
+      "path": "server/sim/content/enemies/reflection.js",
+      "bytes": 3593
+    },
+    {
+      "path": "server/sim/content/enemies/special.js",
+      "bytes": 29041
+    },
+    {
+      "path": "server/sim/content/enemies/times.js",
+      "bytes": 10456
+    },
+    {
+      "path": "server/sim/content/garrisons.js",
+      "bytes": 551
+    },
+    {
+      "path": "server/sim/content/garrisons/battle.js",
+      "bytes": 24170
+    },
+    {
+      "path": "server/sim/content/garrisons/meta.js",
+      "bytes": 21072
+    },
+    {
+      "path": "server/sim/content/generic.js",
+      "bytes": 27805
+    },
+    {
+      "path": "server/sim/content/independent/battle.js",
+      "bytes": 134144
+    },
+    {
+      "path": "server/sim/content/independent/keywordGear.js",
+      "bytes": 15483
+    },
+    {
+      "path": "server/sim/content/independent/warband.js",
+      "bytes": 9295
+    },
+    {
+      "path": "server/sim/content/index.js",
+      "bytes": 16049
+    },
+    {
+      "path": "server/sim/content/items.js",
+      "bytes": 662
+    },
+    {
+      "path": "server/sim/content/items/battle.js",
+      "bytes": 51760
+    },
+    {
+      "path": "server/sim/content/items/meta.js",
+      "bytes": 12339
+    },
+    {
+      "path": "server/sim/content/kits/index.js",
+      "bytes": 11818
+    },
+    {
+      "path": "server/sim/content/kits/ops/chess_char_1_01-inside.js",
+      "bytes": 3549
+    },
+    {
+      "path": "server/sim/content/kits/ops/chess_char_1_02-yak.js",
+      "bytes": 1259
+    },
+    {
+      "path": "server/sim/content/kits/ops/chess_char_1_03-leizi.js",
+      "bytes": 1733
+    },
+    {
+      "path": "server/sim/content/kits/ops/chess_char_1_04-udflow.js",
+      "bytes": 3244
+    },
+    {
+      "path": "server/sim/content/kits/ops/chess_char_1_05-vigna.js",
+      "bytes": 1867
+    },
+    {
+      "path": "server/sim/content/kits/ops/chess_char_1_06-vendla.js",
+      "bytes": 5249
+    },
+    {
+      "path": "server/sim/content/kits/ops/chess_char_1_07-prove.js",
+      "bytes": 3734
+    },
+    {
+      "path": "server/sim/content/kits/ops/chess_char_1_08-texas.js",
+      "bytes": 2474
+    },
+    {
+      "path": "server/sim/content/kits/ops/chess_char_1_09-caper.js",
+      "bytes": 1975
+    },
+    {
+      "path": "server/sim/content/kits/ops/chess_char_1_10-sunbr.js",
+      "bytes": 5359
+    },
+    {
+      "path": "server/sim/content/kits/ops/chess_char_1_11-skgoat.js",
+      "bytes": 844
+    },
+    {
+      "path": "server/sim/content/kits/ops/chess_char_1_12-estell.js",
+      "bytes": 1968
+    },
+    {
+      "path": "server/sim/content/kits/ops/chess_char_1_13-podego.js",
+      "bytes": 3563
+    },
+    {
+      "path": "server/sim/content/kits/ops/chess_char_1_14-greyy.js",
+      "bytes": 1233
+    },
+    {
+      "path": "server/sim/content/kits/ops/chess_char_1_15-pithst.js",
+      "bytes": 3364
+    },
+    {
+      "path": "server/sim/content/kits/ops/chess_char_1_16-tinman.js",
+      "bytes": 4333
+    },
+    {
+      "path": "server/sim/content/kits/ops/chess_char_1_17-indigo.js",
+      "bytes": 4415
+    },
+    {
+      "path": "server/sim/content/kits/ops/chess_char_1_18-utage.js",
+      "bytes": 3527
+    },
+    {
+      "path": "server/sim/content/kits/ops/chess_char_1_19-wildmn.js",
+      "bytes": 3766
+    },
+    {
+      "path": "server/sim/content/kits/ops/chess_char_1_20-liskam.js",
+      "bytes": 4689
+    },
+    {
+      "path": "server/sim/content/kits/ops/chess_char_2_01-excu.js",
+      "bytes": 1407
+    },
+    {
+      "path": "server/sim/content/kits/ops/chess_char_2_02-silent.js",
+      "bytes": 3464
+    },
+    {
+      "path": "server/sim/content/kits/ops/chess_char_2_03-slchan.js",
+      "bytes": 2273
+    },
+    {
+      "path": "server/sim/content/kits/ops/chess_char_2_04-grabds.js",
+      "bytes": 2627
+    },
+    {
+      "path": "server/sim/content/kits/ops/chess_char_2_05-harold.js",
+      "bytes": 3396
+    },
+    {
+      "path": "server/sim/content/kits/ops/chess_char_2_06-papyrs.js",
+      "bytes": 5180
+    },
+    {
+      "path": "server/sim/content/kits/ops/chess_char_2_07-ghost.js",
+      "bytes": 1970
+    },
+    {
+      "path": "server/sim/content/kits/ops/chess_char_2_08-bubble.js",
+      "bytes": 2176
+    },
+    {
+      "path": "server/sim/content/kits/ops/chess_char_2_09-humus.js",
+      "bytes": 2898
+    },
+    {
+      "path": "server/sim/content/kits/ops/chess_char_2_10-rockr.js",
+      "bytes": 6007
+    },
+    {
+      "path": "server/sim/content/kits/ops/chess_char_2_11-kazema.js",
+      "bytes": 4191
+    },
+    {
+      "path": "server/sim/content/kits/ops/chess_char_2_12-gravel.js",
+      "bytes": 4364
+    },
+    {
+      "path": "server/sim/content/kits/ops/chess_char_2_13-tippi.js",
+      "bytes": 4851
+    },
+    {
+      "path": "server/sim/content/kits/ops/chess_char_2_14-flower.js",
+      "bytes": 2017
+    },
+    {
+      "path": "server/sim/content/kits/ops/chess_char_2_15-akkord.js",
+      "bytes": 2294
+    },
+    {
+      "path": "server/sim/content/kits/ops/chess_char_2_16-whitew.js",
+      "bytes": 2599
+    },
+    {
+      "path": "server/sim/content/kits/ops/chess_char_2_17-branch.js",
+      "bytes": 2741
+    },
+    {
+      "path": "server/sim/content/kits/ops/chess_char_2_18-ashlok.js",
+      "bytes": 2157
+    },
+    {
+      "path": "server/sim/content/kits/ops/chess_char_2_19-tinman.js",
+      "bytes": 2912
+    },
+    {
+      "path": "server/sim/content/kits/ops/chess_char_3_01-angel.js",
+      "bytes": 2957
+    },
+    {
+      "path": "server/sim/content/kits/ops/chess_char_3_02-ayer.js",
+      "bytes": 3217
+    },
+    {
+      "path": "server/sim/content/kits/ops/chess_char_3_03-swire.js",
+      "bytes": 1781
+    },
+    {
+      "path": "server/sim/content/kits/ops/chess_char_3_04-swire2.js",
+      "bytes": 19138
+    },
+    {
+      "path": "server/sim/content/kits/ops/chess_char_3_05-skadi.js",
+      "bytes": 3379
+    },
+    {
+      "path": "server/sim/content/kits/ops/chess_char_3_06-philae.js",
+      "bytes": 6658
+    },
+    {
+      "path": "server/sim/content/kits/ops/chess_char_3_07-forcer.js",
+      "bytes": 4299
+    },
+    {
+      "path": "server/sim/content/kits/ops/chess_char_3_08-mint.js",
+      "bytes": 4681
+    },
+    {
+      "path": "server/sim/content/kits/ops/chess_char_3_09-haini.js",
+      "bytes": 2782
+    },
+    {
+      "path": "server/sim/content/kits/ops/chess_char_3_10-pinecn.js",
+      "bytes": 3053
+    },
+    {
+      "path": "server/sim/content/kits/ops/chess_char_3_11-snhunt.js",
+      "bytes": 4000
+    },
+    {
+      "path": "server/sim/content/kits/ops/chess_char_3_12-blemsh.js",
+      "bytes": 8597
+    },
+    {
+      "path": "server/sim/content/kits/ops/chess_char_3_13-malist.js",
+      "bytes": 1373
+    },
+    {
+      "path": "server/sim/content/kits/ops/chess_char_3_14-slbell.js",
+      "bytes": 2498
+    },
+    {
+      "path": "server/sim/content/kits/ops/chess_char_3_15-vodfox.js",
+      "bytes": 1546
+    },
+    {
+      "path": "server/sim/content/kits/ops/chess_char_3_16-snakek.js",
+      "bytes": 1356
+    },
+    {
+      "path": "server/sim/content/kits/ops/chess_char_3_17-shotst.js",
+      "bytes": 2215
+    },
+    {
+      "path": "server/sim/content/kits/ops/chess_char_3_18-vulpis.js",
+      "bytes": 8172
+    },
+    {
+      "path": "server/sim/content/kits/ops/chess_char_3_19-vigil.js",
+      "bytes": 19869
+    },
+    {
+      "path": "server/sim/content/kits/ops/chess_char_3_20-kjera.js",
+      "bytes": 6989
+    },
+    {
+      "path": "server/sim/content/kits/ops/chess_char_3_21-archet.js",
+      "bytes": 6231
+    },
+    {
+      "path": "server/sim/content/kits/ops/chess_char_4_01-rmixer.js",
+      "bytes": 10360
+    },
+    {
+      "path": "server/sim/content/kits/ops/chess_char_4_02-mostma.js",
+      "bytes": 3854
+    },
+    {
+      "path": "server/sim/content/kits/ops/chess_char_4_03-kjera.js",
+      "bytes": 1516
+    },
+    {
+      "path": "server/sim/content/kits/ops/chess_char_4_04-ines.js",
+      "bytes": 10460
+    },
+    {
+      "path": "server/sim/content/kits/ops/chess_char_4_05-beewax.js",
+      "bytes": 4016
+    },
+    {
+      "path": "server/sim/content/kits/ops/chess_char_4_06-kroos2.js",
+      "bytes": 2493
+    },
+    {
+      "path": "server/sim/content/kits/ops/chess_char_4_07-bpipe.js",
+      "bytes": 3395
+    },
+    {
+      "path": "server/sim/content/kits/ops/chess_char_4_08-rosesa.js",
+      "bytes": 2750
+    },
+    {
+      "path": "server/sim/content/kits/ops/chess_char_4_09-mizuki.js",
+      "bytes": 3816
+    },
+    {
+      "path": "server/sim/content/kits/ops/chess_char_4_10-aroma.js",
+      "bytes": 4808
+    },
+    {
+      "path": "server/sim/content/kits/ops/chess_char_4_11-cathy.js",
+      "bytes": 2081
+    },
+    {
+      "path": "server/sim/content/kits/ops/chess_char_4_12-glady.js",
+      "bytes": 6588
+    },
+    {
+      "path": "server/sim/content/kits/ops/chess_char_4_13-gnosis.js",
+      "bytes": 6898
+    },
+    {
+      "path": "server/sim/content/kits/ops/chess_char_4_14-lionhd.js",
+      "bytes": 2052
+    },
+    {
+      "path": "server/sim/content/kits/ops/chess_char_4_15-reckpr.js",
+      "bytes": 2318
+    },
+    {
+      "path": "server/sim/content/kits/ops/chess_char_4_16-texas2.js",
+      "bytes": 8657
+    },
+    {
+      "path": "server/sim/content/kits/ops/chess_char_4_17-hsguma.js",
+      "bytes": 3218
+    },
+    {
+      "path": "server/sim/content/kits/ops/chess_char_4_18-mudrok.js",
+      "bytes": 6252
+    },
+    {
+      "path": "server/sim/content/kits/ops/chess_char_4_19-flamtl.js",
+      "bytes": 7207
+    },
+    {
+      "path": "server/sim/content/kits/ops/chess_char_4_20-fartth.js",
+      "bytes": 6264
+    },
+    {
+      "path": "server/sim/content/kits/ops/chess_char_4_21-plosis.js",
+      "bytes": 1253
+    },
+    {
+      "path": "server/sim/content/kits/ops/chess_char_4_22-svrash.js",
+      "bytes": 3039
+    },
+    {
+      "path": "server/sim/content/kits/ops/chess_char_4_23-gvial2.js",
+      "bytes": 4637
+    },
+    {
+      "path": "server/sim/content/kits/ops/chess_char_4_24-billro.js",
+      "bytes": 9977
+    },
+    {
+      "path": "server/sim/content/kits/ops/chess_char_4_25-cetsyr.js",
+      "bytes": 9428
+    },
+    {
+      "path": "server/sim/content/kits/ops/chess_char_4_26-bldsk.js",
+      "bytes": 3929
+    },
+    {
+      "path": "server/sim/content/kits/ops/chess_char_5_01-excu2.js",
+      "bytes": 7638
+    },
+    {
+      "path": "server/sim/content/kits/ops/chess_char_5_02-titi.js",
+      "bytes": 11362
+    },
+    {
+      "path": "server/sim/content/kits/ops/chess_char_5_03-blaze2.js",
+      "bytes": 10665
+    },
+    {
+      "path": "server/sim/content/kits/ops/chess_char_5_04-bldsk.js",
+      "bytes": 3341
+    },
+    {
+      "path": "server/sim/content/kits/ops/chess_char_5_05-ulpia.js",
+      "bytes": 13178
+    },
+    {
+      "path": "server/sim/content/kits/ops/chess_char_5_06-etlchi.js",
+      "bytes": 11808
+    },
+    {
+      "path": "server/sim/content/kits/ops/chess_char_5_07-surtr.js",
+      "bytes": 6927
+    },
+    {
+      "path": "server/sim/content/kits/ops/chess_char_5_08-horn.js",
+      "bytes": 8820
+    },
+    {
+      "path": "server/sim/content/kits/ops/chess_char_5_09-cetsyr.js",
+      "bytes": 7353
+    },
+    {
+      "path": "server/sim/content/kits/ops/chess_char_5_10-lisa.js",
+      "bytes": 4578
+    },
+    {
+      "path": "server/sim/content/kits/ops/chess_char_5_11-demkni.js",
+      "bytes": 6431
+    },
+    {
+      "path": "server/sim/content/kits/ops/chess_char_5_12-dusk.js",
+      "bytes": 6823
+    },
+    {
+      "path": "server/sim/content/kits/ops/chess_char_5_13-ghost2.js",
+      "bytes": 6688
+    },
+    {
+      "path": "server/sim/content/kits/ops/chess_char_5_14-svash2.js",
+      "bytes": 11630
+    },
+    {
+      "path": "server/sim/content/kits/ops/chess_char_5_15-thorn2.js",
+      "bytes": 15183
+    },
+    {
+      "path": "server/sim/content/kits/ops/chess_char_5_16-plosis.js",
+      "bytes": 1129
+    },
+    {
+      "path": "server/sim/content/kits/ops/chess_char_5_17-f12yin.js",
+      "bytes": 4330
+    },
+    {
+      "path": "server/sim/content/kits/ops/chess_char_5_18-gvial2.js",
+      "bytes": 2537
+    },
+    {
+      "path": "server/sim/content/kits/ops/chess_char_5_19-mlynar.js",
+      "bytes": 8804
+    },
+    {
+      "path": "server/sim/content/kits/ops/chess_char_5_20-aglina.js",
+      "bytes": 4962
+    },
+    {
+      "path": "server/sim/content/kits/ops/chess_char_5_21-sntlla.js",
+      "bytes": 4816
+    },
+    {
+      "path": "server/sim/content/kits/ops/chess_char_5_22-nymph.js",
+      "bytes": 6278
+    },
+    {
+      "path": "server/sim/content/kits/ops/chess_char_5_23-reckpr.js",
+      "bytes": 2783
+    },
+    {
+      "path": "server/sim/content/kits/ops/chess_char_6_01-lemuen.js",
+      "bytes": 15567
+    },
+    {
+      "path": "server/sim/content/kits/ops/chess_char_6_02-sbell2.js",
+      "bytes": 12516
+    },
+    {
+      "path": "server/sim/content/kits/ops/chess_char_6_03-yu.js",
+      "bytes": 10077
+    },
+    {
+      "path": "server/sim/content/kits/ops/chess_char_6_04-skadi2.js",
+      "bytes": 12626
+    },
+    {
+      "path": "server/sim/content/kits/ops/chess_char_6_05-pasngr.js",
+      "bytes": 7051
+    },
+    {
+      "path": "server/sim/content/kits/ops/chess_char_6_06-pepe.js",
+      "bytes": 6289
+    },
+    {
+      "path": "server/sim/content/kits/ops/chess_char_6_07-siege2.js",
+      "bytes": 7654
+    },
+    {
+      "path": "server/sim/content/kits/ops/chess_char_6_08-reed2.js",
+      "bytes": 7368
+    },
+    {
+      "path": "server/sim/content/kits/ops/chess_char_6_09-cello.js",
+      "bytes": 8583
+    },
+    {
+      "path": "server/sim/content/kits/ops/chess_char_6_10-nymph.js",
+      "bytes": 3914
+    },
+    {
+      "path": "server/sim/content/kits/ops/chess_char_6_11-mlyss.js",
+      "bytes": 19660
+    },
+    {
+      "path": "server/sim/content/kits/ops/chess_char_6_12-rosmon.js",
+      "bytes": 5403
+    },
+    {
+      "path": "server/sim/content/kits/ops/chess_char_6_13-angel2.js",
+      "bytes": 10509
+    },
+    {
+      "path": "server/sim/content/kits/ops/chess_char_6_14-lumen.js",
+      "bytes": 6793
+    },
+    {
+      "path": "server/sim/content/kits/ops/chess_char_6_15-qiubai.js",
+      "bytes": 5714
+    },
+    {
+      "path": "server/sim/content/kits/ops/chess_char_6_16-halo2.js",
+      "bytes": 8063
+    },
+    {
+      "path": "server/sim/content/kits/ops/chess_char_6_17-nearl2.js",
+      "bytes": 8218
+    },
+    {
+      "path": "server/sim/content/kits/ops/chess_char_6_18-whitw2.js",
+      "bytes": 19394
+    },
+    {
+      "path": "server/sim/content/kits/ops/chess_char_6_19-blkkgt.js",
+      "bytes": 7938
+    },
+    {
+      "path": "server/sim/content/kits/ops/chess_char_6_20-agoat2.js",
+      "bytes": 8098
+    },
+    {
+      "path": "server/sim/content/kits/ops/op-aglna2.js",
+      "bytes": 24880
+    },
+    {
+      "path": "server/sim/content/kits/ops/op-amgoat.js",
+      "bytes": 13622
+    },
+    {
+      "path": "server/sim/content/kits/ops/op-aphris.js",
+      "bytes": 20291
+    },
+    {
+      "path": "server/sim/content/kits/ops/op-ascln.js",
+      "bytes": 16181
+    },
+    {
+      "path": "server/sim/content/kits/ops/op-bgsnow.js",
+      "bytes": 14330
+    },
+    {
+      "path": "server/sim/content/kits/ops/op-cerber.js",
+      "bytes": 12077
+    },
+    {
+      "path": "server/sim/content/kits/ops/op-cgbird.js",
+      "bytes": 11138
+    },
+    {
+      "path": "server/sim/content/kits/ops/op-chen.js",
+      "bytes": 14128
+    },
+    {
+      "path": "server/sim/content/kits/ops/op-chen2.js",
+      "bytes": 17578
+    },
+    {
+      "path": "server/sim/content/kits/ops/op-chen3.js",
+      "bytes": 22708
+    },
+    {
+      "path": "server/sim/content/kits/ops/op-chyue.js",
+      "bytes": 14384
+    },
+    {
+      "path": "server/sim/content/kits/ops/op-clemnt.js",
+      "bytes": 13682
+    },
+    {
+      "path": "server/sim/content/kits/ops/op-closur.js",
+      "bytes": 25338
+    },
+    {
+      "path": "server/sim/content/kits/ops/op-cqbw.js",
+      "bytes": 22094
+    },
+    {
+      "path": "server/sim/content/kits/ops/op-crosly.js",
+      "bytes": 16285
+    },
+    {
+      "path": "server/sim/content/kits/ops/op-demetr.js",
+      "bytes": 21453
+    },
+    {
+      "path": "server/sim/content/kits/ops/op-doroth.js",
+      "bytes": 20298
+    },
+    {
+      "path": "server/sim/content/kits/ops/op-ebnhlz.js",
+      "bytes": 21733
+    },
+    {
+      "path": "server/sim/content/kits/ops/op-gdglow.js",
+      "bytes": 11215
+    },
+    {
+      "path": "server/sim/content/kits/ops/op-haak.js",
+      "bytes": 13143
+    },
+    {
+      "path": "server/sim/content/kits/ops/op-haruka.js",
+      "bytes": 16779
+    },
+    {
+      "path": "server/sim/content/kits/ops/op-headb2.js",
+      "bytes": 19832
+    },
+    {
+      "path": "server/sim/content/kits/ops/op-helage.js",
+      "bytes": 8146
+    },
+    {
+      "path": "server/sim/content/kits/ops/op-heyak.js",
+      "bytes": 17853
+    },
+    {
+      "path": "server/sim/content/kits/ops/op-hodrer.js",
+      "bytes": 12842
+    },
+    {
+      "path": "server/sim/content/kits/ops/op-hsgma2.js",
+      "bytes": 21837
+    },
+    {
+      "path": "server/sim/content/kits/ops/op-huang.js",
+      "bytes": 15298
+    },
+    {
+      "path": "server/sim/content/kits/ops/op-ifrit.js",
+      "bytes": 15013
+    },
+    {
+      "path": "server/sim/content/kits/ops/op-irene.js",
+      "bytes": 14376
+    },
+    {
+      "path": "server/sim/content/kits/ops/op-ironmn.js",
+      "bytes": 27438
+    },
+    {
+      "path": "server/sim/content/kits/ops/op-jesca2.js",
+      "bytes": 21197
+    },
+    {
+      "path": "server/sim/content/kits/ops/op-judge.js",
+      "bytes": 13738
+    },
+    {
+      "path": "server/sim/content/kits/ops/op-kalts.js",
+      "bytes": 18400
+    },
+    {
+      "path": "server/sim/content/kits/ops/op-kalts2.js",
+      "bytes": 23881
+    },
+    {
+      "path": "server/sim/content/kits/ops/op-leizi2.js",
+      "bytes": 23412
+    },
+    {
+      "path": "server/sim/content/kits/ops/op-lessng.js",
+      "bytes": 11718
+    },
+    {
+      "path": "server/sim/content/kits/ops/op-lin.js",
+      "bytes": 16098
+    },
+    {
+      "path": "server/sim/content/kits/ops/op-ling.js",
+      "bytes": 17257
+    },
+    {
+      "path": "server/sim/content/kits/ops/op-lmlee.js",
+      "bytes": 15545
+    },
+    {
+      "path": "server/sim/content/kits/ops/op-logos.js",
+      "bytes": 17804
+    },
+    {
+      "path": "server/sim/content/kits/ops/op-mantra.js",
+      "bytes": 19113
+    },
+    {
+      "path": "server/sim/content/kits/ops/op-mcnist.js",
+      "bytes": 25352
+    },
+    {
+      "path": "server/sim/content/kits/ops/op-mgllan.js",
+      "bytes": 14890
+    },
+    {
+      "path": "server/sim/content/kits/ops/op-monstr.js",
+      "bytes": 22478
+    },
+    {
+      "path": "server/sim/content/kits/ops/op-narant.js",
+      "bytes": 17413
+    },
+    {
+      "path": "server/sim/content/kits/ops/op-nasti.js",
+      "bytes": 28647
+    },
+    {
+      "path": "server/sim/content/kits/ops/op-necras.js",
+      "bytes": 27513
+    },
+    {
+      "path": "server/sim/content/kits/ops/op-nian.js",
+      "bytes": 12204
+    },
+    {
+      "path": "server/sim/content/kits/ops/op-pallas.js",
+      "bytes": 11691
+    },
+    {
+      "path": "server/sim/content/kits/ops/op-phatm2.js",
+      "bytes": 26342
+    },
+    {
+      "path": "server/sim/content/kits/ops/op-phatom.js",
+      "bytes": 17294
+    },
+    {
+      "path": "server/sim/content/kits/ops/op-phenxi.js",
+      "bytes": 16467
+    },
+    {
+      "path": "server/sim/content/kits/ops/op-poca.js",
+      "bytes": 11702
+    },
+    {
+      "path": "server/sim/content/kits/ops/op-radian.js",
+      "bytes": 20046
+    },
+    {
+      "path": "server/sim/content/kits/ops/op-ray.js",
+      "bytes": 21442
+    },
+    {
+      "path": "server/sim/content/kits/ops/op-saga.js",
+      "bytes": 16085
+    },
+    {
+      "path": "server/sim/content/kits/ops/op-shining.js",
+      "bytes": 10102
+    },
+    {
+      "path": "server/sim/content/kits/ops/op-shu.js",
+      "bytes": 21659
+    },
+    {
+      "path": "server/sim/content/kits/ops/op-shwaz.js",
+      "bytes": 10495
+    },
+    {
+      "path": "server/sim/content/kits/ops/op-siege.js",
+      "bytes": 8289
+    },
+    {
+      "path": "server/sim/content/kits/ops/op-sleach.js",
+      "bytes": 22978
+    },
+    {
+      "path": "server/sim/content/kits/ops/op-slent2.js",
+      "bytes": 20354
+    },
+    {
+      "path": "server/sim/content/kits/ops/op-thorns.js",
+      "bytes": 16976
+    },
+    {
+      "path": "server/sim/content/kits/ops/op-thumpy.js",
+      "bytes": 21098
+    },
+    {
+      "path": "server/sim/content/kits/ops/op-typhon.js",
+      "bytes": 13745
+    },
+    {
+      "path": "server/sim/content/kits/ops/op-veen.js",
+      "bytes": 15864
+    },
+    {
+      "path": "server/sim/content/kits/ops/op-vvana.js",
+      "bytes": 20335
+    },
+    {
+      "path": "server/sim/content/kits/ops/op-wang.js",
+      "bytes": 28241
+    },
+    {
+      "path": "server/sim/content/kits/ops/op-weedy.js",
+      "bytes": 19398
+    },
+    {
+      "path": "server/sim/content/kits/ops/op-wisdel.js",
+      "bytes": 19976
+    },
+    {
+      "path": "server/sim/content/kits/ops/op-zumama.js",
+      "bytes": 9706
+    },
+    {
+      "path": "server/sim/content/kits/ops/op-zuole.js",
+      "bytes": 16793
+    },
+    {
+      "path": "server/sim/content/kits/ops/standin-accast.js",
+      "bytes": 6064
+    },
+    {
+      "path": "server/sim/content/kits/ops/standin-acfend.js",
+      "bytes": 6693
+    },
+    {
+      "path": "server/sim/content/kits/ops/standin-acguad.js",
+      "bytes": 5130
+    },
+    {
+      "path": "server/sim/content/kits/ops/standin-acmedc.js",
+      "bytes": 5405
+    },
+    {
+      "path": "server/sim/content/kits/ops/standin-acnipe.js",
+      "bytes": 6320
+    },
+    {
+      "path": "server/sim/content/kits/ops/standin-acpion.js",
+      "bytes": 8322
+    },
+    {
+      "path": "server/sim/content/kits/ops/standin-acspec.js",
+      "bytes": 7415
+    },
+    {
+      "path": "server/sim/content/kits/ops/standin-acsupo.js",
+      "bytes": 9866
+    },
+    {
+      "path": "server/sim/content/kits/ops/standin-sharp2.js",
+      "bytes": 3806
+    },
+    {
+      "path": "server/sim/content/kits/shared/summoner.js",
+      "bytes": 10307
+    },
+    {
+      "path": "server/sim/content/kits/shared/tier1.js",
+      "bytes": 17072
+    },
+    {
+      "path": "server/sim/content/kits/shared/tier2.js",
+      "bytes": 1801
+    },
+    {
+      "path": "server/sim/content/kits/shared/tier3.js",
+      "bytes": 14014
+    },
+    {
+      "path": "server/sim/content/kits/shared/tier4.js",
+      "bytes": 11666
+    },
+    {
+      "path": "server/sim/content/kits/shared/tier5.js",
+      "bytes": 14033
+    },
+    {
+      "path": "server/sim/content/kits/shared/tier6.js",
+      "bytes": 20525
+    },
+    {
+      "path": "server/sim/content/nativeVictoriaKazimierzSiracusa.js",
+      "bytes": 29491
+    },
+    {
+      "path": "server/sim/content/newnativekits.js",
+      "bytes": 29306
+    },
+    {
+      "path": "server/sim/content/resonance/battle.js",
+      "bytes": 49652
+    },
+    {
+      "path": "server/sim/content/resonance/equipment.js",
+      "bytes": 17354
+    },
+    {
+      "path": "server/sim/content/resonance/kits.js",
+      "bytes": 30210
+    },
+    {
+      "path": "server/sim/content/resonance/operator-adaptations.js",
+      "bytes": 15891
+    },
+    {
+      "path": "server/sim/content/resonance/pacts.js",
+      "bytes": 55082
+    },
+    {
+      "path": "server/sim/content/resonance/prototype-economy.js",
+      "bytes": 41156
+    },
+    {
+      "path": "server/sim/content/resonance/prototype-gear.js",
+      "bytes": 3688
+    },
+    {
+      "path": "server/sim/content/resonance/prototype-installer.js",
+      "bytes": 2677
+    },
+    {
+      "path": "server/sim/content/resonance/prototype-meta.js",
+      "bytes": 7593
+    },
+    {
+      "path": "server/sim/content/resonance/prototype-pacts.js",
+      "bytes": 70337
+    },
+    {
+      "path": "server/sim/content/resonance/prototype-rating.js",
+      "bytes": 4168
+    },
+    {
+      "path": "server/sim/content/resonance/prototype-signatures.js",
+      "bytes": 7137
+    },
+    {
+      "path": "server/sim/content/resonance/prototype-source-gear.js",
+      "bytes": 2439
+    },
+    {
+      "path": "server/sim/content/resonance/prototype-strategies.js",
+      "bytes": 19429
+    },
+    {
+      "path": "server/sim/content/resonance/spec.js",
+      "bytes": 1412
+    },
+    {
+      "path": "server/sim/content/resonance/stronghold-pacts.js",
+      "bytes": 34801
+    },
+    {
+      "path": "server/sim/content/support/index.js",
+      "bytes": 18641
+    },
+    {
+      "path": "server/sim/content/support/meta.js",
+      "bytes": 4506
+    },
+    {
+      "path": "server/sim/content/tokens.js",
+      "bytes": 107498
+    },
+    {
+      "path": "server/sim/content/traitMods.js",
+      "bytes": 14729
+    },
+    {
+      "path": "server/sim/damage.js",
+      "bytes": 51174
+    },
+    {
+      "path": "server/sim/detmath.js",
+      "bytes": 12452
+    },
+    {
+      "path": "server/sim/dir.js",
+      "bytes": 4788
+    },
+    {
+      "path": "server/sim/fear.js",
+      "bytes": 11378
+    },
+    {
+      "path": "server/sim/grid.js",
+      "bytes": 31202
+    },
+    {
+      "path": "server/sim/professions.js",
+      "bytes": 46757
+    },
+    {
+      "path": "server/sim/projectiles.js",
+      "bytes": 2824
+    },
+    {
+      "path": "server/sim/rng.js",
+      "bytes": 1975
+    },
+    {
+      "path": "server/sim/simdata.js",
+      "bytes": 46579
+    },
+    {
+      "path": "server/sim/skills.js",
+      "bytes": 44134
+    },
+    {
+      "path": "server/sim/snapshot.js",
+      "bytes": 11207
+    },
+    {
+      "path": "server/sim/targeting.js",
+      "bytes": 17489
+    },
+    {
+      "path": "server/sim/units.js",
+      "bytes": 14940
+    },
+    {
+      "path": "shared/constants.js",
+      "bytes": 16718
+    },
+    {
+      "path": "shared/damageIncrease.js",
+      "bytes": 771
+    },
+    {
+      "path": "shared/diy.js",
+      "bytes": 17250
+    },
+    {
+      "path": "shared/highGround.js",
+      "bytes": 1988
+    },
+    {
+      "path": "shared/i18n.js",
+      "bytes": 25349
+    },
+    {
+      "path": "shared/i18nPacks.js",
+      "bytes": 8890
+    },
+    {
+      "path": "shared/independentBadgeStats.js",
+      "bytes": 2154
+    },
+    {
+      "path": "shared/independentInventory.js",
+      "bytes": 1343
+    },
+    {
+      "path": "shared/independentRules.js",
+      "bytes": 4761
+    },
+    {
+      "path": "shared/loadoutRecord.js",
+      "bytes": 11280
+    },
+    {
+      "path": "shared/potential.js",
+      "bytes": 11608
+    },
+    {
+      "path": "shared/protocol.js",
+      "bytes": 39636
+    },
+    {
+      "path": "shared/resonance/catalog.js",
+      "bytes": 13614913
+    },
+    {
+      "path": "shared/resonance/faction-roster.js",
+      "bytes": 4834
+    },
+    {
+      "path": "shared/resonance/faction-season-v2.js",
+      "bytes": 4931
+    },
+    {
+      "path": "shared/resonance/faction-season.js",
+      "bytes": 8113
+    },
+    {
+      "path": "shared/resonance/generic-strategies.js",
+      "bytes": 6208
+    },
+    {
+      "path": "shared/resonance/native-effect-scale.js",
+      "bytes": 1018
+    },
+    {
+      "path": "shared/resonance/native-pact-copy.js",
+      "bytes": 9016
+    },
+    {
+      "path": "shared/resonance/native-power.js",
+      "bytes": 4180
+    },
+    {
+      "path": "shared/resonance/operator-adaptations.js",
+      "bytes": 15408
+    },
+    {
+      "path": "shared/resonance/prototype-critical.js",
+      "bytes": 1308
+    },
+    {
+      "path": "shared/resonance/prototype-economy.js",
+      "bytes": 46467
+    },
+    {
+      "path": "shared/resonance/prototype-form.js",
+      "bytes": 899
+    },
+    {
+      "path": "shared/resonance/prototype-labs.js",
+      "bytes": 950
+    },
+    {
+      "path": "shared/resonance/prototype-resistance.js",
+      "bytes": 1566
+    },
+    {
+      "path": "shared/resonance/prototype-season.js",
+      "bytes": 582956
+    },
+    {
+      "path": "shared/resonance/prototype-source-gear.js",
+      "bytes": 3725
+    },
+    {
+      "path": "shared/resonance/season-registry.js",
+      "bytes": 1641
+    },
+    {
+      "path": "shared/resonance/stronghold-pacts.js",
+      "bytes": 26485
+    },
+    {
+      "path": "shared/standIn.js",
+      "bytes": 9052
+    },
+    {
+      "path": "shared/warbandSchema.js",
+      "bytes": 4477
+    }
+  ],
+  "totalBytes": 31570071
+}

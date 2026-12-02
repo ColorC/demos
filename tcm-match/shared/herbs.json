@@ -1,0 +1,308 @@
+{
+ "source": "《中国药典》2020年版一部，经神农Alpha（西湖大学神农计划）收录",
+ "herbs": [
+  {
+   "nameT": "人參",
+   "guji": [
+    [
+     "氣味",
+     "甘、微苦、微溫。"
+    ],
+    [
+     "歸經",
+     "歸脾、肺、心、腎經。"
+    ],
+    [
+     "功能",
+     "大補元氣、復脈固脫、補脾益肺、生津養血、安神益智。"
+    ],
+    [
+     "主治",
+     "用於體虛欲脫、肢冷脈微、脾虛食少、肺虛喘咳、津傷口渴、內熱消渴、氣血虧虛、久病虛羸、驚悸失眠、陽痿宮冷。"
+    ],
+    [
+     "用量",
+     "三至九克。另煎兌服。也可研粉吞服、一次二克、一日二次。"
+    ],
+    [
+     "禁忌",
+     "不宜與藜蘆、五靈脂同用。"
+    ]
+   ],
+   "id": "renshen",
+   "name": "人参",
+   "pinyin": "rén shēn",
+   "latin": "Ginseng Radix et Rhizoma",
+   "monograph": "人参",
+   "toxic": false,
+   "warning": "",
+   "warningT": "",
+   "weighGrams": 6,
+   "pharmacopoeia": {
+    "性": "微温。",
+    "味": "甘、微苦。",
+    "归经": "归脾、肺、心、肾经。",
+    "功能": "大补元气，复脉固脱，补脾益肺，生津养血，安神益智。",
+    "主治": "用于体虚欲脱，肢冷脉微，脾虚食少，肺虚喘咳，津伤口渴，内热消渴，气血亏虚，久病虚羸，惊悸失眠，阳痿宫冷。",
+    "用量": "3～9g。",
+    "用法": "另煎兑服；也可研粉吞服，一次2g，一日2次。",
+    "注意": "不宜与藜芦、五灵脂同用。"
+   },
+   "sourceUrl": "https://shennongalpha.westlake.edu.cn/zh/knowledge/nmm-001r",
+   "illus": "../shared/herbs/renshen-illus.webp",
+   "cutout": "../shared/herbs/renshen-cutout.webp",
+   "parts": "../shared/herbs/renshen-parts.jpg",
+   "illusCredit": "AI 图像模型生成"
+  },
+  {
+   "nameT": "甘草",
+   "guji": [
+    [
+     "氣味",
+     "甘、平。"
+    ],
+    [
+     "歸經",
+     "歸心、肺、脾、胃經。"
+    ],
+    [
+     "功能",
+     "補脾益氣、清熱解毒、祛痰止咳、緩急止痛、調和諸藥。"
+    ],
+    [
+     "主治",
+     "用於脾胃虛弱、倦怠乏力、心悸氣短、咳嗽痰多、脘腹、四肢攣急疼痛、癰腫瘡毒、緩解藥物毒性、烈性。"
+    ],
+    [
+     "用量",
+     "二至十克。"
+    ],
+    [
+     "禁忌",
+     "不宜與海藻、京大戟、紅大戟、甘遂、芫花同用。"
+    ]
+   ],
+   "id": "gancao",
+   "name": "甘草",
+   "pinyin": "gān cǎo",
+   "latin": "Glycyrrhizae Radix et Rhizoma",
+   "monograph": "甘草",
+   "toxic": false,
+   "warning": "",
+   "warningT": "",
+   "weighGrams": 6,
+   "pharmacopoeia": {
+    "性": "平。",
+    "味": "甘。",
+    "归经": "归心、肺、脾、胃经。",
+    "功能": "补脾益气，清热解毒，祛痰止咳，缓急止痛，调和诸药。",
+    "主治": "用于脾胃虚弱，倦怠乏力，心悸气短，咳嗽痰多，脘腹、四肢挛急疼痛，痈肿疮毒，缓解药物毒性、烈性。",
+    "用量": "2～10g.",
+    "用法": "无。",
+    "注意": "不宜与海藻、京大戟、红大戟、甘遂、芫花同用。"
+   },
+   "sourceUrl": "https://shennongalpha.westlake.edu.cn/zh/knowledge/nmm-00m9",
+   "illus": "../shared/herbs/gancao-illus.webp",
+   "cutout": "../shared/herbs/gancao-cutout.webp",
+   "parts": "../shared/herbs/gancao-parts.jpg",
+   "illusCredit": "AI 图像模型生成"
+  },
+  {
+   "nameT": "金銀花",
+   "guji": [
+    [
+     "氣味",
+     "甘、寒。"
+    ],
+    [
+     "歸經",
+     "歸肺、心、胃經。"
+    ],
+    [
+     "功能",
+     "清熱解毒、疏散風熱。"
+    ],
+    [
+     "主治",
+     "用於癰腫疔瘡、喉痹、丹毒、熱毒血痢、風熱感冒、溫病發熱。"
+    ],
+    [
+     "用量",
+     "六至十五克。"
+    ]
+   ],
+   "id": "jinyinhua",
+   "name": "金银花",
+   "pinyin": "jīn yín huā",
+   "latin": "Lonicerae Japonicae Flos",
+   "monograph": "金银花",
+   "toxic": false,
+   "warning": "",
+   "warningT": "",
+   "weighGrams": 10,
+   "pharmacopoeia": {
+    "性": "寒。",
+    "味": "甘。",
+    "归经": "归肺、心、胃经。",
+    "功能": "清热解毒，疏散风热。",
+    "主治": "用于痈肿疔疮，喉痹，丹毒，热毒血痢，风热感冒，温病发热。",
+    "用量": "6～15g。",
+    "用法": "无。"
+   },
+   "sourceUrl": "https://shennongalpha.westlake.edu.cn/zh/knowledge/nmm-01ae",
+   "illus": "../shared/herbs/jinyinhua-illus.webp",
+   "cutout": "../shared/herbs/jinyinhua-cutout.webp",
+   "parts": "../shared/herbs/jinyinhua-parts.jpg",
+   "illusCredit": "AI 图像模型生成"
+  },
+  {
+   "nameT": "烏梅",
+   "guji": [
+    [
+     "氣味",
+     "酸、澀、平。"
+    ],
+    [
+     "歸經",
+     "歸肝、脾、肺、大腸經。"
+    ],
+    [
+     "功能",
+     "斂肺、澀腸、生津、安蛔。"
+    ],
+    [
+     "主治",
+     "用於肺虛久咳、久瀉久痢、虛熱消渴、蛔厥嘔吐腹痛。"
+    ],
+    [
+     "用量",
+     "六至十二克。"
+    ]
+   ],
+   "id": "wumei",
+   "name": "乌梅",
+   "pinyin": "wū méi",
+   "latin": "Mume Fructus",
+   "monograph": "乌梅",
+   "toxic": false,
+   "warning": "",
+   "warningT": "",
+   "weighGrams": 9,
+   "pharmacopoeia": {
+    "性": "平。",
+    "味": "酸、涩。",
+    "归经": "归肝、脾、肺、大肠经。",
+    "功能": "敛肺，涩肠，生津，安蛔。",
+    "主治": "用于肺虚久咳，久泻久痢，虚热消渴，蛔厥呕吐腹痛。",
+    "用量": "6～12g。",
+    "用法": "无。"
+   },
+   "sourceUrl": "https://shennongalpha.westlake.edu.cn/zh/knowledge/nmm-008w",
+   "illus": "../shared/herbs/wumei-illus.webp",
+   "cutout": "../shared/herbs/wumei-cutout.webp",
+   "parts": "../shared/herbs/wumei-parts.jpg",
+   "illusCredit": "AI 图像模型生成"
+  },
+  {
+   "nameT": "乾薑",
+   "guji": [
+    [
+     "氣味",
+     "辛、熱。"
+    ],
+    [
+     "歸經",
+     "歸脾、胃、腎、心、肺經。"
+    ],
+    [
+     "功能",
+     "溫中散寒、回陽通脈、溫肺化飲。"
+    ],
+    [
+     "主治",
+     "用於脘腹冷痛、嘔吐泄瀉、肢冷脈微、寒飲喘咳。"
+    ],
+    [
+     "用量",
+     "三至十克。"
+    ]
+   ],
+   "id": "ganjiang",
+   "name": "干姜",
+   "pinyin": "gān jiāng",
+   "latin": "Zingiberis Rhizoma",
+   "monograph": "干姜",
+   "toxic": false,
+   "warning": "",
+   "warningT": "",
+   "weighGrams": 6,
+   "pharmacopoeia": {
+    "性": "热。",
+    "味": "辛。",
+    "归经": "归脾、胃、肾、心、肺经。",
+    "功能": "温中散寒，回阳通脉，温肺化饮。",
+    "主治": "用于脘腹冷痛，呕吐泄泻，肢冷脉微，寒饮喘咳。",
+    "用量": "3～10g。",
+    "用法": "无。"
+   },
+   "sourceUrl": "https://shennongalpha.westlake.edu.cn/zh/knowledge/nmm-003g",
+   "illus": "../shared/herbs/ganjiang-illus.webp",
+   "cutout": "../shared/herbs/ganjiang-cutout.webp",
+   "parts": "../shared/herbs/ganjiang-parts.jpg",
+   "illusCredit": "AI 图像模型生成"
+  },
+  {
+   "nameT": "吳茱萸",
+   "guji": [
+    [
+     "氣味",
+     "辛、苦、熱。"
+    ],
+    [
+     "毒",
+     "有小毒。"
+    ],
+    [
+     "歸經",
+     "歸肝、脾、胃、腎經。"
+    ],
+    [
+     "功能",
+     "散寒止痛、降逆止嘔、助陽止瀉。"
+    ],
+    [
+     "主治",
+     "用於厥陰頭痛、寒疝腹痛、寒濕腳氣、經行腹痛、脘腹脹痛、嘔吐吞酸、五更泄瀉。"
+    ],
+    [
+     "用量",
+     "二至五克。外用適量。"
+    ]
+   ],
+   "id": "wuzhuyu",
+   "name": "吴茱萸",
+   "pinyin": "wú zhū yú",
+   "latin": "Euodiae Fructus",
+   "monograph": "吴茱萸",
+   "toxic": true,
+   "warning": "药典载其有小毒，用量仅 2～5 克。须经医师辨证使用，切勿自行购服或加量。",
+   "warningT": "藥典載其有小毒、用量僅 二～五 克。須經醫師辨證使用、切勿自行購服或加量。",
+   "weighGrams": 3,
+   "pharmacopoeia": {
+    "性": "热。",
+    "毒性": "有小毒。",
+    "味": "辛、苦。",
+    "归经": "归肝、脾、胃、肾经。",
+    "功能": "散寒止痛，降逆止呕，助阳止泻。",
+    "主治": "用于厥阴头痛，寒疝腹痛，寒湿脚气，经行腹痛，脘腹胀痛，呕吐吞酸，五更泄泻。",
+    "用量": "2～5g。",
+    "用法": "外用适量。"
+   },
+   "sourceUrl": "https://shennongalpha.westlake.edu.cn/zh/knowledge/nmm-012w",
+   "illus": "../shared/herbs/wuzhuyu-illus.webp",
+   "cutout": "../shared/herbs/wuzhuyu-cutout.webp",
+   "parts": "../shared/herbs/wuzhuyu-parts.jpg",
+   "illusCredit": "AI 图像模型生成"
+  }
+ ]
+}

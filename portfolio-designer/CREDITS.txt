@@ -1,0 +1,22 @@
+图片来源 / Image credits（Unsplash License，已裁切、调色并压缩为 webp）
+
+img/hero.webp — Fernando Valero — https://unsplash.com/photos/person-working-on-laptop-by-a-sunlit-window-OSSg4KsYFOE
+img/paper.webp — Amol Srivastava — https://unsplash.com/photos/an-open-book-with-numbers-on-it-fEV25a2TPDs
+img/paper-2.webp — Brands&People — https://unsplash.com/photos/white-and-black-box-on-white-table-V9zInThgKa4
+img/paper-3.webp — Brett Jordan — https://unsplash.com/photos/text-eIHaN6Azykw
+img/shanlan.webp — Mikayla Bronkema — https://unsplash.com/photos/white-ceramic-vase-with-white-flower-YGESVhrFD2M
+img/shanlan-2.webp — Mikayla Bronkema — https://unsplash.com/photos/white-ceramic-bowl-on-white-table-IUVRYigR4ag
+img/shanlan-3.webp — 五玄土 ORIENTO — https://unsplash.com/photos/white-teacup-on-saucer-near-teapot-cmWUcVSJWOw
+img/studio.webp — Kelly Sikkema — https://unsplash.com/photos/green-plant-on-white-ceramic-pot-VO7qjSeRGCo
+img/suguang.webp — Jocelyn Morales — https://unsplash.com/photos/brown-ceramic-cup-on-white-ceramic-saucer-85u5oGSBJ1s
+img/suguang-2.webp — cafeconcetto — https://unsplash.com/photos/a-small-metal-container-4fXPCj0_828
+img/suguang-3.webp — Mildlee — https://unsplash.com/photos/brown-cardboard-box-on-white-table-fMveBTz2qWw
+img/void.webp — Clarisse Croset — https://unsplash.com/photos/gray-concrete-building-under-white-sky-during-daytime-be2lj7tGAI0
+img/void-2.webp — David Werbrouck — https://unsplash.com/photos/underground-parking-lot-in-dim-light-VsejBFGkeyM
+img/void-3.webp — Rubén García — https://unsplash.com/photos/photography-of-white-concrete-stairs-R-wQExeiGrc
+
+字体：Cormorant Garamond、Inter、JetBrains Mono、Noto Serif SC（SIL Open Font License，Noto Serif SC 已按页面用字子集化）。
+脚本库：GSAP 3.12.5、Lenis 1.1.20、three.js 0.160.0（按各自许可证随页分发）。
+页面中的人物、品牌、项目与数据均为虚构，仅作演示。
+fonts/flex.woff2：Roboto Flex 可变字体（SIL Open Font License），仅保留姓名用字。
+three.js 0.160.0（MIT）用于作品图 WebGL 图像层。

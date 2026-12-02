@@ -1,0 +1,1737 @@
+{
+ "overall_per10": 1.66,
+ "groups": [
+  {
+   "group": "修图/P图",
+   "keywords": 4,
+   "cards": 718,
+   "paid": 198,
+   "per10": 2.76,
+   "ci": [
+    2.44,
+    3.1
+   ],
+   "best": {
+    "keyword": "有偿 修图",
+    "sort": "最新",
+    "per10": 3.3
+   }
+  },
+  {
+   "group": "PPT/课件",
+   "keywords": 3,
+   "cards": 597,
+   "paid": 159,
+   "per10": 2.66,
+   "ci": [
+    2.32,
+    3.03
+   ],
+   "best": {
+    "keyword": "有偿 课件",
+    "sort": "最新",
+    "per10": 3.98
+   }
+  },
+  {
+   "group": "设计/海报/Logo/头像",
+   "keywords": 7,
+   "cards": 297,
+   "paid": 57,
+   "per10": 1.92,
+   "ci": [
+    1.51,
+    2.41
+   ],
+   "best": {
+    "keyword": "有偿 设计",
+    "sort": "综合",
+    "per10": 4.05
+   }
+  },
+  {
+   "group": "泛词（不限类别）",
+   "keywords": 2,
+   "cards": 172,
+   "paid": 31,
+   "per10": 1.8,
+   "ci": [
+    1.3,
+    2.44
+   ],
+   "best": {
+    "keyword": "有偿求助",
+    "sort": "综合",
+    "per10": 2.15
+   }
+  },
+  {
+   "group": "Excel/数据分析",
+   "keywords": 5,
+   "cards": 200,
+   "paid": 34,
+   "per10": 1.7,
+   "ci": [
+    1.24,
+    2.28
+   ],
+   "best": {
+    "keyword": "有偿 数据分析",
+    "sort": "综合",
+    "per10": 3.33
+   }
+  },
+  {
+   "group": "科研/论文辅助",
+   "keywords": 3,
+   "cards": 113,
+   "paid": 19,
+   "per10": 1.68,
+   "ci": [
+    1.1,
+    2.48
+   ],
+   "best": {
+    "keyword": "有偿 文献",
+    "sort": "综合",
+    "per10": 2.56
+   }
+  },
+  {
+   "group": "3D建模/CAD/效果图",
+   "keywords": 7,
+   "cards": 603,
+   "paid": 95,
+   "per10": 1.58,
+   "ci": [
+    1.31,
+    1.89
+   ],
+   "best": {
+    "keyword": "有偿 效果图",
+    "sort": "综合",
+    "per10": 3.51
+   }
+  },
+  {
+   "group": "视频/配音/字幕",
+   "keywords": 6,
+   "cards": 262,
+   "paid": 37,
+   "per10": 1.41,
+   "ci": [
+    1.04,
+    1.89
+   ],
+   "best": {
+    "keyword": "有偿 做视频",
+    "sort": "综合",
+    "per10": 2.05
+   }
+  },
+  {
+   "group": "装软件/电脑问题",
+   "keywords": 4,
+   "cards": 157,
+   "paid": 22,
+   "per10": 1.4,
+   "ci": [
+    0.94,
+    2.03
+   ],
+   "best": {
+    "keyword": "有偿 电脑",
+    "sort": "综合",
+    "per10": 1.75
+   }
+  },
+  {
+   "group": "AI生图",
+   "keywords": 5,
+   "cards": 233,
+   "paid": 30,
+   "per10": 1.29,
+   "ci": [
+    0.92,
+    1.78
+   ],
+   "best": {
+    "keyword": "有偿 AI写真",
+    "sort": "综合",
+    "per10": 1.62
+   }
+  },
+  {
+   "group": "作业/课设/竞赛",
+   "keywords": 6,
+   "cards": 224,
+   "paid": 28,
+   "per10": 1.25,
+   "ci": [
+    0.88,
+    1.75
+   ],
+   "best": {
+    "keyword": "有偿 解题",
+    "sort": "综合",
+    "per10": 1.84
+   }
+  },
+  {
+   "group": "写作/文案/翻译/简历",
+   "keywords": 6,
+   "cards": 214,
+   "paid": 26,
+   "per10": 1.21,
+   "ci": [
+    0.84,
+    1.72
+   ],
+   "best": {
+    "keyword": "有偿 简历",
+    "sort": "综合",
+    "per10": 1.94
+   }
+  },
+  {
+   "group": "文档排版/Word",
+   "keywords": 5,
+   "cards": 187,
+   "paid": 21,
+   "per10": 1.12,
+   "ci": [
+    0.75,
+    1.66
+   ],
+   "best": {
+    "keyword": "有偿 word",
+    "sort": "综合",
+    "per10": 2.82
+   }
+  },
+  {
+   "group": "编程/脚本",
+   "keywords": 8,
+   "cards": 308,
+   "paid": 32,
+   "per10": 1.04,
+   "ci": [
+    0.75,
+    1.43
+   ],
+   "best": {
+    "keyword": "有偿 python",
+    "sort": "综合",
+    "per10": 1.84
+   }
+  },
+  {
+   "group": "游戏/Unity/MOD",
+   "keywords": 3,
+   "cards": 114,
+   "paid": 11,
+   "per10": 0.96,
+   "ci": [
+    0.55,
+    1.65
+   ],
+   "best": {
+    "keyword": "有偿 unity",
+    "sort": "综合",
+    "per10": 1.79
+   }
+  },
+  {
+   "group": "AI智能体/工作流",
+   "keywords": 8,
+   "cards": 315,
+   "paid": 26,
+   "per10": 0.83,
+   "ci": [
+    0.57,
+    1.18
+   ],
+   "best": {
+    "keyword": "有偿 AI",
+    "sort": "综合",
+    "per10": 1.84
+   }
+  },
+  {
+   "group": "网站/小程序/App",
+   "keywords": 5,
+   "cards": 191,
+   "paid": 15,
+   "per10": 0.79,
+   "ci": [
+    0.48,
+    1.26
+   ],
+   "best": {
+    "keyword": "有偿 做网站",
+    "sort": "综合",
+    "per10": 1.25
+   }
+  },
+  {
+   "group": "调研/数据采集",
+   "keywords": 8,
+   "cards": 285,
+   "paid": 19,
+   "per10": 0.67,
+   "ci": [
+    0.43,
+    1.02
+   ],
+   "best": {
+    "keyword": "有偿 数据采集",
+    "sort": "综合",
+    "per10": 1.14
+   }
+  }
+ ],
+ "keywords": [
+  {
+   "keyword": "有偿 设计",
+   "sort": "综合",
+   "group": "设计/海报/Logo/头像",
+   "searches": 1,
+   "days": 1,
+   "cards": 37,
+   "paid": 15,
+   "per10": 4.05,
+   "ci": [
+    2.63,
+    5.65
+   ]
+  },
+  {
+   "keyword": "有偿 课件",
+   "sort": "最新",
+   "group": "PPT/课件",
+   "searches": 5,
+   "days": 5,
+   "cards": 98,
+   "paid": 39,
+   "per10": 3.98,
+   "ci": [
+    3.07,
+    4.97
+   ]
+  },
+  {
+   "keyword": "有偿 效果图",
+   "sort": "综合",
+   "group": "3D建模/CAD/效果图",
+   "searches": 1,
+   "days": 1,
+   "cards": 37,
+   "paid": 13,
+   "per10": 3.51,
+   "ci": [
+    2.18,
+    5.12
+   ]
+  },
+  {
+   "keyword": "有偿 做图",
+   "sort": "综合",
+   "group": "设计/海报/Logo/头像",
+   "searches": 2,
+   "days": 2,
+   "cards": 78,
+   "paid": 26,
+   "per10": 3.33,
+   "ci": [
+    2.39,
+    4.44
+   ]
+  },
+  {
+   "keyword": "有偿 数据分析",
+   "sort": "综合",
+   "group": "Excel/数据分析",
+   "searches": 1,
+   "days": 1,
+   "cards": 36,
+   "paid": 12,
+   "per10": 3.33,
+   "ci": [
+    2.02,
+    4.97
+   ]
+  },
+  {
+   "keyword": "有偿 修图",
+   "sort": "最新",
+   "group": "修图/P图",
+   "searches": 6,
+   "days": 6,
+   "cards": 188,
+   "paid": 62,
+   "per10": 3.3,
+   "ci": [
+    2.67,
+    4.0
+   ]
+  },
+  {
+   "keyword": "有偿 p图",
+   "sort": "最新",
+   "group": "修图/P图",
+   "searches": 5,
+   "days": 5,
+   "cards": 222,
+   "paid": 73,
+   "per10": 3.29,
+   "ci": [
+    2.7,
+    3.93
+   ]
+  },
+  {
+   "keyword": "有偿 PPT",
+   "sort": "综合",
+   "group": "PPT/课件",
+   "searches": 8,
+   "days": 6,
+   "cards": 272,
+   "paid": 84,
+   "per10": 3.09,
+   "ci": [
+    2.57,
+    3.66
+   ]
+  },
+  {
+   "keyword": "有偿 修图",
+   "sort": "综合",
+   "group": "修图/P图",
+   "searches": 6,
+   "days": 6,
+   "cards": 212,
+   "paid": 60,
+   "per10": 2.83,
+   "ci": [
+    2.27,
+    3.47
+   ]
+  },
+  {
+   "keyword": "有偿 word",
+   "sort": "综合",
+   "group": "文档排版/Word",
+   "searches": 1,
+   "days": 1,
+   "cards": 39,
+   "paid": 11,
+   "per10": 2.82,
+   "ci": [
+    1.65,
+    4.38
+   ]
+  },
+  {
+   "keyword": "有偿 建模",
+   "sort": "综合",
+   "group": "3D建模/CAD/效果图",
+   "searches": 2,
+   "days": 2,
+   "cards": 73,
+   "paid": 20,
+   "per10": 2.74,
+   "ci": [
+    1.85,
+    3.86
+   ]
+  },
+  {
+   "keyword": "有偿 文献",
+   "sort": "综合",
+   "group": "科研/论文辅助",
+   "searches": 1,
+   "days": 1,
+   "cards": 39,
+   "paid": 10,
+   "per10": 2.56,
+   "ci": [
+    1.46,
+    4.11
+   ]
+  },
+  {
+   "keyword": "有偿 PPT",
+   "sort": "最新",
+   "group": "PPT/课件",
+   "searches": 6,
+   "days": 6,
+   "cards": 133,
+   "paid": 32,
+   "per10": 2.41,
+   "ci": [
+    1.76,
+    3.2
+   ]
+  },
+  {
+   "keyword": "有偿 建模",
+   "sort": "最新",
+   "group": "3D建模/CAD/效果图",
+   "searches": 5,
+   "days": 5,
+   "cards": 100,
+   "paid": 23,
+   "per10": 2.3,
+   "ci": [
+    1.58,
+    3.22
+   ]
+  },
+  {
+   "keyword": "有偿 matlab",
+   "sort": "综合",
+   "group": "科研/论文辅助",
+   "searches": 1,
+   "days": 1,
+   "cards": 40,
+   "paid": 9,
+   "per10": 2.25,
+   "ci": [
+    1.23,
+    3.75
+   ]
+  },
+  {
+   "keyword": "有偿求助",
+   "sort": "综合",
+   "group": "泛词（不限类别）",
+   "searches": 3,
+   "days": 2,
+   "cards": 93,
+   "paid": 20,
+   "per10": 2.15,
+   "ci": [
+    1.44,
+    3.09
+   ]
+  },
+  {
+   "keyword": "有偿 做视频",
+   "sort": "综合",
+   "group": "视频/配音/字幕",
+   "searches": 1,
+   "days": 1,
+   "cards": 39,
+   "paid": 8,
+   "per10": 2.05,
+   "ci": [
+    1.08,
+    3.55
+   ]
+  },
+  {
+   "keyword": "有偿 AI视频",
+   "sort": "最新",
+   "group": "视频/配音/字幕",
+   "searches": 3,
+   "days": 3,
+   "cards": 45,
+   "paid": 9,
+   "per10": 2.0,
+   "ci": [
+    1.09,
+    3.38
+   ]
+  },
+  {
+   "keyword": "有偿 简历",
+   "sort": "综合",
+   "group": "写作/文案/翻译/简历",
+   "searches": 1,
+   "days": 1,
+   "cards": 36,
+   "paid": 7,
+   "per10": 1.94,
+   "ci": [
+    0.98,
+    3.5
+   ]
+  },
+  {
+   "keyword": "有偿找人做",
+   "sort": "综合",
+   "group": "泛词（不限类别）",
+   "searches": 2,
+   "days": 2,
+   "cards": 59,
+   "paid": 11,
+   "per10": 1.86,
+   "ci": [
+    1.07,
+    3.04
+   ]
+  },
+  {
+   "keyword": "有偿 AI",
+   "sort": "综合",
+   "group": "AI智能体/工作流",
+   "searches": 1,
+   "days": 1,
+   "cards": 38,
+   "paid": 7,
+   "per10": 1.84,
+   "ci": [
+    0.92,
+    3.34
+   ]
+  },
+  {
+   "keyword": "有偿 python",
+   "sort": "综合",
+   "group": "编程/脚本",
+   "searches": 1,
+   "days": 1,
+   "cards": 38,
+   "paid": 7,
+   "per10": 1.84,
+   "ci": [
+    0.92,
+    3.34
+   ]
+  },
+  {
+   "keyword": "有偿 解题",
+   "sort": "综合",
+   "group": "作业/课设/竞赛",
+   "searches": 1,
+   "days": 1,
+   "cards": 38,
+   "paid": 7,
+   "per10": 1.84,
+   "ci": [
+    0.92,
+    3.34
+   ]
+  },
+  {
+   "keyword": "有偿 Excel",
+   "sort": "综合",
+   "group": "Excel/数据分析",
+   "searches": 2,
+   "days": 2,
+   "cards": 72,
+   "paid": 13,
+   "per10": 1.81,
+   "ci": [
+    1.09,
+    2.85
+   ]
+  },
+  {
+   "keyword": "有偿 unity",
+   "sort": "综合",
+   "group": "游戏/Unity/MOD",
+   "searches": 1,
+   "days": 1,
+   "cards": 39,
+   "paid": 7,
+   "per10": 1.79,
+   "ci": [
+    0.9,
+    3.27
+   ]
+  },
+  {
+   "keyword": "有偿 电脑",
+   "sort": "综合",
+   "group": "装软件/电脑问题",
+   "searches": 1,
+   "days": 1,
+   "cards": 40,
+   "paid": 7,
+   "per10": 1.75,
+   "ci": [
+    0.87,
+    3.2
+   ]
+  },
+  {
+   "keyword": "有偿 高数",
+   "sort": "综合",
+   "group": "作业/课设/竞赛",
+   "searches": 1,
+   "days": 1,
+   "cards": 35,
+   "paid": 6,
+   "per10": 1.71,
+   "ci": [
+    0.81,
+    3.27
+   ]
+  },
+  {
+   "keyword": "有偿 AI效果图",
+   "sort": "综合",
+   "group": "3D建模/CAD/效果图",
+   "searches": 1,
+   "days": 1,
+   "cards": 36,
+   "paid": 6,
+   "per10": 1.67,
+   "ci": [
+    0.79,
+    3.19
+   ]
+  },
+  {
+   "keyword": "有偿 翻译",
+   "sort": "综合",
+   "group": "写作/文案/翻译/简历",
+   "searches": 1,
+   "days": 1,
+   "cards": 36,
+   "paid": 6,
+   "per10": 1.67,
+   "ci": [
+    0.79,
+    3.19
+   ]
+  },
+  {
+   "keyword": "有偿 AI写真",
+   "sort": "综合",
+   "group": "AI生图",
+   "searches": 1,
+   "days": 1,
+   "cards": 37,
+   "paid": 6,
+   "per10": 1.62,
+   "ci": [
+    0.77,
+    3.11
+   ]
+  },
+  {
+   "keyword": "求建模",
+   "sort": "最新",
+   "group": "3D建模/CAD/效果图",
+   "searches": 5,
+   "days": 5,
+   "cards": 86,
+   "paid": 13,
+   "per10": 1.51,
+   "ci": [
+    0.91,
+    2.42
+   ]
+  },
+  {
+   "keyword": "有偿 编程",
+   "sort": "综合",
+   "group": "编程/脚本",
+   "searches": 1,
+   "days": 1,
+   "cards": 40,
+   "paid": 6,
+   "per10": 1.5,
+   "ci": [
+    0.71,
+    2.91
+   ]
+  },
+  {
+   "keyword": "有偿 部署",
+   "sort": "综合",
+   "group": "装软件/电脑问题",
+   "searches": 1,
+   "days": 1,
+   "cards": 40,
+   "paid": 6,
+   "per10": 1.5,
+   "ci": [
+    0.71,
+    2.91
+   ]
+  },
+  {
+   "keyword": "有偿 效果图",
+   "sort": "最新",
+   "group": "3D建模/CAD/效果图",
+   "searches": 5,
+   "days": 5,
+   "cards": 91,
+   "paid": 13,
+   "per10": 1.43,
+   "ci": [
+    0.85,
+    2.29
+   ]
+  },
+  {
+   "keyword": "有偿 AI视频",
+   "sort": "综合",
+   "group": "视频/配音/字幕",
+   "searches": 1,
+   "days": 1,
+   "cards": 35,
+   "paid": 5,
+   "per10": 1.43,
+   "ci": [
+    0.63,
+    2.94
+   ]
+  },
+  {
+   "keyword": "有偿 AI出图",
+   "sort": "综合",
+   "group": "AI生图",
+   "searches": 1,
+   "days": 1,
+   "cards": 36,
+   "paid": 5,
+   "per10": 1.39,
+   "ci": [
+    0.61,
+    2.87
+   ]
+  },
+  {
+   "keyword": "有偿 排版",
+   "sort": "综合",
+   "group": "文档排版/Word",
+   "searches": 1,
+   "days": 1,
+   "cards": 36,
+   "paid": 5,
+   "per10": 1.39,
+   "ci": [
+    0.61,
+    2.87
+   ]
+  },
+  {
+   "keyword": "有偿 润色",
+   "sort": "综合",
+   "group": "写作/文案/翻译/简历",
+   "searches": 1,
+   "days": 1,
+   "cards": 36,
+   "paid": 5,
+   "per10": 1.39,
+   "ci": [
+    0.61,
+    2.87
+   ]
+  },
+  {
+   "keyword": "有偿 表格",
+   "sort": "综合",
+   "group": "Excel/数据分析",
+   "searches": 1,
+   "days": 1,
+   "cards": 36,
+   "paid": 5,
+   "per10": 1.39,
+   "ci": [
+    0.61,
+    2.87
+   ]
+  },
+  {
+   "keyword": "有偿 头像",
+   "sort": "综合",
+   "group": "设计/海报/Logo/头像",
+   "searches": 1,
+   "days": 1,
+   "cards": 37,
+   "paid": 5,
+   "per10": 1.35,
+   "ci": [
+    0.59,
+    2.8
+   ]
+  },
+  {
+   "keyword": "有偿 字幕",
+   "sort": "综合",
+   "group": "视频/配音/字幕",
+   "searches": 1,
+   "days": 1,
+   "cards": 37,
+   "paid": 5,
+   "per10": 1.35,
+   "ci": [
+    0.59,
+    2.8
+   ]
+  },
+  {
+   "keyword": "有偿 远程",
+   "sort": "综合",
+   "group": "装软件/电脑问题",
+   "searches": 1,
+   "days": 1,
+   "cards": 38,
+   "paid": 5,
+   "per10": 1.32,
+   "ci": [
+    0.58,
+    2.73
+   ]
+  },
+  {
+   "keyword": "有偿 脚本",
+   "sort": "综合",
+   "group": "编程/脚本",
+   "searches": 1,
+   "days": 1,
+   "cards": 39,
+   "paid": 5,
+   "per10": 1.28,
+   "ci": [
+    0.56,
+    2.67
+   ]
+  },
+  {
+   "keyword": "有偿 课设",
+   "sort": "综合",
+   "group": "作业/课设/竞赛",
+   "searches": 1,
+   "days": 1,
+   "cards": 39,
+   "paid": 5,
+   "per10": 1.28,
+   "ci": [
+    0.56,
+    2.67
+   ]
+  },
+  {
+   "keyword": "有偿 AI",
+   "sort": "最新",
+   "group": "AI智能体/工作流",
+   "searches": 3,
+   "days": 3,
+   "cards": 48,
+   "paid": 6,
+   "per10": 1.25,
+   "ci": [
+    0.59,
+    2.47
+   ]
+  },
+  {
+   "keyword": "有偿 c语言",
+   "sort": "综合",
+   "group": "编程/脚本",
+   "searches": 1,
+   "days": 1,
+   "cards": 40,
+   "paid": 5,
+   "per10": 1.25,
+   "ci": [
+    0.55,
+    2.61
+   ]
+  },
+  {
+   "keyword": "有偿 做网站",
+   "sort": "综合",
+   "group": "网站/小程序/App",
+   "searches": 1,
+   "days": 1,
+   "cards": 40,
+   "paid": 5,
+   "per10": 1.25,
+   "ci": [
+    0.55,
+    2.61
+   ]
+  },
+  {
+   "keyword": "AI生图 有偿",
+   "sort": "综合",
+   "group": "AI生图",
+   "searches": 1,
+   "days": 1,
+   "cards": 33,
+   "paid": 4,
+   "per10": 1.21,
+   "ci": [
+    0.48,
+    2.73
+   ]
+  },
+  {
+   "keyword": "有偿 AI生图",
+   "sort": "综合",
+   "group": "AI生图",
+   "searches": 1,
+   "days": 1,
+   "cards": 33,
+   "paid": 4,
+   "per10": 1.21,
+   "ci": [
+    0.48,
+    2.73
+   ]
+  },
+  {
+   "keyword": "有偿 AI绘画",
+   "sort": "最新",
+   "group": "AI生图",
+   "searches": 3,
+   "days": 3,
+   "cards": 59,
+   "paid": 7,
+   "per10": 1.19,
+   "ci": [
+    0.59,
+    2.25
+   ]
+  },
+  {
+   "keyword": "找人 做数据分析",
+   "sort": "综合",
+   "group": "Excel/数据分析",
+   "searches": 1,
+   "days": 1,
+   "cards": 35,
+   "paid": 4,
+   "per10": 1.14,
+   "ci": [
+    0.45,
+    2.6
+   ]
+  },
+  {
+   "keyword": "有偿 AI绘画",
+   "sort": "综合",
+   "group": "AI生图",
+   "searches": 1,
+   "days": 1,
+   "cards": 35,
+   "paid": 4,
+   "per10": 1.14,
+   "ci": [
+    0.45,
+    2.6
+   ]
+  },
+  {
+   "keyword": "有偿 数据采集",
+   "sort": "综合",
+   "group": "调研/数据采集",
+   "searches": 1,
+   "days": 1,
+   "cards": 35,
+   "paid": 4,
+   "per10": 1.14,
+   "ci": [
+    0.45,
+    2.6
+   ]
+  },
+  {
+   "keyword": "有偿 MOD",
+   "sort": "综合",
+   "group": "游戏/Unity/MOD",
+   "searches": 1,
+   "days": 1,
+   "cards": 36,
+   "paid": 4,
+   "per10": 1.11,
+   "ci": [
+    0.44,
+    2.53
+   ]
+  },
+  {
+   "keyword": "有偿 剪辑",
+   "sort": "综合",
+   "group": "视频/配音/字幕",
+   "searches": 1,
+   "days": 1,
+   "cards": 36,
+   "paid": 4,
+   "per10": 1.11,
+   "ci": [
+    0.44,
+    2.53
+   ]
+  },
+  {
+   "keyword": "有偿 数学建模",
+   "sort": "综合",
+   "group": "作业/课设/竞赛",
+   "searches": 1,
+   "days": 1,
+   "cards": 36,
+   "paid": 4,
+   "per10": 1.11,
+   "ci": [
+    0.44,
+    2.53
+   ]
+  },
+  {
+   "keyword": "有偿 爬虫",
+   "sort": "综合",
+   "group": "编程/脚本",
+   "searches": 1,
+   "days": 1,
+   "cards": 36,
+   "paid": 4,
+   "per10": 1.11,
+   "ci": [
+    0.44,
+    2.53
+   ]
+  },
+  {
+   "keyword": "有偿 调研报告",
+   "sort": "综合",
+   "group": "调研/数据采集",
+   "searches": 1,
+   "days": 1,
+   "cards": 36,
+   "paid": 4,
+   "per10": 1.11,
+   "ci": [
+    0.44,
+    2.53
+   ]
+  },
+  {
+   "keyword": "有偿 配音",
+   "sort": "综合",
+   "group": "视频/配音/字幕",
+   "searches": 1,
+   "days": 1,
+   "cards": 37,
+   "paid": 4,
+   "per10": 1.08,
+   "ci": [
+    0.43,
+    2.47
+   ]
+  },
+  {
+   "keyword": "有偿 coze",
+   "sort": "综合",
+   "group": "AI智能体/工作流",
+   "searches": 1,
+   "days": 1,
+   "cards": 39,
+   "paid": 4,
+   "per10": 1.03,
+   "ci": [
+    0.41,
+    2.36
+   ]
+  },
+  {
+   "keyword": "有偿 原型图",
+   "sort": "综合",
+   "group": "设计/海报/Logo/头像",
+   "searches": 1,
+   "days": 1,
+   "cards": 39,
+   "paid": 4,
+   "per10": 1.03,
+   "ci": [
+    0.41,
+    2.36
+   ]
+  },
+  {
+   "keyword": "有偿 装软件",
+   "sort": "综合",
+   "group": "装软件/电脑问题",
+   "searches": 1,
+   "days": 1,
+   "cards": 39,
+   "paid": 4,
+   "per10": 1.03,
+   "ci": [
+    0.41,
+    2.36
+   ]
+  },
+  {
+   "keyword": "找人做 AI",
+   "sort": "综合",
+   "group": "AI智能体/工作流",
+   "searches": 1,
+   "days": 1,
+   "cards": 20,
+   "paid": 2,
+   "per10": 1.0,
+   "ci": [
+    0.28,
+    3.01
+   ]
+  },
+  {
+   "keyword": "有偿 写稿",
+   "sort": "综合",
+   "group": "写作/文案/翻译/简历",
+   "searches": 1,
+   "days": 1,
+   "cards": 35,
+   "paid": 3,
+   "per10": 0.86,
+   "ci": [
+    0.3,
+    2.24
+   ]
+  },
+  {
+   "keyword": "有偿 小红书数据",
+   "sort": "综合",
+   "group": "调研/数据采集",
+   "searches": 1,
+   "days": 1,
+   "cards": 35,
+   "paid": 3,
+   "per10": 0.86,
+   "ci": [
+    0.3,
+    2.24
+   ]
+  },
+  {
+   "keyword": "有偿 情感分析",
+   "sort": "综合",
+   "group": "调研/数据采集",
+   "searches": 1,
+   "days": 1,
+   "cards": 35,
+   "paid": 3,
+   "per10": 0.86,
+   "ci": [
+    0.3,
+    2.24
+   ]
+  },
+  {
+   "keyword": "有偿 写小说",
+   "sort": "综合",
+   "group": "写作/文案/翻译/简历",
+   "searches": 1,
+   "days": 1,
+   "cards": 36,
+   "paid": 3,
+   "per10": 0.83,
+   "ci": [
+    0.29,
+    2.18
+   ]
+  },
+  {
+   "keyword": "有偿 毕设",
+   "sort": "综合",
+   "group": "作业/课设/竞赛",
+   "searches": 1,
+   "days": 1,
+   "cards": 36,
+   "paid": 3,
+   "per10": 0.83,
+   "ci": [
+    0.29,
+    2.18
+   ]
+  },
+  {
+   "keyword": "有偿 设计logo",
+   "sort": "综合",
+   "group": "设计/海报/Logo/头像",
+   "searches": 1,
+   "days": 1,
+   "cards": 36,
+   "paid": 3,
+   "per10": 0.83,
+   "ci": [
+    0.29,
+    2.18
+   ]
+  },
+  {
+   "keyword": "求 3D建模 代做",
+   "sort": "综合",
+   "group": "3D建模/CAD/效果图",
+   "searches": 1,
+   "days": 1,
+   "cards": 36,
+   "paid": 3,
+   "per10": 0.83,
+   "ci": [
+    0.29,
+    2.18
+   ]
+  },
+  {
+   "keyword": "有偿 app",
+   "sort": "综合",
+   "group": "网站/小程序/App",
+   "searches": 1,
+   "days": 1,
+   "cards": 37,
+   "paid": 3,
+   "per10": 0.81,
+   "ci": [
+    0.28,
+    2.13
+   ]
+  },
+  {
+   "keyword": "有偿 封面",
+   "sort": "综合",
+   "group": "设计/海报/Logo/头像",
+   "searches": 1,
+   "days": 1,
+   "cards": 37,
+   "paid": 3,
+   "per10": 0.81,
+   "ci": [
+    0.28,
+    2.13
+   ]
+  },
+  {
+   "keyword": "有偿 文档整理",
+   "sort": "综合",
+   "group": "文档排版/Word",
+   "searches": 1,
+   "days": 1,
+   "cards": 37,
+   "paid": 3,
+   "per10": 0.81,
+   "ci": [
+    0.28,
+    2.13
+   ]
+  },
+  {
+   "keyword": "有偿 网站",
+   "sort": "综合",
+   "group": "网站/小程序/App",
+   "searches": 1,
+   "days": 1,
+   "cards": 37,
+   "paid": 3,
+   "per10": 0.81,
+   "ci": [
+    0.28,
+    2.13
+   ]
+  },
+  {
+   "keyword": "有偿 CAD",
+   "sort": "综合",
+   "group": "3D建模/CAD/效果图",
+   "searches": 1,
+   "days": 1,
+   "cards": 38,
+   "paid": 3,
+   "per10": 0.79,
+   "ci": [
+    0.27,
+    2.08
+   ]
+  },
+  {
+   "keyword": "有偿 AI工作流",
+   "sort": "综合",
+   "group": "AI智能体/工作流",
+   "searches": 1,
+   "days": 1,
+   "cards": 39,
+   "paid": 3,
+   "per10": 0.77,
+   "ci": [
+    0.27,
+    2.03
+   ]
+  },
+  {
+   "keyword": "有偿 小程序",
+   "sort": "综合",
+   "group": "网站/小程序/App",
+   "searches": 1,
+   "days": 1,
+   "cards": 39,
+   "paid": 3,
+   "per10": 0.77,
+   "ci": [
+    0.27,
+    2.03
+   ]
+  },
+  {
+   "keyword": "有偿 评论分析",
+   "sort": "综合",
+   "group": "调研/数据采集",
+   "searches": 1,
+   "days": 1,
+   "cards": 39,
+   "paid": 3,
+   "per10": 0.77,
+   "ci": [
+    0.27,
+    2.03
+   ]
+  },
+  {
+   "keyword": "有偿 作业",
+   "sort": "综合",
+   "group": "作业/课设/竞赛",
+   "searches": 1,
+   "days": 1,
+   "cards": 40,
+   "paid": 3,
+   "per10": 0.75,
+   "ci": [
+    0.26,
+    1.99
+   ]
+  },
+  {
+   "keyword": "有偿 写代码",
+   "sort": "综合",
+   "group": "编程/脚本",
+   "searches": 1,
+   "days": 1,
+   "cards": 40,
+   "paid": 3,
+   "per10": 0.75,
+   "ci": [
+    0.26,
+    1.99
+   ]
+  },
+  {
+   "keyword": "有偿 视频剪辑",
+   "sort": "综合",
+   "group": "视频/配音/字幕",
+   "searches": 1,
+   "days": 1,
+   "cards": 33,
+   "paid": 2,
+   "per10": 0.61,
+   "ci": [
+    0.17,
+    1.96
+   ]
+  },
+  {
+   "keyword": "有偿 写文案",
+   "sort": "综合",
+   "group": "写作/文案/翻译/简历",
+   "searches": 1,
+   "days": 1,
+   "cards": 35,
+   "paid": 2,
+   "per10": 0.57,
+   "ci": [
+    0.16,
+    1.86
+   ]
+  },
+  {
+   "keyword": "AI角色扮演 有偿",
+   "sort": "综合",
+   "group": "AI智能体/工作流",
+   "searches": 1,
+   "days": 1,
+   "cards": 36,
+   "paid": 2,
+   "per10": 0.56,
+   "ci": [
+    0.15,
+    1.81
+   ]
+  },
+  {
+   "keyword": "有偿 AI修图",
+   "sort": "综合",
+   "group": "修图/P图",
+   "searches": 1,
+   "days": 1,
+   "cards": 36,
+   "paid": 2,
+   "per10": 0.56,
+   "ci": [
+    0.15,
+    1.81
+   ]
+  },
+  {
+   "keyword": "有偿 公众号排版",
+   "sort": "综合",
+   "group": "文档排版/Word",
+   "searches": 1,
+   "days": 1,
+   "cards": 36,
+   "paid": 2,
+   "per10": 0.56,
+   "ci": [
+    0.15,
+    1.81
+   ]
+  },
+  {
+   "keyword": "AI代做",
+   "sort": "综合",
+   "group": "AI智能体/工作流",
+   "searches": 1,
+   "days": 1,
+   "cards": 20,
+   "paid": 1,
+   "per10": 0.5,
+   "ci": [
+    0.09,
+    2.36
+   ]
+  },
+  {
+   "keyword": "求做ppt",
+   "sort": "最新",
+   "group": "PPT/课件",
+   "searches": 5,
+   "days": 5,
+   "cards": 94,
+   "paid": 4,
+   "per10": 0.43,
+   "ci": [
+    0.17,
+    1.04
+   ]
+  },
+  {
+   "keyword": "有偿 市场调研",
+   "sort": "综合",
+   "group": "调研/数据采集",
+   "searches": 1,
+   "days": 1,
+   "cards": 33,
+   "paid": 1,
+   "per10": 0.3,
+   "ci": [
+    0.05,
+    1.53
+   ]
+  },
+  {
+   "keyword": "有偿 海报",
+   "sort": "综合",
+   "group": "设计/海报/Logo/头像",
+   "searches": 1,
+   "days": 1,
+   "cards": 33,
+   "paid": 1,
+   "per10": 0.3,
+   "ci": [
+    0.05,
+    1.53
+   ]
+  },
+  {
+   "keyword": "找人 做插件",
+   "sort": "综合",
+   "group": "编程/脚本",
+   "searches": 1,
+   "days": 1,
+   "cards": 36,
+   "paid": 1,
+   "per10": 0.28,
+   "ci": [
+    0.05,
+    1.42
+   ]
+  },
+  {
+   "keyword": "找人搭建 智能体",
+   "sort": "综合",
+   "group": "AI智能体/工作流",
+   "searches": 1,
+   "days": 1,
+   "cards": 36,
+   "paid": 1,
+   "per10": 0.28,
+   "ci": [
+    0.05,
+    1.42
+   ]
+  },
+  {
+   "keyword": "有偿 选品",
+   "sort": "综合",
+   "group": "调研/数据采集",
+   "searches": 1,
+   "days": 1,
+   "cards": 36,
+   "paid": 1,
+   "per10": 0.28,
+   "ci": [
+    0.05,
+    1.42
+   ]
+  },
+  {
+   "keyword": "求助 Python",
+   "sort": "综合",
+   "group": "编程/脚本",
+   "searches": 1,
+   "days": 1,
+   "cards": 39,
+   "paid": 1,
+   "per10": 0.26,
+   "ci": [
+    0.05,
+    1.32
+   ]
+  },
+  {
+   "keyword": "有偿 管理系统",
+   "sort": "综合",
+   "group": "网站/小程序/App",
+   "searches": 1,
+   "days": 1,
+   "cards": 38,
+   "paid": 1,
+   "per10": 0.26,
+   "ci": [
+    0.05,
+    1.35
+   ]
+  },
+  {
+   "keyword": "求p图",
+   "sort": "最新",
+   "group": "修图/P图",
+   "searches": 1,
+   "days": 1,
+   "cards": 60,
+   "paid": 1,
+   "per10": 0.17,
+   "ci": [
+    0.03,
+    0.89
+   ]
+  },
+  {
+   "keyword": "求效果图",
+   "sort": "最新",
+   "group": "3D建模/CAD/效果图",
+   "searches": 5,
+   "days": 5,
+   "cards": 106,
+   "paid": 1,
+   "per10": 0.09,
+   "ci": [
+    0.02,
+    0.52
+   ]
+  },
+  {
+   "keyword": "AI陪聊 定制",
+   "sort": "综合",
+   "group": "AI智能体/工作流",
+   "searches": 1,
+   "days": 1,
+   "cards": 39,
+   "paid": 0,
+   "per10": 0.0,
+   "ci": [
+    0.0,
+    0.9
+   ]
+  },
+  {
+   "keyword": "有偿 游戏开发",
+   "sort": "综合",
+   "group": "游戏/Unity/MOD",
+   "searches": 1,
+   "days": 1,
+   "cards": 39,
+   "paid": 0,
+   "per10": 0.0,
+   "ci": [
+    0.0,
+    0.9
+   ]
+  },
+  {
+   "keyword": "有偿 论文排版",
+   "sort": "综合",
+   "group": "文档排版/Word",
+   "searches": 1,
+   "days": 1,
+   "cards": 39,
+   "paid": 0,
+   "per10": 0.0,
+   "ci": [
+    0.0,
+    0.9
+   ]
+  },
+  {
+   "keyword": "有偿 竞品分析",
+   "sort": "综合",
+   "group": "调研/数据采集",
+   "searches": 1,
+   "days": 1,
+   "cards": 36,
+   "paid": 0,
+   "per10": 0.0,
+   "ci": [
+    0.0,
+    0.96
+   ]
+  },
+  {
+   "keyword": "有偿 问卷",
+   "sort": "综合",
+   "group": "科研/论文辅助",
+   "searches": 1,
+   "days": 1,
+   "cards": 34,
+   "paid": 0,
+   "per10": 0.0,
+   "ci": [
+    0.0,
+    1.02
+   ]
+  },
+  {
+   "keyword": "有偿 SPSS",
+   "sort": "综合",
+   "group": "Excel/数据分析",
+   "searches": 1,
+   "days": 1,
+   "cards": 21,
+   "paid": 0,
+   "per10": 0.0,
+   "ci": [
+    0.0,
+    1.55
+   ]
+  },
+  {
+   "keyword": "有偿求助",
+   "sort": "最新",
+   "group": "泛词（不限类别）",
+   "searches": 1,
+   "days": 1,
+   "cards": 20,
+   "paid": 0,
+   "per10": 0.0,
+   "ci": [
+    0.0,
+    1.61
+   ]
+  }
+ ]
+}

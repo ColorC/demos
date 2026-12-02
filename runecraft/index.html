@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>秘境织图 · RUNECRAFT REALM</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #07080d; overflow: hidden; }
+  #unity-canvas { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; background: #0b0d15; outline: none; }
+  #loader { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    background: radial-gradient(ellipse at 50% 42%, #1c2236 0%, #0b0d15 62%, #050609 100%);
+    color: #e9e3d3; font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "SimSun", serif; transition: opacity .6s ease; z-index: 10; }
+  #loader.done { opacity: 0; pointer-events: none; }
+  .frame { position: relative; padding: 44px 64px 38px; border: 1px solid rgba(232,194,106,.55); box-shadow: inset 0 0 0 4px rgba(7,8,13,.9), inset 0 0 0 5px rgba(232,194,106,.25), 0 0 60px rgba(0,0,0,.6);
+    background: linear-gradient(180deg, rgba(36,30,20,.35), rgba(10,11,18,.2)); text-align: center; min-width: 300px; }
+  .frame::before, .frame::after { content: ""; position: absolute; width: 14px; height: 14px; border: 2px solid #e8c26a; }
+  .frame::before { top: -7px; left: -7px; border-right: 0; border-bottom: 0; }
+  .frame::after { bottom: -7px; right: -7px; border-left: 0; border-top: 0; }
+  h1 { margin: 0; font-size: 56px; letter-spacing: .12em; color: #e8c26a; font-weight: 900; text-shadow: 0 0 18px rgba(245,166,35,.35), 0 2px 0 #000; }
+  .en { margin-top: 6px; font: 600 13px/1 "Segoe UI", Arial, sans-serif; letter-spacing: .5em; color: #a99a78; }
+  .bar { margin: 30px auto 0; width: 320px; height: 8px; background: #141824; border: 1px solid rgba(232,194,106,.4); position: relative; overflow: hidden; }
+  .fill { position: absolute; left: 0; top: 0; bottom: 0; width: 0%; background: linear-gradient(90deg, #8a6a2a, #e8c26a 70%, #fff1c4); box-shadow: 0 0 12px #f5a623; transition: width .2s ease; }
+  .keys { margin-top: 26px; font: 14px/1.6 "Microsoft YaHei", "PingFang SC", sans-serif; color: #9aa0b2; letter-spacing: .04em; }
+  .keys b { color: #e9e3d3; font-weight: 600; }
+  #err { margin-top: 16px; font: 13px/1.5 sans-serif; color: #ff8a7a; max-width: 420px; display: none; }
+  @media (max-width: 600px) { h1 { font-size: 40px; } .frame { padding: 32px 24px; } .bar { width: 240px; } .keys { font-size: 12px; } }
+</style>
+</head>
+<body>
+<canvas id="unity-canvas" tabindex="-1"></canvas>
+<div id="loader">
+  <div class="frame">
+    <h1>秘境织图</h1>
+    <div class="en">RUNECRAFT REALM</div>
+    <div class="bar"><div class="fill" id="fill"></div></div>
+    <div class="keys"><b>WASD</b> 移动 · <b>鼠标</b> 瞄准射击 · <b>空格</b> 冲刺 · <b>Q</b> 大招 · <b>E</b> 交互 · <b>G</b> 透视</div>
+    <div id="err"></div>
+  </div>
+</div>
+<script>
+  var canvas = document.getElementById("unity-canvas");
+  var fill = document.getElementById("fill");
+  var loader = document.getElementById("loader");
+  var config = {
+    dataUrl: "Build/runecraft.data.unityweb",
+    frameworkUrl: "Build/runecraft.framework.js.unityweb",
+    codeUrl: "Build/runecraft.wasm.unityweb",
+    streamingAssetsUrl: "StreamingAssets",
+    companyName: "ColorC",
+    productName: "秘境织图",
+    productVersion: "1.0",
+    devicePixelRatio: Math.min(window.devicePixelRatio || 1, 1.5),
+    showBanner: function (msg, type) { if (type === "error") { var e = document.getElementById("err"); e.style.display = "block"; e.textContent = msg; } }
+  };
+  function sizeCanvas() {
+    var dpr = config.devicePixelRatio;
+    canvas.width = Math.round(window.innerWidth * dpr);
+    canvas.height = Math.round(window.innerHeight * dpr);
+  }
+  sizeCanvas();
+  window.addEventListener("resize", sizeCanvas);
+  canvas.addEventListener("pointerdown", function () { canvas.focus(); });
+  canvas.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+  var script = document.createElement("script");
+  script.src = "Build/runecraft.loader.js";
+  script.onload = function () {
+    createUnityInstance(canvas, config, function (p) { fill.style.width = (p * 100).toFixed(1) + "%"; })
+      .then(function (instance) {
+        window.unityInstance = instance;
+        fill.style.width = "100%";
+        setTimeout(function () { loader.classList.add("done"); canvas.focus(); }, 250);
+        setTimeout(function () { loader.style.display = "none"; }, 1000);
+      })
+      .catch(function (message) { var e = document.getElementById("err"); e.style.display = "block"; e.textContent = message; });
+  };
+  document.body.appendChild(script);
+</script>
+</body>
+</html>

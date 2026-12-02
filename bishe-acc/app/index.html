@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>白电上市公司财务分析看板 · 2021—2025</title>
+<meta name="description" content="美的集团、格力电器、海尔智家、海信家电 2021—2025 年财务报表分析看板：四大财务能力、杜邦分析与连环替代、同业对标。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231b365d'/%3E%3Cpath d='M8 23V16M13 23V11M18 23V14M23 23V8' stroke='%23fff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="hd">
+  <div class="hd-in">
+    <div class="brand">
+      <span class="logo"><svg viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#1b365d"/><path d="M8 23V16M13 23V11M18 23V14M23 23V8" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg></span>
+      <div>
+        <div class="brand-t">白电上市公司财务分析看板</div>
+        <div class="brand-s">2021—2025 · 单位 亿元</div>
+      </div>
+    </div>
+    <div class="filters">
+      <label class="fl"><span>分析对象</span>
+        <div class="seg" id="segCo" role="radiogroup" aria-label="分析对象"></div>
+        <select id="selCo" class="sel-m" aria-label="分析对象"></select>
+      </label>
+      <label class="fl"><span>年度</span>
+        <div class="seg" id="segYear" role="radiogroup" aria-label="年度"></div>
+        <select id="selYear" class="sel-m" aria-label="年度"></select>
+      </label>
+    </div>
+  </div>
+  <nav class="tabs" id="tabs">
+    <a href="#/overview" data-r="overview">总览</a>
+    <a href="#/solvency" data-r="solvency">偿债能力</a>
+    <a href="#/efficiency" data-r="efficiency">营运能力</a>
+    <a href="#/profit" data-r="profit">盈利能力</a>
+    <a href="#/growth" data-r="growth">成长与现金流</a>
+    <a href="#/dupont" data-r="dupont">杜邦分析</a>
+    <a href="#/peers" data-r="peers">同业对标</a>
+    <a href="#/statements" data-r="statements">报表数据</a>
+  </nav>
+</header>
+
+<main class="main" id="main"></main>
+
+<footer class="ft">数据来源：美的集团、格力电器、海尔智家、海信家电 2020—2025 年经审计年度报告。仅作论文配套展示，不构成投资建议。</footer>
+
+<script src="echarts.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

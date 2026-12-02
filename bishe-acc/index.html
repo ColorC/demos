@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>美的集团财务报表分析 · 会计学毕设</title>
+<meta name="description" content="基于杜邦分析与四大财务能力的美的集团财务报表分析（2021—2025年）：财务分析看板、完整论文、Excel 公式底稿与分析图表。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231b365d'/%3E%3Cpath d='M8 23V16M13 23V11M18 23V14M23 23V8' stroke='%23fff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root {
+  --bg: #f6f5f1;
+  --paper: #ffffff;
+  --ink: #1d2129;
+  --ink-2: #4e5560;
+  --ink-3: #868c96;
+  --line: #e3e1da;
+  --line-2: #eceae4;
+  --accent: #1f4f8f;
+  --accent-2: #2f6cc0;
+  --accent-soft: #e8eef7;
+  --serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", serif;
+  --sans: -apple-system, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+  --shadow: 0 1px 2px rgba(20, 24, 31, .06), 0 8px 24px rgba(20, 24, 31, .06);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 15px; line-height: 1.7; -webkit-font-smoothing: antialiased; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: var(--accent); }
+.wrap { max-width: 1200px; margin: 0 auto; padding: 0 32px; }
+
+/* 顶栏 */
+.topnav { position: sticky; top: 0; z-index: 30; background: rgba(246, 245, 241, .86); backdrop-filter: saturate(1.4) blur(10px); -webkit-backdrop-filter: saturate(1.4) blur(10px); border-bottom: 1px solid transparent; transition: border-color .2s; }
+.topnav.scrolled { border-bottom-color: var(--line); }
+.topnav .wrap { display: flex; align-items: center; justify-content: space-between; height: 54px; gap: 16px; }
+.crumb { font-size: 13px; color: var(--ink-3); letter-spacing: .02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.crumb b { color: var(--ink); font-weight: 600; }
+.topnav nav { display: flex; gap: 4px; }
+.topnav nav a { font-size: 14px; color: var(--ink-2); text-decoration: none; padding: 6px 12px; border-radius: 6px; white-space: nowrap; }
+.topnav nav a:hover, .topnav nav a.on { color: var(--accent); background: var(--accent-soft); }
+
+/* 首屏 */
+.hero { padding: 56px 0 64px; }
+.hero .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); gap: 56px; align-items: center; }
+.kicker { display: inline-flex; align-items: center; gap: 10px; font-size: 13px; color: var(--accent); letter-spacing: .08em; }
+.kicker::before { content: ""; width: 22px; height: 1px; background: currentColor; }
+h1 { font-family: var(--serif); font-weight: 700; font-size: 33px; line-height: 1.42; margin: 18px 0 14px; letter-spacing: .01em; text-wrap: balance; }
+.en-title { font-family: Georgia, "Times New Roman", serif; font-style: italic; color: var(--ink-3); font-size: 15px; line-height: 1.5; margin: 0 0 26px; }
+.deliver { display: flex; align-items: baseline; gap: 12px; padding: 14px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin: 26px 0 0; }
+.deliver .lbl { font-size: 13px; color: var(--ink-3); white-space: nowrap; }
+.deliver .val { font-size: 15px; color: var(--ink); }
+.facts { display: grid; grid-template-columns: repeat(4, auto); justify-content: start; gap: 8px 34px; margin: 0 0 24px; }
+.facts div { display: flex; flex-direction: column; }
+.facts b { font-family: var(--serif); font-size: 24px; font-weight: 700; color: var(--ink); line-height: 1.2; font-variant-numeric: tabular-nums; }
+.facts span { font-size: 12px; color: var(--ink-3); }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tags span { font-size: 12px; color: var(--ink-2); background: var(--paper); border: 1px solid var(--line); border-radius: 4px; padding: 2px 9px; }
+
+.frame { background: var(--paper); border-radius: 10px; box-shadow: 0 2px 4px rgba(20, 24, 31, .05), 0 24px 60px -12px rgba(31, 79, 143, .22); overflow: hidden; border: 1px solid var(--line-2); }
+.frame .bar { height: 30px; display: flex; align-items: center; gap: 6px; padding: 0 12px; background: #f1f0ec; border-bottom: 1px solid var(--line-2); }
+.frame .bar i { width: 9px; height: 9px; border-radius: 50%; background: #d9d6ce; }
+.frame .bar em { margin-left: 10px; font-style: normal; font-size: 11px; color: var(--ink-3); background: #fff; border-radius: 4px; padding: 1px 10px; flex: 1; max-width: 320px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hero .frame { cursor: zoom-in; transition: transform .3s, box-shadow .3s; }
+.hero .frame:hover { transform: translateY(-3px); }
+
+/* 区块 */
+section.block { padding: 64px 0; border-top: 1px solid var(--line); scroll-margin-top: 54px; }
+.mp-list figure { scroll-margin-top: 62px; }
+.sec-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 28px; flex-wrap: wrap; }
+.sec-head .no { font-family: Georgia, serif; font-size: 13px; color: var(--accent); letter-spacing: .1em; }
+.sec-head h2 { font-family: var(--serif); font-size: 26px; margin: 4px 0 0; font-weight: 700; letter-spacing: .02em; }
+.sec-head p { margin: 6px 0 0; color: var(--ink-2); font-size: 14px; max-width: 620px; }
+
+/* 系统演示 */
+.demo-cta { display: flex; margin-bottom: 30px; }
+.btn-big { display: inline-flex; align-items: center; gap: 12px; background: var(--accent); color: #fff; text-decoration: none; font-size: 18px; font-weight: 600; padding: 16px 30px; border-radius: 8px; letter-spacing: .04em; box-shadow: 0 6px 18px -4px rgba(31, 79, 143, .45); transition: background .2s, transform .2s, box-shadow .2s; white-space: nowrap; }
+.btn-big:hover { background: var(--accent-2); transform: translateY(-1px); box-shadow: 0 10px 24px -6px rgba(31, 79, 143, .5); }
+.btn-big svg { width: 20px; height: 20px; }
+.demo-cta ul { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 26px; font-size: 13.5px; color: var(--ink-2); }
+.demo-cta li { position: relative; padding-left: 14px; }
+.demo-cta li::before { content: ""; position: absolute; left: 0; top: .72em; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); opacity: .55; }
+.demo-cta code { font-family: Consolas, Menlo, monospace; font-size: 12.5px; background: var(--accent-soft); color: var(--accent); padding: 0 5px; border-radius: 3px; }
+
+.shots { display: grid; grid-auto-flow: column; grid-auto-columns: 300px; gap: 18px; overflow-x: auto; padding: 4px 2px 18px; scroll-snap-type: x proximity; scrollbar-width: thin; }
+.shot { scroll-snap-align: start; cursor: zoom-in; background: none; border: 0; padding: 0; text-align: left; font: inherit; color: inherit; }
+.shot .frame { border-radius: 8px; transition: transform .25s, box-shadow .25s; box-shadow: var(--shadow); }
+.shot .frame .bar { height: 18px; gap: 4px; padding: 0 8px; }
+.shot .frame .bar i { width: 6px; height: 6px; }
+.shot:hover .frame { transform: translateY(-3px); box-shadow: 0 14px 32px -10px rgba(20, 24, 31, .25); }
+.shot img { aspect-ratio: 16 / 10; object-fit: cover; object-position: top left; width: 100%; background: #eef0f3; }
+.shot figcaption { font-size: 13px; color: var(--ink-2); margin-top: 10px; }
+.shot figcaption b { font-weight: 500; color: var(--ink-3); margin-right: 6px; font-size: 12px; }
+.scroll-hint { font-size: 12px; color: var(--ink-3); display: flex; align-items: center; gap: 6px; }
+
+/* 论文阅读器 */
+.reader { display: grid; grid-template-columns: 132px minmax(0, 1fr) 210px; gap: 0; background: var(--paper); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); overflow: hidden; height: min(86vh, 980px); min-height: 560px; }
+.thumbs { border-right: 1px solid var(--line-2); overflow-y: auto; padding: 14px 16px; background: #fbfaf8; scrollbar-width: thin; }
+.thumb { display: block; width: 100%; border: 0; background: none; padding: 0; margin: 0 0 14px; cursor: pointer; font: inherit; }
+.thumb img { width: 100%; aspect-ratio: 210 / 297; object-fit: cover; border: 1px solid var(--line); border-radius: 2px; background: #fff; transition: border-color .15s, box-shadow .15s; }
+.thumb span { display: block; text-align: center; font-size: 11px; color: var(--ink-3); margin-top: 4px; font-variant-numeric: tabular-nums; }
+.thumb.on img { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
+.thumb.on span { color: var(--accent); font-weight: 600; }
+.stage { position: relative; display: flex; flex-direction: column; min-width: 0; background: #e9e8e3; }
+.stage-view { flex: 1; min-height: 0; overflow: auto; display: flex; justify-content: center; align-items: flex-start; padding: 22px; scrollbar-width: thin; position: relative; }
+.stage-view img { width: auto; max-width: 100%; height: auto; max-height: none; box-shadow: 0 2px 6px rgba(0, 0, 0, .12), 0 12px 30px rgba(0, 0, 0, .08); background: #fff; }
+.stage.fit .stage-view { overflow: hidden; }
+.stage.fit .stage-view img { position: absolute; inset: 18px; margin: auto; max-width: calc(100% - 36px); max-height: calc(100% - 36px); width: auto; height: auto; }
+.stage-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 14px; background: var(--paper); border-top: 1px solid var(--line-2); font-size: 13px; color: var(--ink-2); }
+.pager { display: flex; align-items: center; gap: 8px; }
+.icon-btn { width: 32px; height: 32px; border-radius: 6px; border: 1px solid var(--line); background: #fff; color: var(--ink-2); display: inline-grid; place-items: center; cursor: pointer; transition: all .15s; }
+.icon-btn:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+.icon-btn:disabled { opacity: .35; cursor: default; }
+.icon-btn svg { width: 16px; height: 16px; }
+.pnum { font-variant-numeric: tabular-nums; min-width: 66px; text-align: center; }
+.pnum b { color: var(--ink); }
+.kbd { font-size: 12px; color: var(--ink-3); }
+.kbd kbd { font-family: inherit; font-size: 11px; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4px; padding: 0 5px; background: #fff; }
+.side { border-left: 1px solid var(--line-2); padding: 20px 18px; overflow-y: auto; display: flex; flex-direction: column; gap: 18px; }
+.side h3 { font-size: 12px; color: var(--ink-3); font-weight: 600; margin: 0 0 8px; letter-spacing: .08em; }
+.toc { list-style: none; margin: 0; padding: 0; }
+.toc button { width: 100%; display: flex; justify-content: space-between; gap: 8px; border: 0; background: none; padding: 6px 8px; margin: 0 -8px; border-radius: 5px; font: inherit; font-size: 13px; color: var(--ink-2); cursor: pointer; text-align: left; }
+.toc button:hover { background: var(--accent-soft); color: var(--accent); }
+.toc button.on { color: var(--accent); font-weight: 600; }
+.toc button i { font-style: normal; color: var(--ink-3); font-variant-numeric: tabular-nums; font-size: 12px; }
+.dl { display: flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; background: var(--ink); color: #fff; border-radius: 7px; padding: 10px 12px; font-size: 14px; }
+.dl:hover { background: #333944; }
+.dl svg { width: 16px; height: 16px; }
+.meta-list { font-size: 12.5px; color: var(--ink-2); margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; }
+.meta-list dt { color: var(--ink-3); }
+.meta-list dd { margin: 0; }
+.mobile-pages { display: none; }
+
+/* 设计图 */
+.figs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+.fig { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 16px 16px 12px; cursor: zoom-in; transition: box-shadow .25s, transform .25s; text-align: left; font: inherit; color: inherit; }
+.fig:hover { box-shadow: 0 14px 34px -12px rgba(20, 24, 31, .22); transform: translateY(-2px); }
+.fig .pic { aspect-ratio: 4 / 3; position: relative; background: #fff; overflow: hidden; }
+.fig .pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.fig figcaption { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line-2); font-size: 13.5px; color: var(--ink); display: flex; gap: 8px; }
+.fig figcaption b { font-weight: 600; color: var(--accent); font-size: 13px; }
+
+footer { border-top: 1px solid var(--line); padding: 28px 0 40px; color: var(--ink-3); font-size: 12.5px; }
+
+/* 灯箱 */
+.lb { position: fixed; inset: 0; z-index: 100; background: rgba(18, 20, 24, .9); display: none; flex-direction: column; }
+.lb.open { display: flex; }
+.lb-top { display: flex; align-items: center; justify-content: space-between; color: #e8e8e8; padding: 12px 18px; font-size: 14px; gap: 12px; }
+.lb-top span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lb-body { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; padding: 0 64px 24px; position: relative; }
+.lb-body img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 4px; background: #fff; box-shadow: 0 20px 60px rgba(0, 0, 0, .5); }
+.lb .icon-btn { background: rgba(255, 255, 255, .08); border-color: rgba(255, 255, 255, .16); color: #eee; width: 40px; height: 40px; border-radius: 50%; }
+.lb .icon-btn:hover:not(:disabled) { background: rgba(255, 255, 255, .18); color: #fff; border-color: rgba(255, 255, 255, .3); }
+.lb-prev, .lb-next { position: absolute; top: 50%; transform: translateY(-50%); }
+.lb-prev { left: 12px; }
+.lb-next { right: 12px; }
+
+@media (max-width: 1000px) {
+  .hero .wrap { grid-template-columns: 1fr; gap: 36px; }
+  .hero .frame { transform: none; }
+  .reader { grid-template-columns: 110px minmax(0, 1fr); }
+  .side { display: none; }
+  .figs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 720px) {
+  body { font-size: 14.5px; }
+  .wrap { padding: 0 16px; }
+  .topnav .crumb { display: none; }
+  .topnav nav { width: 100%; justify-content: space-between; }
+  .hero { padding: 30px 0 40px; }
+  h1 { font-size: 24px; margin-top: 12px; }
+  .kicker::before { display: none; }
+  .facts { grid-template-columns: repeat(2, auto); gap: 10px 28px; }
+  section.block { padding: 44px 0; }
+  .sec-head h2 { font-size: 22px; }
+  .demo-cta ul { grid-template-columns: 1fr; }
+  .btn-big { justify-content: center; width: 100%; }
+  .shots { grid-auto-columns: 78%; }
+  .reader { display: none; }
+  .mobile-pages { display: block; }
+  .mp-tools { display: flex; gap: 10px; margin-bottom: 14px; }
+  .mp-tools select { flex: 1; min-width: 0; font: inherit; font-size: 14px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 7px; background: #fff; color: var(--ink); }
+  .mp-tools .dl { padding: 8px 14px; }
+  .mp-list { display: flex; flex-direction: column; gap: 14px; }
+  .mp-list figure { margin: 0; }
+  .mp-list img { width: 100%; height: auto; aspect-ratio: var(--ar); background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, .12); }
+  .mp-list figcaption { text-align: center; font-size: 11px; color: var(--ink-3); margin-top: 4px; }
+  .figs { grid-template-columns: 1fr; }
+  .lb-body { padding: 0 8px 16px; }
+  .lb-prev, .lb-next { top: auto; bottom: 18px; transform: none; }
+  .lb-prev { left: 16px; }
+  .lb-next { right: 16px; }
+}
+/* 会计案例补充 */
+.dl.ghost { background: #fff; color: var(--ink); border: 1px solid var(--line); }
+.dl.ghost:hover { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+.dl small { opacity: .7; font-size: 12px; }
+.side .dls { display: flex; flex-direction: column; gap: 8px; }
+.figtabs { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; padding: 2px; background: #fff; }
+.figtabs button { border: 0; background: none; font: inherit; font-size: 13px; color: var(--ink-2); padding: 5px 14px; border-radius: 6px; cursor: pointer; }
+.figtabs button.on { background: var(--accent); color: #fff; }
+.figs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.fig .pic { aspect-ratio: 2 / 1; }
+.mp-tools .dl { white-space: nowrap; }
+@media (max-width: 1000px) { .figs { grid-template-columns: 1fr; } }
+@media (max-width: 720px) { .mp-tools { flex-wrap: wrap; } .mp-tools select { flex-basis: 100%; } .mp-tools .dl { flex: 1; } }
+</style>
+</head>
+<body>
+
+<header class="topnav" id="topnav">
+  <div class="wrap">
+    <div class="crumb">毕业设计案例 / <b>会计学</b></div>
+    <nav>
+      <a href="#demo">分析看板</a>
+      <a href="#thesis">论文</a>
+      <a href="#figures">分析图表</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <h1>基于杜邦分析与四大财务能力的美的集团财务报表分析（2021—2025年）</h1>
+      <div class="deliver"><span class="lbl">交付内容</span><span class="val">论文 + Excel 公式底稿 + 数据与图表源文件 + 分析讲解</span></div>
+    </div>
+    <figure class="frame" style="margin:0" data-lb="shots" data-i="0">
+      <div class="bar"><i></i><i></i><i></i><em>白电上市公司财务分析看板 · 总览</em></div>
+      <img src="media/shots/overview-h.webp" width="1280" height="800" alt="财务分析看板总览截图">
+    </figure>
+  </div>
+</section>
+
+<section class="block" id="demo">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="no">01</div>
+        <h2>财务分析看板</h2>
+      </div>
+    </div>
+    <div class="demo-cta">
+      <a class="btn-big" href="app/">打开分析看板
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+    <div class="shots" id="shots"></div>
+  </div>
+</section>
+
+<section class="block" id="thesis">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="no">02</div>
+        <h2>论文</h2>
+      </div>
+    </div>
+
+    <div class="reader" id="reader">
+      <div class="thumbs" id="thumbs"></div>
+      <div class="stage" id="stage">
+        <div class="stage-view" id="stageView"><img id="pageImg" alt="论文页面"></div>
+        <div class="stage-bar">
+          <div class="pager">
+            <button class="icon-btn" id="prevBtn" title="上一页（←）"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 6l-6 6 6 6"/></svg></button>
+            <span class="pnum"><b id="curNo">1</b> / <span id="totNo">36</span></span>
+            <button class="icon-btn" id="nextBtn" title="下一页（→）"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></button>
+          </div>
+          <button class="icon-btn" id="fitBtn" title="适应高度 / 适应宽度"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+        </div>
+      </div>
+      <aside class="side">
+        <div class="dls">
+          <a class="dl" href="thesis.pdf" download="美的集团财务报表分析-毕业论文.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg>下载论文 PDF</a>
+          <a class="dl ghost" href="workbook.xlsx" download="美的集团财务分析底稿.xlsx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg>Excel 底稿 <small>6 表</small></a>
+        </div>
+        <div>
+          <h3>章节</h3>
+          <ul class="toc" id="toc"></ul>
+        </div>
+      </aside>
+    </div>
+
+    <div class="mobile-pages">
+      <div class="mp-tools">
+        <select id="mpJump" aria-label="跳转章节"></select>
+        <a class="dl" href="thesis.pdf" download="美的集团财务报表分析-毕业论文.pdf">论文 PDF</a>
+        <a class="dl ghost" href="workbook.xlsx" download="美的集团财务分析底稿.xlsx">Excel 底稿</a>
+      </div>
+      <div class="mp-list" id="mpList"></div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="figures">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="no">03</div>
+        <h2>分析图表</h2>
+      </div>
+      <div class="figtabs" role="tablist" id="figTabs">
+        <button class="on" data-v="figures" role="tab" aria-selected="true">论文版</button>
+        <button data-v="figures-web" role="tab" aria-selected="false">展示版</button>
+      </div>
+    </div>
+    <div class="figs" id="figs"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">财务数据取自四家公司公开年报；学校、作者与指导教师为虚构。</div>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="图片预览">
+  <div class="lb-top">
+    <span id="lbCap"></span>
+    <button class="icon-btn" id="lbClose" title="关闭（Esc）"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="lb-body" id="lbBody">
+    <button class="icon-btn lb-prev" id="lbPrev" title="上一张"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 6l-6 6 6 6"/></svg></button>
+    <img id="lbImg" alt="">
+    <button class="icon-btn lb-next" id="lbNext" title="下一张"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></button>
+  </div>
+</div>
+
+<script>
+(function () {
+  var SHOT_CAP = {
+    'overview': '财务总览', 'solvency': '偿债能力', 'efficiency': '营运能力', 'profit': '盈利能力',
+    'growth': '成长与现金流', 'dupont': '杜邦分析', 'peers': '同业对标', 'statements': '报表数据'
+  };
+  var FIG_CAP = {
+    'fig3_1_revenue_profit': '图3-1 营业收入、归母净利润及同比增速',
+    'fig3_2_balance_opm': '图3-2 资产负债结构与经营性无息负债占比',
+    'fig4_1_solvency_comparison': '图4-1 白电四家偿债能力对比',
+    'fig4_2_efficiency_turnover': '图4-2 周转天数与总资产周转率对比',
+    'fig4_3_profitability_expenses': '图4-3 盈利水平与期间费用率',
+    'fig4_4_growth_cashflow': '图4-4 营收增速对标与经营现金流',
+    'fig5_1_dupont_tree_2025': '图5-1 2025 年杜邦分析体系分解',
+    'fig5_2_dupont_waterfall_peers': '图5-2 ROE 连环替代拆解与同业杜邦对比'
+  };
+  var $ = function (id) { return document.getElementById(id); };
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function splitCap(c) { var i = c.indexOf(' '); return [c.slice(0, i), c.slice(i + 1)]; }
+
+  var nav = $('topnav');
+  window.addEventListener('scroll', function () { nav.classList.toggle('scrolled', window.scrollY > 10); }, { passive: true });
+
+  fetch('media/manifest.json').then(function (r) { return r.json(); }).then(init);
+
+  var lbList = [], lbIdx = 0, lists = {}, M, figVer = 'figures';
+  function init(m) {
+    M = m;
+    lists.shots = m.shots.map(function (s) { return { src: 'media/shots/' + s.id + '.webp', cap: '分析看板 · ' + SHOT_CAP[s.id] }; });
+    $('shots').innerHTML = m.shots.map(function (s, i) {
+      return '<figure class="shot" style="margin:0" data-lb="shots" data-i="' + i + '" tabindex="0"><div class="frame"><div class="bar"><i></i><i></i><i></i></div>' +
+        '<img loading="lazy" src="media/shots/' + s.id + '-t.webp" width="640" height="400" alt="' + SHOT_CAP[s.id] + '"></div>' +
+        '<figcaption><b>' + pad(i + 1) + '</b>' + SHOT_CAP[s.id] + '</figcaption></figure>';
+    }).join('');
+    renderFigs();
+    initReader(m);
+  }
+  function renderFigs() {
+    lists.figs = M.figures.map(function (f) { return { src: 'media/' + figVer + '/' + f.id + '.webp', cap: FIG_CAP[f.id] || f.id }; });
+    $('figs').innerHTML = M.figures.map(function (f, i) {
+      var c = splitCap(FIG_CAP[f.id] || (f.id + ' '));
+      return '<figure class="fig" style="margin:0" data-lb="figs" data-i="' + i + '" tabindex="0"><div class="pic"><img loading="lazy" src="media/' + figVer + '/' + f.id + '-t.webp" alt="' + c[1] + '"></div>' +
+        '<figcaption><b>' + c[0] + '</b>' + c[1] + '</figcaption></figure>';
+    }).join('');
+  }
+  $('figTabs').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-v]'); if (!b || b.getAttribute('data-v') === figVer) return;
+    figVer = b.getAttribute('data-v');
+    var bs = this.querySelectorAll('button');
+    for (var i = 0; i < bs.length; i++) { bs[i].classList.toggle('on', bs[i] === b); bs[i].setAttribute('aria-selected', bs[i] === b); }
+    renderFigs();
+  });
+
+  // ---------- 灯箱 ----------
+  function openLb(kind, i) {
+    lbList = lists[kind]; lbIdx = i; showLb();
+    $('lb').classList.add('open'); document.body.style.overflow = 'hidden';
+  }
+  function showLb() {
+    var it = lbList[lbIdx];
+    $('lbImg').src = it.src; $('lbImg').alt = it.cap;
+    $('lbCap').textContent = it.cap + '（' + (lbIdx + 1) + ' / ' + lbList.length + '）';
+    $('lbPrev').disabled = lbIdx === 0; $('lbNext').disabled = lbIdx === lbList.length - 1;
+  }
+  function closeLb() { $('lb').classList.remove('open'); document.body.style.overflow = ''; }
+  function stepLb(d) { var n = lbIdx + d; if (n >= 0 && n < lbList.length) { lbIdx = n; showLb(); } }
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest('[data-lb]');
+    if (t && lists[t.getAttribute('data-lb')]) openLb(t.getAttribute('data-lb'), +t.getAttribute('data-i'));
+  });
+  document.addEventListener('keydown', function (e) {
+    var t = e.target.closest && e.target.closest('[data-lb]');
+    if (t && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openLb(t.getAttribute('data-lb'), +t.getAttribute('data-i')); }
+  });
+  $('lbClose').onclick = closeLb;
+  $('lbPrev').onclick = function (e) { e.stopPropagation(); stepLb(-1); };
+  $('lbNext').onclick = function (e) { e.stopPropagation(); stepLb(1); };
+  $('lbBody').addEventListener('click', function (e) { if (e.target === this) closeLb(); });
+  var tx = null;
+  $('lbBody').addEventListener('touchstart', function (e) { tx = e.touches[0].clientX; }, { passive: true });
+  $('lbBody').addEventListener('touchend', function (e) {
+    if (tx === null) return; var dx = e.changedTouches[0].clientX - tx; tx = null;
+    if (Math.abs(dx) > 50) stepLb(dx < 0 ? 1 : -1);
+  });
+
+  // ---------- 论文阅读器 ----------
+  var cur = 1, total = 0, pages = [], tocList = [];
+  function initReader(m) {
+    pages = m.pages; total = pages.length; tocList = m.toc;
+    $('totNo').textContent = total;
+    var th = '', mp = '';
+    for (var i = 1; i <= total; i++) {
+      th += '<button class="thumb" data-p="' + i + '"><img loading="lazy" src="media/thesis/t-' + pad(i) + '.webp" alt="第 ' + i + ' 页缩略图"><span>' + i + '</span></button>';
+      mp += '<figure id="mp-' + i + '"><img loading="lazy" src="media/thesis/p-' + pad(i) + '.webp" style="--ar:' + pages[i - 1].w + '/' + pages[i - 1].h + '" alt="论文第 ' + i + ' 页"><figcaption>' + i + ' / ' + total + '</figcaption></figure>';
+    }
+    $('thumbs').innerHTML = th; $('mpList').innerHTML = mp;
+    $('toc').innerHTML = tocList.map(function (t) { return '<li><button data-p="' + t.page + '"><span>' + t.title + '</span><i>' + t.page + '</i></button></li>'; }).join('');
+    $('mpJump').innerHTML = tocList.map(function (t) { return '<option value="' + t.page + '">' + t.title + '（第 ' + t.page + ' 页）</option>'; }).join('');
+    $('thumbs').addEventListener('click', function (e) { var b = e.target.closest('[data-p]'); if (b) go(+b.getAttribute('data-p')); });
+    $('toc').addEventListener('click', function (e) { var b = e.target.closest('[data-p]'); if (b) go(+b.getAttribute('data-p')); });
+    $('mpJump').addEventListener('change', function () { var el = $('mp-' + this.value); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+    $('prevBtn').onclick = function () { go(cur - 1); };
+    $('nextBtn').onclick = function () { go(cur + 1); };
+    $('fitBtn').onclick = function () { $('stage').classList.toggle('fit'); };
+    go(1, true);
+  }
+  function go(n, silent) {
+    if (n < 1 || n > total) return;
+    cur = n;
+    $('pageImg').src = 'media/thesis/p-' + pad(n) + '.webp';
+    $('pageImg').alt = '论文第 ' + n + ' 页';
+    $('curNo').textContent = n;
+    $('prevBtn').disabled = n === 1; $('nextBtn').disabled = n === total;
+    $('stageView').scrollTop = 0;
+    var ths = $('thumbs').children;
+    for (var i = 0; i < ths.length; i++) ths[i].classList.toggle('on', i === n - 1);
+    var on = ths[n - 1];
+    if (on) {
+      var box = $('thumbs'), top = on.offsetTop - box.offsetTop;
+      if (top < box.scrollTop || top + on.offsetHeight > box.scrollTop + box.clientHeight) box.scrollTo({ top: top - box.clientHeight / 2 + on.offsetHeight / 2, behavior: silent ? 'auto' : 'smooth' });
+    }
+    var active = 0;
+    tocList.forEach(function (t, i) { if (t.page <= n) active = i; });
+    var tb = $('toc').querySelectorAll('button');
+    for (var j = 0; j < tb.length; j++) tb[j].classList.toggle('on', j === active);
+    [n - 1, n + 1].forEach(function (k) { if (k >= 1 && k <= total) { var im = new Image(); im.src = 'media/thesis/p-' + pad(k) + '.webp'; } });
+  }
+  function readerVisible() {
+    var r = $('reader').getBoundingClientRect();
+    return r.width > 0 && r.top < window.innerHeight * 0.6 && r.bottom > window.innerHeight * 0.4;
+  }
+  document.addEventListener('keydown', function (e) {
+    if ($('lb').classList.contains('open')) {
+      if (e.key === 'Escape') closeLb();
+      else if (e.key === 'ArrowLeft') stepLb(-1);
+      else if (e.key === 'ArrowRight') stepLb(1);
+      return;
+    }
+    if (!total || !readerVisible() || /input|select|textarea/i.test(e.target.tagName)) return;
+    if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); go(cur - 1); }
+    else if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); go(cur + 1); }
+  });
+})();
+</script>
+</body>
+</html>

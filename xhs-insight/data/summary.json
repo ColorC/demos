@@ -1,0 +1,98 @@
+{
+ "posts": 3227,
+ "cards": 5190,
+ "keywords": 95,
+ "searches": 165,
+ "batches": 14,
+ "collect_days": 7,
+ "first_day": "2026-10-17",
+ "last_day": "2026-10-24",
+ "opened": 394,
+ "comments": 3593,
+ "verdicts": 6792,
+ "human_corrections": 0,
+ "risk_events": 0,
+ "demand": 703,
+ "paid": 330,
+ "in_scope": 1678,
+ "categories": 19,
+ "ads": 338,
+ "roles_in_scope": {
+  "买家": 703,
+  "看不出": 620,
+  "卖家 / 接单": 355
+ },
+ "sorts": {
+  "综合": 107,
+  "最新": 58
+ },
+ "funnel": [
+  {
+   "stage": "看过的搜索卡片",
+   "n": 5190,
+   "note": "同一篇在不同搜索里出现会重复计"
+  },
+  {
+   "stage": "去重后的帖子",
+   "n": 3227,
+   "note": ""
+  },
+  {
+   "stage": "电脑上能做的活",
+   "n": 1678,
+   "note": "PPT、修图、建模、编程、AI 等"
+  },
+  {
+   "stage": "买家发的需求帖",
+   "n": 703,
+   "note": "不含接单、卖课、广告"
+  },
+  {
+   "stage": "写明付费的需求",
+   "n": 330,
+   "note": "正文写了有偿、预算或价钱"
+  }
+ ],
+ "searches_per_day": [
+  {
+   "date": "2026-10-17",
+   "searches": 38,
+   "cards": 1297
+  },
+  {
+   "date": "2026-10-19",
+   "searches": 52,
+   "cards": 1917
+  },
+  {
+   "date": "2026-10-20",
+   "searches": 20,
+   "cards": 647
+  },
+  {
+   "date": "2026-10-21",
+   "searches": 18,
+   "cards": 449
+  },
+  {
+   "date": "2026-10-22",
+   "searches": 14,
+   "cards": 352
+  },
+  {
+   "date": "2026-10-23",
+   "searches": 14,
+   "cards": 322
+  },
+  {
+   "date": "2026-10-24",
+   "searches": 9,
+   "cards": 206
+  }
+ ],
+ "meta": {
+  "generated_from": "xhs.sqlite",
+  "first_seen_min": "2026-10-17",
+  "first_seen_max": "2026-10-24"
+ }
+}

@@ -1,0 +1,17 @@
+import '/demos/stronghold/play/js/ui/compat.js';
+import {render} from '/demos/stronghold/play/vendor/preact.module.js';
+import {html,UiHosts,setDifficultyNames,setTierLook} from '/demos/stronghold/play/js/ui/components.js';
+import {ToastHost} from '/demos/stronghold/play/js/ui/toasts.js';
+import {installDeviceSupport} from '/demos/stronghold/play/js/ui/device.js';
+import {installAudio} from '/demos/stronghold/play/js/audio.js';
+import {settingsStore} from '/demos/stronghold/play/js/ui/settings.js';
+import {data} from '/demos/stronghold/play/js/data.js';
+import {App} from '/demos/stronghold/play/js/resonance/app.js';
+import {installResonanceWave} from '/demos/stronghold/play/js/resonance/resonanceWave.js';
+import {RESONANCE_DIFFICULTY_NAMES} from '/demos/stronghold/play/shared/resonance/difficulty-names.js';
+installDeviceSupport();
+installAudio({getManifest:()=>data.get('assets'),settings:settingsStore.get()});
+installResonanceWave();
+setTierLook('color');
+setDifficultyNames(RESONANCE_DIFFICULTY_NAMES);
+const root=document.getElementById('app');root.textContent='';render(html`<${App}/><${ToastHost}/><${UiHosts}/>`,root);

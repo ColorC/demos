@@ -1,0 +1,297 @@
+/* 药包：柜台上八个牛皮纸方包，麻绳十字捆；拆开露出印在内纸上的整株本草图 */
+:root {
+  /* 一格的宽高（格子比药包大一倍：拆开后四个纸角铺满一格） */
+  --cw: min(calc((100vw - 24px) / 2.04), calc((100dvh - 30px) / 3.6));
+  --ch: calc(var(--cw) * 0.86);
+  --pw: calc(var(--cw) * 0.84);   /* 合上时药包宽（业主 11-14：放大，拆开时盖住邻格） */
+  --ph: calc(var(--ch) * 0.84);   /* 合上时药包高 */
+  --gap: calc(var(--cw) * 0.03);
+}
+
+body {
+  background:
+    radial-gradient(ellipse at 50% 38%, rgba(255, 220, 160, .22), transparent 62%),
+    radial-gradient(ellipse at 50% 115%, rgba(0, 0, 0, .65), transparent 60%),
+    url("../shared/ui/bg-yaobao-desktop.jpg") center / cover no-repeat #2a120a;
+}
+
+.counter {
+  height: 100dvh;
+  display: grid; place-items: center;
+  padding: max(10px, env(safe-area-inset-top)) 12px max(10px, env(safe-area-inset-bottom));
+}
+.grid { margin-top: calc(var(--ch) * .12); }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, var(--cw));
+  grid-template-rows: repeat(4, var(--ch));
+  gap: var(--gap);
+}
+
+/* ---------- 一个药包 ---------- */
+.cell { position: relative; perspective: calc(var(--cw) * 5); perspective-origin: 50% 30%; }
+.cell.is-open { z-index: 2; }
+.cell.is-open .pack { pointer-events: none; }  /* 铺开的纸角盖到邻格时，点击落到下面的药包 */
+.pack {
+  position: absolute; left: 50%; top: 50%;
+  width: var(--pw); height: var(--ph);
+  margin: calc(var(--ph) / -2) 0 0 calc(var(--pw) / -2);
+  transform-style: preserve-3d;
+  cursor: pointer; outline: none;
+  transform: rotate(var(--tilt, 0deg));
+}
+.pack:focus-visible .label { box-shadow: 0 0 0 3px var(--zhu); }
+.pack.matched { cursor: default; }
+.pack.busy { pointer-events: none; }
+
+/* 桌面投影：合上时紧贴纸包，拆开后跟着纸面扩大 */
+.pack .shadow {
+  position: absolute; inset: -6%;
+  border-radius: 6px;
+  background: rgba(20, 10, 4, .55);
+  filter: blur(calc(var(--pw) * .06));
+  transform: translate(3px, 6px) scale(calc(1 + var(--open, 0) * 1.05));
+  opacity: calc(.75 - var(--open, 0) * .25);
+}
+
+/* 内纸：铺开后的中心，印着本草图 */
+.center {
+  position: absolute; inset: 0;
+  background: url("../shared/tex/kraft-inner.jpg") var(--bx, 0) var(--by, 0) / 520px;
+  box-shadow: inset 0 0 calc(var(--pw) * .08) rgba(110, 70, 30, .35);
+  display: grid; place-items: center;
+  overflow: hidden;
+}
+.center img {
+  width: 92%; height: 92%; object-fit: contain;
+  filter: sepia(.35) saturate(.82) contrast(1.06) brightness(.97);
+  opacity: .93;
+}
+.center::after { /* 两道十字折痕 */
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background:
+    linear-gradient(90deg, transparent calc(50% - 1px), rgba(70, 40, 15, .16) 50%, rgba(255, 245, 220, .22) calc(50% + 1px), transparent calc(50% + 3px)),
+    linear-gradient(0deg, transparent calc(50% - 1px), rgba(70, 40, 15, .14) 50%, rgba(255, 245, 220, .2) calc(50% + 1px), transparent calc(50% + 3px));
+}
+
+/* 四个纸角：铺开时在中心四周，合上时折到中心上面 */
+.flap { position: absolute; transform-style: preserve-3d; }
+.flap i { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.flap .in {   /* 朝上的是里面（拆开时看见） */
+  background: url("../shared/tex/kraft-inner.jpg") var(--bx, 0) var(--by, 0) / 520px;
+  box-shadow: inset 0 0 calc(var(--pw) * .06) rgba(110, 70, 30, .3);
+}
+.flap .out {  /* 背面是外面（合上时看见） */
+  background: url("../shared/tex/kraft.jpg") var(--bx, 0) var(--by, 0) / 520px;
+  box-shadow: inset 0 0 0 1px rgba(60, 35, 15, .25), inset 0 0 calc(var(--pw) * .1) rgba(60, 35, 15, .28);
+}
+.flap .shade { pointer-events: none; opacity: var(--shade, 0); }
+.f-t { left: 0; right: 0; bottom: 100%; height: 56%; transform-origin: 50% 100%; }
+.f-b { left: 0; right: 0; top: 100%; height: 56%; transform-origin: 50% 0; }
+.f-l { top: 0; bottom: 0; right: 100%; width: 56%; transform-origin: 100% 50%; }
+.f-r { top: 0; bottom: 0; left: 100%; width: 56%; transform-origin: 0 50%; }
+.f-t .out { transform: rotateX(180deg); }
+.f-b .out { transform: rotateX(180deg); }
+.f-l .out { transform: rotateY(180deg); }
+.f-r .out { transform: rotateY(180deg); }
+/* 纸角外缘：折过来的边略收窄，像手工包的斜角 */
+.f-t i { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
+/* 外面那张是翻转过的，裁切形状要镜像，窄的一端才会落在纸角外缘 */
+.f-t .in { clip-path: polygon(6% 0, 94% 0, 100% 100%, 0 100%); }
+.f-t .out { clip-path: polygon(0 0, 100% 0, 94% 100%, 6% 100%); }
+.f-b .in { clip-path: polygon(0 0, 100% 0, 94% 100%, 6% 100%); }
+.f-b .out { clip-path: polygon(6% 0, 94% 0, 100% 100%, 0 100%); }
+.f-l .in { clip-path: polygon(0 8%, 100% 0, 100% 100%, 0 92%); }
+.f-l .out { clip-path: polygon(0 0, 100% 8%, 100% 92%, 0 100%); }
+.f-r .in { clip-path: polygon(0 0, 100% 8%, 100% 92%, 0 100%); }
+.f-r .out { clip-path: polygon(0 8%, 100% 0, 100% 100%, 0 92%); }
+.f-t .shade { background: linear-gradient(to top, rgba(40, 20, 5, .55), rgba(255, 240, 210, .08)); clip-path: polygon(6% 0, 94% 0, 100% 100%, 0 100%); }
+.f-b .shade { background: linear-gradient(to bottom, rgba(40, 20, 5, .55), rgba(255, 240, 210, .08)); clip-path: polygon(0 0, 100% 0, 94% 100%, 6% 100%); }
+.f-l .shade { background: linear-gradient(to left, rgba(40, 20, 5, .55), rgba(255, 240, 210, .08)); clip-path: polygon(0 8%, 100% 0, 100% 100%, 0 92%); }
+.f-r .shade { background: linear-gradient(to right, rgba(40, 20, 5, .55), rgba(255, 240, 210, .08)); clip-path: polygon(0 0, 100% 8%, 100% 92%, 0 100%); }
+
+/* 合上时外层纸面的边缘高光与厚度 */
+.pack .rim {
+  position: absolute; inset: -1px; pointer-events: none;
+  transform: translateZ(2.1px);
+  box-shadow: inset 0 1px 0 rgba(255, 235, 200, .35), inset 0 -2px 2px rgba(50, 25, 8, .35);
+  opacity: calc(1 - var(--open, 0) * 4);
+}
+
+/* 药方小笺（合上时压在包上） */
+.label {
+  position: absolute; left: 36%; top: 47%;
+  width: 34%; height: 74%;
+  transform: translate(-50%, -50%) translateZ(2.4px) rotate(var(--ltilt, -2deg));
+  background: url("../shared/tex/paper-old.jpg") var(--bx, 0) 0 / 300px;
+  box-shadow:
+    0 1px 2px rgba(40, 20, 5, .45),
+    inset 0 0 0 calc(var(--pw) * .02) rgba(240, 228, 200, .9),
+    inset 0 0 0 calc(var(--pw) * .032) rgba(166, 38, 28, .78),
+    inset 0 0 0 calc(var(--pw) * .04) rgba(240, 228, 200, .9),
+    inset 0 0 0 calc(var(--pw) * .046) rgba(166, 38, 28, .55);
+  display: grid; place-items: start center; padding-top: 16%;
+  transition: opacity .25s ease;
+}
+.label .seal { width: calc(var(--pw) * .2); height: calc(var(--pw) * .2); font-size: calc(var(--pw) * .075); writing-mode: vertical-rl; opacity: .9; }
+.label.named {
+  place-items: center; padding-top: 0;
+  background: url("../shared/tex/redpaper.jpg") center / 260px;
+  box-shadow: 0 1px 2px rgba(40, 20, 5, .45);
+  writing-mode: vertical-rl;
+  font-family: var(--f-brush); color: #1c0f08; font-size: calc(var(--pw) * .13); letter-spacing: .08em; line-height: 1;
+}
+.label.named.len3 { font-size: calc(var(--pw) * .1); }
+
+/* 麻绳：横竖两道 + 结 */
+.cords { position: absolute; inset: 0; transform: translateZ(2.8px); transform-style: preserve-3d; pointer-events: none; }
+.cord {
+  position: absolute; display: block;
+  background: url("../shared/tex/twine.jpg") 0 0 / calc(var(--pw) * .09) auto;
+  box-shadow: 0 1.5px 1.5px rgba(30, 15, 4, .55);
+  border-radius: 3px;
+}
+.cord.h { left: -6%; right: -6%; top: 64%; height: calc(var(--pw) * .028); margin-top: calc(var(--pw) * -.014); }
+.cord.v { top: -8%; bottom: -8%; left: 66%; width: calc(var(--pw) * .028); margin-left: calc(var(--pw) * -.014); background-size: auto calc(var(--pw) * .09); }
+.knot {
+  position: absolute; left: 66%; top: 64%; width: calc(var(--pw) * .1); height: calc(var(--pw) * .075);
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: url("../shared/tex/twine.jpg") 0 0 / calc(var(--pw) * .08);
+  box-shadow: 0 2px 2px rgba(30, 15, 4, .6), inset 0 -2px 3px rgba(40, 20, 5, .45);
+}
+.tail {
+  position: absolute; left: 66%; top: 64%; width: calc(var(--pw) * .26); height: calc(var(--pw) * .022);
+  transform-origin: 0 50%;
+  background: url("../shared/tex/twine.jpg") 0 0 / calc(var(--pw) * .09) auto;
+  box-shadow: 0 1.5px 1.5px rgba(30, 15, 4, .5);
+  border-radius: 2px;
+}
+.tail.a { transform: rotate(64deg); }
+.tail.b { transform: rotate(104deg); width: calc(var(--pw) * .2); }
+/* 蝴蝶结两个绳圈 */
+.loop {
+  position: absolute; left: 66%; top: 64%; width: calc(var(--pw) * .15); height: calc(var(--pw) * .085);
+  border: calc(var(--pw) * .02) solid #a88f62; border-radius: 50%;
+  box-shadow: 0 1.5px 1.5px rgba(30, 15, 4, .5), inset 0 0 1px rgba(40, 20, 5, .6);
+  transform-origin: 0 50%;
+}
+.loop.a { transform: translateY(-50%) rotate(-28deg); }
+.loop.b { transform: translateY(-50%) rotate(208deg); }
+
+/* ---------- 药方笺 ---------- */
+.modal {
+  position: fixed; inset: 0; z-index: 20;
+  display: grid; place-items: center; padding: 12px;
+  background: radial-gradient(ellipse at center, rgba(20, 10, 4, .45), rgba(10, 5, 2, .8));
+  animation: fade .35s ease both;
+}
+.modal.closing { animation: fade .3s ease reverse both; }
+@keyframes fade { from { opacity: 0; } }
+
+.fang-sheet {
+  position: relative;
+  width: min(940px, 94vw); max-height: 92dvh;
+  display: grid; grid-template-columns: 1fr 1.15fr; gap: 6px;
+  padding: 36px 40px 40px;
+  background: url("../shared/tex/kraft-inner.jpg") center / 700px;
+  color: #26170c;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, .6), inset 0 0 60px rgba(110, 70, 30, .28);
+  animation: lay .6s cubic-bezier(.2, .9, .25, 1.06) both;
+  overflow: hidden;
+}
+@keyframes lay { from { transform: translateY(30px) rotate(-1.5deg) scale(.96); opacity: 0; } }
+.fang-sheet::before { /* 套印的朱色双栏框 */
+  content: ""; position: absolute; inset: 14px; pointer-events: none;
+  border: 2px solid rgba(176, 40, 31, .62);
+  box-shadow: inset 0 0 0 3px transparent, inset 0 0 0 4px rgba(176, 40, 31, .45);
+}
+.fang-plant { margin: 0; display: grid; place-items: center; min-height: 0; }
+.fang-plant img { width: 100%; height: 100%; max-height: 72dvh; object-fit: contain; mix-blend-mode: multiply; }
+.fang-text { position: relative; padding: 6px 4px 0 14px; overflow: auto; font-family: var(--f-fang); }
+.fang-text header { position: relative; border-bottom: 1px solid rgba(176, 40, 31, .5); padding-bottom: 10px; margin-bottom: 12px; }
+.fang-text h2 { margin: 0; font-family: var(--f-brush); font-weight: 400; font-size: 46px; line-height: 1.1; letter-spacing: .12em; }
+.fang-text .latin { margin-top: 4px; font-family: var(--f-serif); font-style: italic; font-size: 13px; color: #6d5642; }
+.fang-text dl { margin: 0; display: grid; grid-template-columns: 3.2em 1fr; gap: 8px 12px; font-size: 17px; line-height: 1.65; }
+.fang-text dt { font-family: var(--f-brush); color: #8a2a18; font-size: 17px; }
+.fang-text dd { margin: 0; }
+.fang-text .line { opacity: 0; transform: translateY(5px); animation: ink .5s ease forwards; }
+@keyframes ink { to { opacity: 1; transform: none; } }
+.fang-text .warn {
+  margin-top: 14px; padding: 9px 12px;
+  border-left: 4px solid var(--zhu);
+  background: linear-gradient(90deg, rgba(176, 40, 31, .12), rgba(176, 40, 31, .03));
+  color: var(--zhu); font-size: 16px; line-height: 1.6;
+}
+.toxic-seal {
+  position: absolute; right: 4px; top: 0; width: 58px; height: 58px; font-size: 22px; writing-mode: vertical-rl;
+  animation: stamp .45s .9s cubic-bezier(.3, 1.6, .5, 1) both;
+}
+@keyframes stamp { from { transform: scale(2.3) rotate(-22deg); opacity: 0; } 60% { opacity: 1; } to { transform: rotate(-8deg); } }
+.fang-close {
+  position: absolute; right: 26px; bottom: 22px; width: 50px; height: 50px; border: 0; cursor: pointer;
+  font-size: 22px; transform: rotate(4deg);
+  box-shadow: 0 3px 6px rgba(0, 0, 0, .35), inset 0 0 0 2px rgba(255, 240, 230, .5);
+}
+
+.done-sheet {
+  position: relative; padding: 40px 50px 90px;
+  background: url("../shared/tex/kraft-inner.jpg") center / 700px;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, .6);
+  writing-mode: vertical-rl; min-height: min(380px, 70dvh);
+  animation: lay .6s cubic-bezier(.2, .9, .25, 1.06) both;
+}
+.done-sheet::before { content: ""; position: absolute; inset: 12px; border: 2px solid rgba(176, 40, 31, .6); pointer-events: none; }
+.done-sheet ol { margin: 0; padding: 0; list-style: none; font-family: var(--f-brush); font-size: 34px; line-height: 1.7; letter-spacing: .15em; color: #26170c; }
+.done-sheet li.toxic { color: var(--zhu); }
+.done-seal { position: absolute; left: 24px; bottom: 22px; width: 62px; height: 62px; font-size: 22px; writing-mode: vertical-rl; transform: rotate(-6deg); }
+.done-sheet .again { position: absolute; right: 24px; bottom: 22px; }
+
+/* ---------- 手机竖屏 ---------- */
+@media (max-aspect-ratio: 1/1) {
+  .counter { place-items: end center; padding-bottom: max(86px, env(safe-area-inset-bottom)); }
+  .fang-sheet { grid-template-columns: 1fr; grid-template-rows: minmax(0, 34dvh) auto; padding: 26px 22px 80px; max-height: 94dvh; }
+  .fang-plant img { max-height: 34dvh; }
+  .fang-text { padding: 0; }
+  .fang-text h2 { font-size: 38px; }
+  .fang-text dl { font-size: 15px; grid-template-columns: 2.8em 1fr; }
+  .fang-close { right: 0; left: 0; margin: 0 auto; bottom: 18px; }
+  .toxic-seal { width: 50px; height: 50px; font-size: 19px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+
+/* 生成稿替换（11-14 第三轮）：捆好的药包用莉刻生成的写实图，拆开时淡出露出能翻折的纸角 */
+.skin {
+  position: absolute; left: -6%; top: -7%; width: 112%; height: 114%;
+  transform: translateZ(3.4px); pointer-events: none;
+  object-fit: fill; transition: opacity .16s ease;
+}
+.pack.skinoff .skin { opacity: 0; }
+.pack.matched .label { transform: translate(-50%, -50%) translateZ(4px) rotate(var(--ltilt, -2deg)); }
+@media (max-aspect-ratio: 1/1) {
+  body { background-image: radial-gradient(ellipse at 50% 38%, rgba(255, 220, 160, .18), transparent 62%), radial-gradient(ellipse at 50% 115%, rgba(0, 0, 0, .6), transparent 60%), url("../shared/ui/bg-yaobao-mobile.jpg"); }
+}
+
+/* 科普卡：真实原植物与饮片并排，保留照片本色。 */
+.fang-sheet { grid-template-columns: 1fr; gap: 14px; width: min(820px, 94vw); padding: 30px 30px 24px; overflow: auto; }
+.fang-photos { min-width: 0; }
+.fang-text { overflow: visible; padding: 0; user-select: text; -webkit-user-select: text; }
+.fang-text h2 { font-size: 36px; }
+.fang-text dl { grid-template-columns: 4.6em 1fr; font-size: 17px; }
+.fang-text dt { white-space: nowrap; }
+.fang-close { position: sticky; justify-self: end; bottom: 0; right: auto; margin: 0; }
+.education-source { margin: 10px 0 0; font: 12px/1.4 var(--f-fang); color: #6d5642; }
+.education-source a { color: inherit; }
+@media (max-aspect-ratio: 1/1) {
+  .fang-sheet { grid-template-rows: auto; padding: 26px 24px 20px; max-height: 94dvh; gap: 10px; }
+  .fang-text h2 { font-size: 32px; }
+  .fang-text dl { font-size: 16px; grid-template-columns: 4.6em 1fr; gap: 7px 9px; }
+  .fang-text dt { font-size: 16px; }
+  .fang-close { left: auto; margin: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fang-text .line { animation-delay: 0s !important; opacity: 1; transform: none; }
+}

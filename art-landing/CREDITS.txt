@@ -1,0 +1,18 @@
+图片来源 / Image credits（Unsplash License，已裁切、调色并压缩为 webp）
+
+img/clay.webp — SwapnIl Dwivedi — https://unsplash.com/photos/person-molding-vase-w46tRF64qNc
+img/glaze.webp — Linda Robert — https://unsplash.com/photos/a-close-up-of-a-blue-wall-with-cracks-in-it-vbUBhji8LuA
+img/hero.webp — 五玄土 ORIENTO — https://unsplash.com/photos/tea-set-on-wooden-table-dPUWgZLsOk8
+img/origin.webp — Madeline Liu — https://unsplash.com/photos/elegant-dark-teapot-casting-a-shadow-on-a-wooden-surface-9zwSK3MSFcQ
+img/origin-detail.webp — Madeline Liu — https://unsplash.com/photos/a-stylish-dark-teapot-illuminated-by-sunlight-owEe5bz3G24
+img/pour.webp — 五玄土 ORIENTO — https://unsplash.com/photos/person-pouring-hot-water-on-white-cup-gy_DN08336U
+img/smoke.webp — petr sidorov — https://unsplash.com/photos/white-handled-knife-on-white-textile-OB4EMZnzhkc
+img/workshop.webp — Chanhee Lee — https://unsplash.com/photos/white-ceramic-bowls-on-black-table-Xow_RU8rcv4
+
+img/piece-0*.webp、img/set-*.webp：由本页 js/vessels.js 的程序化三维模型离线渲染，非照片。
+
+字体：Cormorant Garamond、Inter、JetBrains Mono、Noto Serif SC（SIL Open Font License，Noto Serif SC 已按页面用字子集化）。
+脚本库：GSAP 3.12.5、Lenis 1.1.20、three.js 0.160.0（按各自许可证随页分发）。
+页面中的人物、品牌、项目与数据均为虚构，仅作演示。
+img/studio.hdr：Poly Haven「Studio Small 09」1K HDRI（CC0），用作首屏三维器物的环境光。
+首屏器物、釉面开片与流釉、线香烟雾、水墨背景与转场均为页面内着色器实时生成。

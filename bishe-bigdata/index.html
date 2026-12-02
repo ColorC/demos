@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>基于 Spark 的全国互联网招聘数据分析与可视化系统 · 大数据毕业设计</title>
+<meta name="description" content="大数据方向本科毕业设计案例：Hadoop + Spark 招聘数据分析与可视化系统，含可在线操作的演示系统、50 页论文与设计图。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d3a6e'/%3E%3Cpath d='M8 23V15M13 23V10M18 23V16M23 23V12' stroke='%23fff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root {
+  --paper: #f7f6f2;
+  --card: #ffffff;
+  --ink: #1b1f27;
+  --ink-2: #4a5160;
+  --ink-3: #8a909c;
+  --line: #e4e1d8;
+  --accent: #1d3a6e;
+  --accent-2: #2f62c9;
+  --cyan: #0e9fb8;
+  --serif: "Source Han Serif SC", "Noto Serif SC", "Songti SC", "STSong", "SimSun", serif;
+  --sans: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif;
+  --mono: "JetBrains Mono", "Consolas", "SFMono-Regular", monospace;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 15px; line-height: 1.75; -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+img { display: block; max-width: 100%; }
+.wrap { width: min(1180px, 100% - 32px); margin: 0 auto; }
+
+/* 顶部导航 */
+.nav { position: sticky; top: 0; z-index: 30; background: rgba(247, 246, 242, .88); backdrop-filter: saturate(1.4) blur(10px); border-bottom: 1px solid var(--line); }
+.nav .wrap { display: flex; align-items: center; height: 56px; gap: 22px; }
+.nav .mark { font-family: var(--serif); font-weight: 700; font-size: 15px; letter-spacing: .5px; white-space: nowrap; }
+.nav .mark span { color: var(--ink-3); font-weight: 400; margin-left: 8px; font-family: var(--sans); font-size: 13px; }
+.nav nav { margin-left: auto; display: flex; gap: 22px; font-size: 14px; }
+.nav nav a { text-decoration: none; color: var(--ink-2); }
+.nav nav a:hover { color: var(--accent-2); }
+
+/* 首屏 */
+.hero { padding: 64px 0 44px; border-bottom: 1px solid var(--line); background:
+  radial-gradient(800px 340px at 85% 0%, rgba(47, 98, 201, .07), transparent 70%),
+  linear-gradient(rgba(60, 50, 20, .045) 1px, transparent 1px) 0 0 / 100% 32px; background-color: var(--paper); }
+.hero .wrap { display: grid; grid-template-columns: 1.15fr .85fr; gap: 48px; align-items: center; }
+.eyebrow { display: inline-flex; gap: 10px; align-items: center; font-size: 13px; color: var(--accent); letter-spacing: 1px; }
+.eyebrow b { font-weight: 600; padding: 2px 10px; border: 1px solid rgba(29, 58, 110, .3); border-radius: 2px; background: #fff; }
+h1 { font-family: var(--serif); font-size: clamp(26px, 3.4vw, 40px); line-height: 1.35; margin: 18px 0 16px; letter-spacing: .5px; font-weight: 700; }
+.lead { font-size: 16px; color: var(--ink-2); margin: 0 0 26px; max-width: 34em; }
+.facts { display: grid; grid-template-columns: repeat(4, auto); gap: 0; justify-content: start; margin: 0 0 30px; padding: 0; list-style: none; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.facts li { padding: 12px 26px 12px 0; margin-right: 26px; border-right: 1px solid var(--line); }
+.facts li:last-child { border-right: 0; margin-right: 0; }
+.facts b { display: block; font-family: var(--serif); font-size: 22px; color: var(--accent); line-height: 1.3; }
+.facts span { font-size: 12.5px; color: var(--ink-3); }
+.stack { display: flex; flex-wrap: wrap; gap: 6px; }
+.stack span { font-size: 12.5px; font-family: var(--mono); color: var(--ink-2); background: #fff; border: 1px solid var(--line); padding: 2px 9px; border-radius: 2px; }
+.hero-shot { position: relative; display: block; border-radius: 6px; overflow: hidden; box-shadow: 0 1px 0 var(--line), 0 24px 48px -18px rgba(20, 36, 70, .35); border: 1px solid #d9d6cc; cursor: zoom-in; background: #071632; }
+.hero-shot img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.hero-shot figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 10px 14px; font-size: 12.5px; color: #dbeafe; background: linear-gradient(transparent, rgba(4, 11, 26, .85)); }
+
+/* 区块 */
+section.block { padding: 64px 0 20px; }
+.sec-hd { display: flex; align-items: baseline; gap: 16px; margin-bottom: 24px; border-bottom: 1px solid var(--ink); padding-bottom: 12px; }
+.sec-hd .no { font-family: var(--serif); font-size: 14px; color: var(--ink-3); }
+.sec-hd h2 { font-family: var(--serif); font-size: 26px; margin: 0; letter-spacing: 1px; }
+.sec-hd p { margin: 0 0 0 auto; font-size: 13.5px; color: var(--ink-3); }
+
+/* 系统演示 */
+.demo-cta { display: flex; margin-bottom: 22px; }
+.demo-cta h3 { margin: 0 0 4px; font-size: 17px; }
+.demo-cta p { margin: 0; color: var(--ink-2); font-size: 14px; }
+.demo-cta .acc { font-family: var(--mono); font-size: 13px; color: var(--accent); background: #eef2fa; padding: 1px 6px; border-radius: 2px; }
+.btn { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 600; letter-spacing: 1px; border-radius: 4px; transition: transform .15s, box-shadow .15s, background .15s; }
+.btn-primary { padding: 16px 30px; font-size: 16px; color: #fff; background: var(--accent); box-shadow: 0 10px 24px -10px rgba(29, 58, 110, .7); }
+.btn-primary:hover { background: #22468a; transform: translateY(-1px); }
+.btn-primary svg { transition: transform .15s; }
+.btn-primary:hover svg { transform: translateX(3px); }
+.btn-line { padding: 10px 18px; font-size: 14px; color: var(--accent); border: 1px solid rgba(29, 58, 110, .35); background: #fff; }
+.btn-line:hover { border-color: var(--accent); }
+.shots { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
+.shot { margin: 0; cursor: zoom-in; }
+.shot .im { border-radius: 4px; overflow: hidden; border: 1px solid var(--line); background: #fff; aspect-ratio: 16 / 10; }
+.shot img { width: 100%; height: 100%; object-fit: cover; object-position: top left; transition: transform .35s; }
+.shot:hover img { transform: scale(1.04); }
+.shot figcaption { margin-top: 8px; font-size: 13px; color: var(--ink-2); line-height: 1.5; }
+.shot figcaption small { display: block; color: var(--ink-3); font-family: var(--mono); font-size: 11.5px; }
+
+/* 论文阅读器 */
+.reader { display: grid; grid-template-columns: 240px 1fr; gap: 28px; }
+.reader > * { min-width: 0; }
+.toc { position: sticky; top: 76px; align-self: start; }
+.toc h4 { margin: 0 0 8px; font-size: 12.5px; color: var(--ink-3); font-weight: 500; letter-spacing: 1px; }
+.toc ol { list-style: none; margin: 0 0 20px; padding: 0; border-left: 1px solid var(--line); }
+.toc li a { display: flex; justify-content: space-between; gap: 10px; padding: 5px 0 5px 14px; font-size: 13.5px; color: var(--ink-2); text-decoration: none; margin-left: -1px; border-left: 2px solid transparent; }
+.toc li a:hover { color: var(--accent-2); }
+.toc li a.on { color: var(--accent); border-left-color: var(--accent); font-weight: 600; }
+.toc li a i { font-style: normal; color: var(--ink-3); font-family: var(--mono); font-size: 12px; }
+.toc .meta { font-size: 12.5px; color: var(--ink-3); line-height: 1.8; margin-bottom: 14px; }
+.stage { background: #e9e7e0; border: 1px solid var(--line); border-radius: 6px; padding: 20px 20px 0; }
+.page-view { position: relative; display: flex; justify-content: center; }
+.page-view img { height: min(78vh, 900px); width: auto; aspect-ratio: 1241 / 1754; background: #fff; box-shadow: 0 2px 4px rgba(0, 0, 0, .06), 0 16px 40px -16px rgba(0, 0, 0, .35); user-select: none; }
+.pv-btn { position: absolute; top: 50%; transform: translateY(-50%); width: 44px; height: 64px; border: 0; background: rgba(27, 31, 39, .55); color: #fff; cursor: pointer; border-radius: 4px; display: grid; place-items: center; transition: background .15s, opacity .15s; }
+.pv-btn:hover { background: rgba(27, 31, 39, .8); }
+.pv-btn:disabled { opacity: .2; cursor: default; }
+.pv-prev { left: 0; } .pv-next { right: 0; }
+.pv-bar { display: flex; align-items: center; justify-content: space-between; padding: 12px 2px; font-size: 13px; color: var(--ink-2); }
+.pv-bar .cnt { font-family: var(--mono); }
+.pv-bar kbd { font-family: var(--mono); font-size: 11px; border: 1px solid #c9c5ba; border-bottom-width: 2px; border-radius: 3px; padding: 0 5px; background: #fff; }
+.thumbs { position: relative; display: flex; gap: 8px; overflow-x: auto; padding: 4px 2px 16px; scroll-behavior: smooth; scrollbar-width: thin; }
+.thumbs button { flex: 0 0 auto; width: 58px; padding: 0; border: 2px solid transparent; background: none; cursor: pointer; border-radius: 2px; position: relative; }
+.thumbs button img { width: 100%; aspect-ratio: 1241 / 1754; background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, .15); }
+.thumbs button span { position: absolute; right: 2px; bottom: 2px; font-size: 9.5px; font-family: var(--mono); background: rgba(255, 255, 255, .9); padding: 0 3px; color: var(--ink-2); }
+.thumbs button.on { border-color: var(--accent-2); }
+.thumbs button:hover:not(.on) { border-color: #b8c6e4; }
+.pages-m { display: none; }
+
+/* 设计图 */
+.figs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.fig { margin: 0; background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 14px 14px 12px; cursor: zoom-in; transition: box-shadow .2s, transform .2s; }
+.fig:hover { box-shadow: 0 14px 30px -18px rgba(20, 36, 70, .45); transform: translateY(-2px); }
+.fig .im { aspect-ratio: 16 / 10; display: grid; place-items: center; overflow: hidden; }
+.fig img { max-height: 100%; object-fit: contain; }
+.fig figcaption { margin-top: 10px; font-size: 13.5px; color: var(--ink-2); line-height: 1.5; }
+.fig figcaption b { font-family: var(--serif); color: var(--ink); margin-right: 6px; }
+
+footer { margin-top: 64px; padding: 26px 0 40px; border-top: 1px solid var(--line); font-size: 12.5px; color: var(--ink-3); }
+footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+/* 灯箱 */
+.lb { position: fixed; inset: 0; z-index: 100; background: rgba(12, 14, 20, .92); display: none; flex-direction: column; align-items: center; justify-content: center; padding: 48px 64px 28px; }
+.lb.open { display: flex; }
+.lb img { max-width: 100%; max-height: calc(100vh - 120px); object-fit: contain; box-shadow: 0 20px 60px rgba(0, 0, 0, .5); background: #fff; }
+.lb .cap { margin-top: 14px; color: #d7dbe3; font-size: 14px; text-align: center; }
+.lb .x, .lb .lp, .lb .ln { position: absolute; border: 0; background: rgba(255, 255, 255, .1); color: #fff; cursor: pointer; border-radius: 50%; width: 44px; height: 44px; display: grid; place-items: center; }
+.lb .x { top: 14px; right: 18px; }
+.lb .lp { left: 14px; top: 50%; } .lb .ln { right: 14px; top: 50%; }
+.lb button:hover { background: rgba(255, 255, 255, .22); }
+
+@media (max-width: 1020px) {
+  .hero .wrap { grid-template-columns: 1fr; gap: 30px; }
+  .shots { grid-template-columns: repeat(3, 1fr); }
+  .reader { grid-template-columns: 1fr; }
+  .toc { position: static; }
+  .toc ol { display: flex; flex-wrap: wrap; gap: 4px 0; border-left: 0; }
+  .toc li a { padding: 3px 10px; border-left: 0; border: 1px solid var(--line); margin: 0 6px 6px 0; border-radius: 2px; background: #fff; }
+  .toc li a i { display: none; }
+  .figs { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 760px) {
+  body { font-size: 14.5px; }
+  .nav nav { gap: 14px; font-size: 13px; }
+  .nav .mark span { display: none; }
+  .hero { padding: 36px 0 30px; }
+  .facts { grid-template-columns: repeat(2, 1fr); }
+  .facts li { border-right: 0; margin-right: 0; padding: 10px 0; }
+  .facts li:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+  section.block { padding: 44px 0 10px; }
+  .sec-hd { flex-wrap: wrap; }
+  .sec-hd p { margin: 0; width: 100%; }
+  .btn-primary { justify-content: center; }
+  .shots { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .stage { display: none; }
+  .toc .dl-top { display: none; }
+  .pages-m { display: flex; flex-direction: column; gap: 12px; }
+  .pages-m img { width: 100%; aspect-ratio: 1241 / 1754; background: #fff; box-shadow: 0 1px 6px rgba(0, 0, 0, .15); }
+  .pages-m .pn { font-size: 11px; color: var(--ink-3); text-align: center; font-family: var(--mono); margin-top: -6px; }
+  .figs { grid-template-columns: 1fr; }
+  .lb { padding: 56px 8px 20px; }
+  .lb .lp, .lb .ln { top: auto; bottom: 16px; }
+}
+@media (max-width: 420px) { .nav nav a.opt { display: none; } }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <div class="mark">大数据毕业设计<span>案例展示</span></div>
+    <nav><a href="#demo">系统演示</a><a href="#thesis">论文</a><a href="#figures" class="opt">设计图</a></nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <h1>基于 Spark 的全国互联网招聘数据分析与可视化系统的设计与实现</h1>
+      <p class="lead">交付内容：系统源码、毕业论文、部署讲解。</p>
+    </div>
+    <figure class="hero-shot" data-lb="shots" data-i="0">
+      <img src="assets/shots/dashboard-t.webp" alt="可视化大屏" width="720" height="405">
+    </figure>
+  </div>
+</section>
+
+<main>
+  <section class="block" id="demo">
+    <div class="wrap">
+      <div class="sec-hd"><span class="no">01</span><h2>系统演示</h2></div>
+      <div class="demo-cta">
+        <a class="btn btn-primary" href="app/">进入演示系统
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+      <div class="shots" id="shots"></div>
+    </div>
+  </section>
+
+  <section class="block" id="thesis">
+    <div class="wrap">
+      <div class="sec-hd"><span class="no">02</span><h2>论文</h2></div>
+      <div class="reader">
+        <aside class="toc">
+          <h4>章节</h4>
+          <ol id="toc"></ol>
+          <a class="btn btn-line" href="thesis.pdf" download>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>下载 PDF</a>
+        </aside>
+        <div>
+          <div class="stage" id="stage">
+            <div class="page-view">
+              <img id="pageImg" src="assets/pages/p01.webp" alt="论文第 1 页">
+              <button class="pv-btn pv-prev" id="prev" aria-label="上一页"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 6l-6 6 6 6"/></svg></button>
+              <button class="pv-btn pv-next" id="next" aria-label="下一页"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 6l6 6-6 6"/></svg></button>
+            </div>
+            <div class="pv-bar"><span class="cnt" id="cnt">1 / 50</span></div>
+            <div class="thumbs" id="thumbs"></div>
+          </div>
+          <div class="pages-m" id="pagesM"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="figures">
+    <div class="wrap">
+      <div class="sec-hd"><span class="no">03</span><h2>设计图</h2></div>
+      <div class="figs" id="figs"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>演示系统中的招聘数据为按真实分布模拟生成的样本，仅用于展示。</span>
+  </div>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true">
+  <button class="x" id="lbX" aria-label="关闭"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <button class="lp" id="lbP" aria-label="上一张"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 6l-6 6 6 6"/></svg></button>
+  <button class="ln" id="lbN" aria-label="下一张"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 6l6 6-6 6"/></svg></button>
+  <img id="lbImg" alt="">
+  <div class="cap" id="lbCap"></div>
+</div>
+
+<script>
+(function () {
+  var SHOTS = [
+    ['dashboard', '图 5-1 全国互联网招聘数据可视化大屏', '#/dashboard'],
+    ['login', '图 5-2 系统用户登录', '#/login'],
+    ['job-manage', '图 5-3 招聘岗位数据管理', '#/job-manage'],
+    ['analysis-predict', '图 5-4 薪资预测与岗位聚类分析', '#/analysis-predict'],
+    ['etl-monitor', '图 5-5 数据采集与 Spark 集群监控', '#/etl-monitor']
+  ];
+  var FIGS = [
+    ['fig3-1-architecture', '图 3-1', '系统总体四层架构图'],
+    ['fig3-2-cluster-deploy', '图 3-2', 'Hadoop / Spark 三节点集群部署图'],
+    ['fig3-3-etl-pipeline', '图 3-3', '数据采集与 PySpark ETL 处理流程图'],
+    ['fig3-4-algorithm-flow', '图 3-4', 'K-Means++ 聚类与随机森林薪资预测算法流程图'],
+    ['fig3-5-db-schema', '图 3-5', '数据仓库分层与 MySQL 核心表设计图'],
+    ['fig6-1-model-eval', '图 6-1', '回归模型精度对比与特征重要性'],
+    ['fig6-2-spark-perf', '图 6-2', '单机 Pandas 与 Spark 集群耗时及加速比']
+  ];
+  var groups = {
+    shots: SHOTS.map(function (s) { return { src: 'assets/shots/' + s[0] + '.webp', cap: s[1] }; }),
+    figs: FIGS.map(function (f) { return { src: 'assets/figures/' + f[0] + '.webp', cap: f[1] + ' ' + f[2] }; })
+  };
+  var $ = function (id) { return document.getElementById(id); };
+
+  $('shots').innerHTML = SHOTS.map(function (s, i) {
+    return '<figure class="shot" data-lb="shots" data-i="' + i + '"><div class="im"><img loading="lazy" src="assets/shots/' + s[0] + '-t.webp" alt="' + s[1] + '"></div>' +
+      '<figcaption>' + s[1].replace(/^图 \S+ /, '') + '</figcaption></figure>';
+  }).join('');
+  $('figs').innerHTML = FIGS.map(function (f, i) {
+    return '<figure class="fig" data-lb="figs" data-i="' + i + '"><div class="im"><img loading="lazy" src="assets/figures/' + f[0] + '-t.webp" alt="' + f[2] + '"></div>' +
+      '<figcaption><b>' + f[1] + '</b>' + f[2] + '</figcaption></figure>';
+  }).join('');
+
+  // ---------- 灯箱 ----------
+  var lbGroup = null, lbIdx = 0;
+  function lbShow() { var it = groups[lbGroup][lbIdx]; $('lbImg').src = it.src; $('lbImg').alt = it.cap; $('lbCap').textContent = it.cap + '（' + (lbIdx + 1) + ' / ' + groups[lbGroup].length + '）'; }
+  function lbOpen(g, i) { lbGroup = g; lbIdx = i; lbShow(); $('lb').classList.add('open'); document.body.style.overflow = 'hidden'; }
+  function lbClose() { $('lb').classList.remove('open'); document.body.style.overflow = ''; lbGroup = null; }
+  function lbMove(d) { var n = groups[lbGroup].length; lbIdx = (lbIdx + d + n) % n; lbShow(); }
+  document.addEventListener('click', function (e) {
+    var f = e.target.closest('[data-lb]');
+    if (f) lbOpen(f.getAttribute('data-lb'), +f.getAttribute('data-i'));
+  });
+  $('lbX').onclick = lbClose;
+  $('lbP').onclick = function (e) { e.stopPropagation(); lbMove(-1); };
+  $('lbN').onclick = function (e) { e.stopPropagation(); lbMove(1); };
+  $('lb').addEventListener('click', function (e) { if (e.target === this) lbClose(); });
+
+  // ---------- 论文阅读器 ----------
+  var N = 50, cur = 1, toc = [];
+  var pad = function (n) { return (n < 10 ? '0' : '') + n; };
+  function go(p) {
+    p = Math.max(1, Math.min(N, p)); cur = p;
+    $('pageImg').src = 'assets/pages/p' + pad(p) + '.webp';
+    $('pageImg').alt = '论文第 ' + p + ' 页';
+    $('cnt').textContent = p + ' / ' + N;
+    $('prev').disabled = p === 1; $('next').disabled = p === N;
+    var bs = $('thumbs').children;
+    for (var i = 0; i < bs.length; i++) bs[i].classList.toggle('on', i === p - 1);
+    var t = bs[p - 1];
+    if (t) { var box = $('thumbs'); box.scrollLeft = t.offsetLeft - box.clientWidth / 2 + t.clientWidth / 2; }
+    var on = 0; toc.forEach(function (c, i) { if (c.p <= p) on = i; });
+    var as = $('toc').querySelectorAll('a');
+    for (var j = 0; j < as.length; j++) as[j].classList.toggle('on', j === on);
+    if (p < N) { var pre = new Image(); pre.src = 'assets/pages/p' + pad(p + 1) + '.webp'; }
+  }
+  function build(meta) {
+    N = meta.count;
+    toc = [{ t: '封面', p: 1 }, { t: '摘要 / Abstract', p: 2 }, { t: '目录', p: 5 }].concat(meta.toc.map(function (c) { return { t: c.t.replace(/\s+/g, ' ').replace('致 谢', '致谢'), p: c.p }; }));
+    $('toc').innerHTML = toc.map(function (c, i) { return '<li><a href="#thesis" data-p="' + c.p + '">' + c.t + '<i>' + c.p + '</i></a></li>'; }).join('');
+    var th = '', pm = '';
+    for (var i = 1; i <= N; i++) {
+      th += '<button data-p="' + i + '" aria-label="第 ' + i + ' 页"><img loading="lazy" src="assets/pages/p' + pad(i) + '-t.webp" alt=""><span>' + i + '</span></button>';
+      pm += '<img loading="lazy" src="assets/pages/p' + pad(i) + '.webp" alt="论文第 ' + i + ' 页" id="mp' + i + '"><div class="pn">' + i + ' / ' + N + '</div>';
+    }
+    $('thumbs').innerHTML = th; $('pagesM').innerHTML = pm;
+    go(1);
+  }
+  $('thumbs').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) go(+b.getAttribute('data-p')); });
+  $('toc').addEventListener('click', function (e) {
+    var a = e.target.closest('a'); if (!a) return;
+    var p = +a.getAttribute('data-p');
+    if (getComputedStyle($('stage')).display === 'none') { e.preventDefault(); var el = $('mp' + p); if (el) el.scrollIntoView({ behavior: 'smooth' }); }
+    else go(p);
+  });
+  $('prev').onclick = function () { go(cur - 1); };
+  $('next').onclick = function () { go(cur + 1); };
+  $('pageImg').addEventListener('click', function (e) { var r = this.getBoundingClientRect(); go(cur + (e.clientX - r.left < r.width / 2 ? -1 : 1)); });
+  document.addEventListener('keydown', function (e) {
+    if (lbGroup) {
+      if (e.key === 'Escape') lbClose();
+      else if (e.key === 'ArrowLeft') lbMove(-1);
+      else if (e.key === 'ArrowRight') lbMove(1);
+      return;
+    }
+    if (e.target.closest && e.target.closest('input, textarea')) return;
+    if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1); }
+    else if (e.key === 'ArrowRight') { e.preventDefault(); go(cur + 1); }
+  });
+  fetch('assets/pages.json').then(function (r) { return r.json(); }).then(build).catch(function () { build({ count: 50, toc: [] }); });
+})();
+</script>
+</body>
+</html>

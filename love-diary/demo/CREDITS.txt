@@ -1,0 +1,4 @@
+演示数据里的人物（小满、阿屿）和日记内容都是虚构的。
+照片来自 Unsplash（经 picsum.photos 获取），按 Unsplash License 使用：https://unsplash.com/license
+视频 sea.mp4 由其中一张照片推镜生成。
+字体：ZCOOL KuaiLe、Noto Serif SC，SIL Open Font License 1.1（见 ../fonts/LICENSE-*.txt）。

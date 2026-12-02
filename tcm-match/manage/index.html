@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>药材库</title>
+<link rel="stylesheet" href="../shared/base.css">
+<link rel="stylesheet" href="manage.css?v=20261115-builtins2">
+<link rel="stylesheet" href="../shared/education.css?v=20261115-photos1">
+<script src="../shared/static-api.js"></script>
+</head>
+<body>
+<div class="page">
+  <header class="top">
+    <a class="back" href="../" aria-label="返回">‹</a>
+    <h1>药材库</h1>
+    <nav class="tabs" role="tablist">
+      <button class="tab on" data-tab="mine" role="tab">已收录</button>
+      <button class="tab" data-tab="lib" role="tab">药典全库</button>
+    </nav>
+  </header>
+
+<form class="gen" id="gen" autocomplete="off">
+    <input id="gen-name" placeholder="输入药材名，如 当归、枸杞子、附子" maxlength="30">
+    <input id="gen-code" class="code" placeholder="管理口令" maxlength="40" hidden>
+    <button type="submit" id="gen-btn">生成</button>
+  </form>
+  <div class="job" id="job" hidden></div>
+
+  <main class="body">
+    <section class="pane mine on" id="pane-mine">
+      <div class="list" id="list"></div>
+      <article class="detail" id="detail"><p class="hint">点左边一味药查看资料</p></article>
+    </section>
+    <section class="pane lib" id="pane-lib">
+      <input class="lib-q" id="lib-q" placeholder="检索：中文名、拉丁药名或英文名">
+      <p class="lib-note" id="lib-note"></p>
+      <div class="lib-list" id="lib-list"></div>
+    </section>
+  </main>
+  <footer class="foot" id="foot"></footer>
+</div>
+<script type="module" src="manage.js?v=20261115-builtins2"></script>
+</body>
+</html>

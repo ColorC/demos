@@ -1,0 +1,97 @@
+[
+ {
+  "category": "修图/P图",
+  "demand": 167,
+  "paid": 79
+ },
+ {
+  "category": "PPT/课件",
+  "demand": 87,
+  "paid": 52
+ },
+ {
+  "category": "设计/海报/Logo",
+  "demand": 78,
+  "paid": 38
+ },
+ {
+  "category": "3D建模/渲染",
+  "demand": 64,
+  "paid": 28
+ },
+ {
+  "category": "视频剪辑",
+  "demand": 54,
+  "paid": 21
+ },
+ {
+  "category": "Excel/数据",
+  "demand": 30,
+  "paid": 18
+ },
+ {
+  "category": "编程/脚本",
+  "demand": 48,
+  "paid": 13
+ },
+ {
+  "category": "其他电脑活",
+  "demand": 29,
+  "paid": 13
+ },
+ {
+  "category": "AI生图",
+  "demand": 25,
+  "paid": 11
+ },
+ {
+  "category": "写作/文案",
+  "demand": 23,
+  "paid": 9
+ },
+ {
+  "category": "游戏/Unity",
+  "demand": 18,
+  "paid": 9
+ },
+ {
+  "category": "作业/解题",
+  "demand": 16,
+  "paid": 7
+ },
+ {
+  "category": "网站/小程序/App",
+  "demand": 23,
+  "paid": 6
+ },
+ {
+  "category": "软件安装/配置",
+  "demand": 11,
+  "paid": 6
+ },
+ {
+  "category": "AI智能体/工作流",
+  "demand": 8,
+  "paid": 5
+ },
+ {
+  "category": "简历",
+  "demand": 7,
+  "paid": 5
+ },
+ {
+  "category": "翻译",
+  "demand": 7,
+  "paid": 5
+ },
+ {
+  "category": "文档排版",
+  "demand": 7,
+  "paid": 4
+ },
+ {
+  "category": "AI角色扮演",
+  "demand": 1,
+  "paid": 1
+ }
+]

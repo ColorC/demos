@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>漫画风游戏美术全套 · 秘境织图</title>
+<meta name="description" content="AIGC 漫画风游戏美术：一套风格规范产出角色、怪物、Boss、地砖、卡面和标题图。">
+<style>
+@font-face{font-family:KL;src:url(font/title.woff2) format("woff2");font-display:swap}
+:root{--ink:#16121C;--paper:#F3EAD6;--paper2:#FBF6EA;--yellow:#F7CC4D;--red:#C8322A;--mute:#6B6258}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.65 -apple-system,"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;
+  background-image:radial-gradient(rgba(22,18,28,.07) 1px,transparent 1.2px);background-size:6px 6px}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+h1,h2,.kl{font-family:KL,"PingFang SC","Microsoft YaHei",sans-serif;font-weight:400;letter-spacing:.04em}
+header.hero{position:relative;border-bottom:4px solid var(--ink)}
+header.hero img{display:block;width:100%;height:min(62vh,560px);object-fit:cover}
+.titlebox{position:absolute;left:20px;bottom:-34px;background:var(--yellow);border:4px solid var(--ink);box-shadow:8px 8px 0 var(--ink);padding:14px 22px;max-width:calc(100% - 40px)}
+.titlebox h1{margin:0;font-size:clamp(26px,4.4vw,44px);line-height:1.15}
+.titlebox p{margin:4px 0 0;font-size:14px;color:#3b332a}
+nav.chips{display:flex;flex-wrap:wrap;gap:8px;margin:66px 0 8px}
+nav.chips a{text-decoration:none;border:2px solid var(--ink);background:var(--paper2);padding:3px 12px;font-size:14px;box-shadow:3px 3px 0 var(--ink)}
+nav.chips a:hover{background:var(--yellow)}
+nav.chips a.play{background:var(--red);color:#fff}
+section{margin:52px 0}
+h2{font-size:30px;margin:0 0 6px;display:flex;align-items:center;gap:12px}
+h2 small{font:13px/1 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--mute);letter-spacing:0}
+.lead{margin:0 0 18px;color:var(--mute);font-size:14px}
+.panel{background:var(--paper2);border:3px solid var(--ink);box-shadow:6px 6px 0 var(--ink);padding:18px 20px}
+.spec{display:grid;grid-template-columns:1fr 1.3fr;gap:24px}
+.sw{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.sw div{width:96px}
+.sw i{display:block;height:46px;border:3px solid var(--ink)}
+.sw b{display:block;font-size:13px;margin-top:4px}
+.sw code{font-size:12px;color:var(--mute)}
+ul.rules{margin:0;padding-left:18px}
+ul.rules li{margin:3px 0}
+.prompt{font-size:13.5px}
+.prompt dt{font-weight:700;margin-top:10px}
+.prompt dt:first-child{margin-top:0}
+.prompt dd{margin:2px 0 0;color:#3b332a}
+.prompt dt span{display:inline-block;background:var(--ink);color:var(--paper);font-size:12px;padding:0 6px;margin-right:6px}
+.cmp{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.pair{display:grid;grid-template-columns:1fr 1fr;border:3px solid var(--ink);box-shadow:6px 6px 0 var(--ink);background:var(--paper2)}
+.pair figure{margin:0;position:relative}
+.pair figure+figure{border-left:3px solid var(--ink)}
+.pair img{display:block;width:100%;aspect-ratio:1;object-fit:contain;cursor:zoom-in}
+.pair figure.on img{padding:6%;background:var(--paper)}
+.pair figcaption{position:absolute;left:8px;top:8px;background:var(--ink);color:var(--paper);font-size:12px;padding:1px 8px}
+.pair figure.on figcaption{background:var(--red)}
+.note{font-size:13px;color:var(--mute);margin:8px 2px 0}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(6,1fr)}
+.grid.g3{grid-template-columns:repeat(3,1fr)}
+.grid.big{grid-template-columns:repeat(3,1fr)}
+.grid.cards{grid-template-columns:repeat(6,1fr);gap:14px}
+.card{margin:0;background:var(--paper2);border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink);display:flex;flex-direction:column}
+.card .im{position:relative;background:var(--paper);aspect-ratio:1;cursor:zoom-in;border-bottom:3px solid var(--ink)}
+.card .im img{position:absolute;inset:8%;width:84%;height:84%;object-fit:contain;display:block}
+.card.ill .im{aspect-ratio:auto}
+.card.ill .im img{position:static;width:100%;height:auto}
+.card.rune .im{aspect-ratio:3/4}
+.card.rune .im img{inset:0;width:100%;height:100%;object-fit:cover}
+.card figcaption{padding:7px 10px 8px;font-size:13px;line-height:1.45}
+.card figcaption b{display:block;font-size:14px}
+.tile{position:relative;height:220px;background-size:140px 140px;border-bottom:3px solid var(--ink);cursor:zoom-in}
+.tile .srcmini{position:absolute;left:8px;top:8px;width:64px;height:64px;object-fit:cover;border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink)}
+.tile span{position:absolute;left:8px;top:76px;background:var(--ink);color:var(--paper);font-size:11px;padding:0 5px}
+.wide{margin:0}
+.wide img{display:block;width:100%;border:3px solid var(--ink);box-shadow:6px 6px 0 var(--ink);cursor:zoom-in}
+.wide figcaption{font-size:13px;color:var(--mute);margin-top:10px}
+.grp{font-weight:700;margin:20px 0 10px;font-size:14px}
+.grp i{font-style:normal;display:inline-block;width:12px;height:12px;border:2px solid var(--ink);margin-right:6px;vertical-align:-1px}
+footer{border-top:3px solid var(--ink);margin-top:60px;padding:18px 0 40px;font-size:13px;color:var(--mute)}
+#lb{position:fixed;inset:0;background:rgba(22,18,28,.92);display:none;align-items:center;justify-content:center;z-index:9;cursor:zoom-out;padding:16px}
+#lb.on{display:flex}
+#lb img{max-width:100%;max-height:100%;border:3px solid var(--paper)}
+@media (max-width:760px){
+  .spec,.cmp{grid-template-columns:1fr}
+  .grid{grid-template-columns:repeat(2,1fr);gap:12px}
+  .grid.g3{grid-template-columns:repeat(3,1fr);gap:8px}
+  .grid.g3 figcaption{font-size:12px}
+  .grid.g3.ill1{grid-template-columns:1fr}
+  .grid.big{grid-template-columns:1fr}
+  .grid.cards{grid-template-columns:repeat(3,1fr);gap:8px}
+  .card.rune figcaption{display:none}
+  header.hero img{height:46vh}
+  .tile{height:150px;background-size:120px 120px}
+  h2{font-size:25px;flex-wrap:wrap;gap:2px 10px}
+  h2 small{flex-basis:100%;line-height:1.5}
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <img src="img/key-art.webp" alt="标题主视觉" data-z>
+  <div class="titlebox"><h1>漫画风游戏美术全套</h1><p>《秘境织图》俯视角肉鸽 · AIGC 出图 + 统一后期 · 55 张</p></div>
+</header>
+<main class="wrap">
+<nav class="chips">
+  <a href="#spec">规范</a><a href="#cmp">对比</a><a href="#hero">角色</a><a href="#mob">怪物</a><a href="#boss">Boss</a><a href="#tex">地砖</a><a href="#rune">卡面</a><a href="#ill">插画</a><a href="#prop">道具</a><a href="#title">标题图</a>
+  <a class="play" href="../runecraft/">进游戏看实装效果</a>
+</nav>
+
+<section id="spec">
+  <h2>风格规范</h2>
+  <p class="lead">所有出图共用同一段风格头，再按用途加一段固定说明。</p>
+  <div class="spec">
+    <div class="panel">
+      <div class="sw">
+        <div><i style="background:#16121C"></i><b>墨</b><code>#16121C</code></div>
+        <div><i style="background:#F3EAD6"></i><b>纸</b><code>#F3EAD6</code></div>
+        <div><i style="background:#F7CC4D"></i><b>漫画黄</b><code>#F7CC4D</code></div>
+        <div><i style="background:#C8322A"></i><b>朱红</b><code>#C8322A</code></div>
+      </div>
+      <ul class="rules">
+        <li>墨线外轮廓粗、内部细节细</li>
+        <li>每种材质只用两三个平涂色阶</li>
+        <li>阴影用圆网点和少量排线，不用渐变</li>
+        <li>光一律从左上来，背光在右下</li>
+        <li>不用喷枪柔光，不要写实和 3D 渲染感</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <dl class="prompt">
+        <dt><span>风格头</span>所有图</dt>
+        <dd>手绘冒险漫画；毛笔墨线，外轮廓粗、内部细；每种材质两到三个平涂色阶；暗部用圆网点和几道平行排线代替渐变；主光在左上，所有形体的暗面在右下；边缘利落、色数少、略带印刷颗粒。不要喷枪、柔光、写实、3D 渲染感，不要文字、水印。</dd>
+        <dt><span>精灵头</span>角色 · 怪物 · Boss · 道具</dt>
+        <dd>俯视角动作肉鸽的游戏精灵，镜头约 40 度俯视；只画一个主体，完整入画、四周留宽边；不画地面和投影；背景是均匀的纯品红 #FF00FF，主体上不准出现品红。</dd>
+        <dt><span>贴图头</span>地面 · 墙面</dt>
+        <dd>正上方正交视角的无缝贴图，没有透视和地平线；均匀平光，无暗角；全图细节密度一致；不放物件和角色。</dd>
+        <dt><span>插画</span>Boss 立绘 · 卡面 · 祭坛</dt>
+        <dd>写清画面里有什么、放在哪、哪里留白；Boss 立绘把对应的 Boss 精灵作为参考图一起送入，保证造型一致。</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section id="cmp">
+  <h2>同一段主体描述 <small>左：只写主体　右：加风格头和精灵头</small></h2>
+  <div class="cmp">
+    <div>
+      <div class="pair">
+        <figure><img src="img/cmp-hero-plain.webp" alt="只写主体的主角" loading="lazy" data-z><figcaption>只写主体</figcaption></figure>
+        <figure class="on"><img src="img/hero.webp" alt="加规范后的主角" loading="lazy" data-z><figcaption>加规范</figcaption></figure>
+      </div>
+      <p class="note">只写主体时会自带场景、厚涂光影，和别的素材拼不到一起；加规范后是统一的墨线网点精灵，抠图即用。</p>
+    </div>
+    <div>
+      <div class="pair">
+        <figure><img src="img/cmp-skel-plain.webp" alt="只写主体的骷髅兵" loading="lazy" data-z><figcaption>只写主体</figcaption></figure>
+        <figure class="on"><img src="img/skel-ruins.webp" alt="加规范后的骷髅兵" loading="lazy" data-z><figcaption>加规范</figcaption></figure>
+      </div>
+      <p class="note">同一句描述，两次出图一张偏写实、一张偏漫画；固定风格头后，几十张图的线条、阴影和光向都一致。</p>
+    </div>
+  </div>
+</section>
+
+<section id="hero">
+  <h2>角色</h2>
+  <div class="grid g3">
+    <figure class="card"><div class="im"><img src="img/hero.webp" alt="主角" loading="lazy" data-z></div><figcaption><b>符文法师</b>主角局内精灵</figcaption></figure>
+    <figure class="card"><div class="im"><img src="img/staff.webp" alt="法杖" loading="lazy" data-z></div><figcaption><b>法杖</b>单独拆件，局内做挥动和旋转</figcaption></figure>
+  </div>
+</section>
+
+<section id="mob">
+  <h2>怪物 <small>三层地城各有一套配色</small></h2>
+  <div class="grid">
+    <figure class="card"><div class="im"><img src="img/skel-ruins.webp" alt="骷髅兵" loading="lazy" data-z></div><figcaption><b>骷髅兵</b>第一层 · 遗迹近战</figcaption></figure>
+    <figure class="card"><div class="im"><img src="img/skel-cavern.webp" alt="焦骨食尸鬼" loading="lazy" data-z></div><figcaption><b>焦骨食尸鬼</b>第二层 · 熔岩近战</figcaption></figure>
+    <figure class="card"><div class="im"><img src="img/skel-temple.webp" alt="骷髅哨兵" loading="lazy" data-z></div><figcaption><b>骷髅哨兵</b>第三层 · 星殿近战</figcaption></figure>
+    <figure class="card"><div class="im"><img src="img/priest.webp" alt="血袍祭司" loading="lazy" data-z></div><figcaption><b>血袍祭司</b>远程施法</figcaption></figure>
+    <figure class="card"><div class="im"><img src="img/garg-stone.webp" alt="石像鬼" loading="lazy" data-z></div><figcaption><b>石像鬼</b>前两层 · 冲撞</figcaption></figure>
+    <figure class="card"><div class="im"><img src="img/garg-obsidian.webp" alt="黑曜石像鬼" loading="lazy" data-z></div><figcaption><b>黑曜石像鬼</b>第三层 · 冲撞</figcaption></figure>
+  </div>
+</section>
+
+<section id="boss">
+  <h2>Boss <small>局内精灵 + 登场立绘</small></h2>
+  <div class="grid g3">
+    <figure class="card"><div class="im"><img src="img/boss-stele.webp" alt="石碑守卫" loading="lazy" data-z></div><figcaption><b>石碑守卫</b>第一层 Boss</figcaption></figure>
+    <figure class="card"><div class="im"><img src="img/boss-spider.webp" alt="熔岩蛛母" loading="lazy" data-z></div><figcaption><b>熔岩蛛母</b>第二层 Boss</figcaption></figure>
+    <figure class="card"><div class="im"><img src="img/boss-colossus.webp" alt="星穹巨像" loading="lazy" data-z></div><figcaption><b>星穹巨像</b>第三层 Boss</figcaption></figure>
+  </div>
+  <div class="grid g3 ill1" style="margin-top:18px">
+    <figure class="card ill"><div class="im"><img src="img/splash-0.webp" alt="石碑守卫立绘" loading="lazy" data-z></div><figcaption>登场立绘 · 以精灵为参考图出，造型一致</figcaption></figure>
+    <figure class="card ill"><div class="im"><img src="img/splash-1.webp" alt="熔岩蛛母立绘" loading="lazy" data-z></div><figcaption>登场立绘 · 冲击帧背景</figcaption></figure>
+    <figure class="card ill"><div class="im"><img src="img/splash-2.webp" alt="星穹巨像立绘" loading="lazy" data-z></div><figcaption>登场立绘 · 星空背景</figcaption></figure>
+  </div>
+</section>
+
+<section id="tex">
+  <h2>地砖 <small>左上角是 AIGC 源图；脚本按石板重新勾缝做成无缝贴图，下面是平铺效果</small></h2>
+  <div class="grid">
+    <figure class="card"><div class="tile" style="background-image:url(img/tile-floor-ruins.webp)" data-zb="img/tile-floor-ruins.webp"><img class="srcmini" src="img/floor-ruins.webp" alt="源图" loading="lazy" data-z><span>源图</span></div><figcaption><b>遗迹地面</b>第一层</figcaption></figure>
+    <figure class="card"><div class="tile" style="background-image:url(img/tile-floor-cavern.webp)" data-zb="img/tile-floor-cavern.webp"><img class="srcmini" src="img/floor-cavern.webp" alt="源图" loading="lazy" data-z><span>源图</span></div><figcaption><b>溶洞地面</b>第二层</figcaption></figure>
+    <figure class="card"><div class="tile" style="background-image:url(img/tile-floor-temple.webp)" data-zb="img/tile-floor-temple.webp"><img class="srcmini" src="img/floor-temple.webp" alt="源图" loading="lazy" data-z><span>源图</span></div><figcaption><b>星殿地面</b>第三层</figcaption></figure>
+    <figure class="card"><div class="tile" style="background-image:url(img/tile-wall-ruins.webp)" data-zb="img/tile-wall-ruins.webp"><img class="srcmini" src="img/wall-ruins.webp" alt="源图" loading="lazy" data-z><span>源图</span></div><figcaption><b>遗迹墙面</b>墙顶再叠墨边排线</figcaption></figure>
+    <figure class="card"><div class="tile" style="background-image:url(img/tile-wall-cavern.webp)" data-zb="img/tile-wall-cavern.webp"><img class="srcmini" src="img/wall-cavern.webp" alt="源图" loading="lazy" data-z><span>源图</span></div><figcaption><b>溶洞墙面</b>带熔岩裂纹</figcaption></figure>
+    <figure class="card"><div class="tile" style="background-image:url(img/tile-wall-temple.webp)" data-zb="img/tile-wall-temple.webp"><img class="srcmini" src="img/wall-temple.webp" alt="源图" loading="lazy" data-z><span>源图</span></div><figcaption><b>星殿墙面</b>冷紫灰</figcaption></figure>
+  </div>
+</section>
+
+<section id="rune">
+  <h2>卡面 <small>24 张符文卡，四系各 6 张</small></h2>
+  <div id="runes"></div>
+</section>
+
+<section id="ill">
+  <h2>插画 <small>祭坛事件</small></h2>
+  <div class="grid big">
+    <figure class="card ill"><div class="im"><img src="img/shrine-0.webp" alt="血月雕像" loading="lazy" data-z></div><figcaption><b>血月雕像</b>献祭换符文，或祈祷回血</figcaption></figure>
+    <figure class="card ill"><div class="im"><img src="img/shrine-1.webp" alt="星光残页" loading="lazy" data-z></div><figcaption><b>星光残页</b>充满能量或加护盾</figcaption></figure>
+    <figure class="card ill"><div class="im"><img src="img/shrine-2.webp" alt="余烬锻炉" loading="lazy" data-z></div><figcaption><b>余烬锻炉</b>锻造加伤害</figcaption></figure>
+    <figure class="card ill"><div class="im"><img src="img/shrine-3.webp" alt="净化之泉" loading="lazy" data-z></div><figcaption><b>净化之泉</b>回满生命</figcaption></figure>
+    <figure class="card ill"><div class="im"><img src="img/shrine-4.webp" alt="贪婪宝匣" loading="lazy" data-z></div><figcaption><b>贪婪宝匣</b>扣血换符文</figcaption></figure>
+    <figure class="card ill"><div class="im"><img src="img/shrine-5.webp" alt="遗忘墓碑" loading="lazy" data-z></div><figcaption><b>遗忘墓碑</b>拜祭或掘墓</figcaption></figure>
+  </div>
+</section>
+
+<section id="prop">
+  <h2>道具与物件</h2>
+  <div class="grid g3">
+    <figure class="card"><div class="im"><img src="img/chests.webp" alt="宝箱" loading="lazy" data-z></div><figcaption><b>宝箱</b>关闭 / 打开两态，同一张图出，保证一致</figcaption></figure>
+    <figure class="card"><div class="im"><img src="img/items.webp" alt="道具" loading="lazy" data-z></div><figcaption><b>道具</b>药水、符文晶、石柱、地刺</figcaption></figure>
+    <figure class="card"><div class="im"><img src="img/shrines.webp" alt="祭坛物件" loading="lazy" data-z></div><figcaption><b>祭坛物件</b>局内摆放用，对应上面六张插画</figcaption></figure>
+  </div>
+</section>
+
+<section id="title">
+  <h2>标题图</h2>
+  <figure class="wide"><img src="img/key-art.webp" alt="标题主视觉" loading="lazy" data-z><figcaption>标题页主视觉 · 右侧留出标题位</figcaption></figure>
+  <figure class="wide" style="margin-top:26px"><img src="img/loading-art.webp" alt="加载页插画" loading="lazy" data-z><figcaption>加载页插画 · 三格分镜</figcaption></figure>
+</section>
+</main>
+<footer><div class="wrap">画面由 AIGC 生成，抠图、缩放、无缝处理和配色统一由脚本完成 · 字体：站酷快乐体（SIL OFL 1.1）</div></footer>
+<div id="lb"><img alt=""></div>
+<script>
+const R=[['冰霜','#9FC6E0',['寒冰折射','极寒新星','霜晶棱镜','冰封之心','碎冰','永冬']],['烈焰','#E3683A',['余烬爆裂','炎龙吐息','灼烧','凤凰之羽','熔火','火焰轨迹']],
+['雷霆','#8E78C8',['连锁闪电','雷铸圣戒','静电','疾风','雷暴','过载']],['秘法','#C9A55A',['影分身','时空沙漏','吸血圣杯','秘法护盾','星辉','弹幕']]];
+let h='';R.forEach((g,gi)=>{h+=`<div class="grp"><i style="background:${g[1]}"></i>${g[0]}</div><div class="grid cards">`;
+g[2].forEach((n,i)=>{const k=String(gi*6+i).padStart(2,'0');h+=`<figure class="card rune"><div class="im"><img src="img/rune-${k}.webp" alt="${n}" loading="lazy" data-z></div><figcaption><b>${n}</b></figcaption></figure>`});h+='</div>'});
+document.getElementById('runes').innerHTML=h;
+const lb=document.getElementById('lb'),li=lb.querySelector('img');
+document.addEventListener('click',e=>{const t=e.target;let s=t.dataset&&('z' in t.dataset)?t.src:(t.dataset&&t.dataset.zb);if(s){li.src=s;lb.classList.add('on')}});
+lb.addEventListener('click',()=>lb.classList.remove('on'));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('on')});
+</script>
+</body>
+</html>

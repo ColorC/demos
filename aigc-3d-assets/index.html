@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>国风 3D 资产 · 图生 3D</title>
+<meta name="description" content="AIGC 国风 3D 资产：白底源图生成 3D 模型，网页内可旋转查看。">
+<style>
+@font-face{font-family:SS;src:url(font/title.woff2) format("woff2");font-display:swap}
+:root{--paper:#EFE7D6;--paper2:#F7F2E7;--ink:#1C1A19;--ink2:#4A4845;--mute:#8E8A84;--line:#D8CFBD;--red:#C8372D;--green:#3E9A7E}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.6 -apple-system,"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+header{padding:30px 0 16px;display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+h1{font-family:SS,serif;font-weight:700;font-size:clamp(28px,4vw,40px);letter-spacing:.12em;margin:0;line-height:1.2}
+h1 em{font-style:normal;color:var(--red)}
+.sub{color:var(--ink2);font-size:14px;margin-top:4px}
+.links a{font-size:14px;color:var(--ink);text-decoration:none;border:1px solid var(--ink);padding:5px 12px;border-radius:2px;white-space:nowrap}
+.links a:hover{background:var(--ink);color:var(--paper)}
+.stage{display:grid;grid-template-columns:1fr 300px;gap:18px}
+.view{position:relative;background:var(--paper2);border:1px solid var(--line);height:min(72vh,660px);min-height:380px;overflow:hidden}
+canvas{display:block;width:100%;height:100%;touch-action:none}
+.tag{position:absolute;left:16px;top:14px;pointer-events:none}
+.tag b{font-family:SS,serif;font-size:28px;letter-spacing:.2em;display:block;line-height:1.2}
+.tag span{font-size:13px;color:var(--ink2)}
+.stat{position:absolute;left:16px;bottom:14px;font-size:12px;color:var(--ink2);display:flex;gap:14px;flex-wrap:wrap;pointer-events:none}
+.stat i{font-style:normal;color:var(--mute);margin-right:4px}
+.tools{position:absolute;right:12px;top:12px;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.tools button{font:13px/1 inherit;font-family:inherit;background:rgba(247,242,231,.9);border:1px solid var(--line);color:var(--ink);padding:7px 11px;cursor:pointer;border-radius:2px}
+.tools button.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.src{position:absolute;right:12px;bottom:12px;width:150px;background:#fff;border:1px solid var(--line);display:none}
+.src.on{display:block}
+.src img{display:block;width:100%}
+.src span{display:block;font-size:11px;color:var(--mute);padding:3px 6px;border-top:1px solid var(--line)}
+.load{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;color:var(--ink2);font-size:13px;letter-spacing:.2em}
+.load.off{display:none}
+.list{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;align-content:start;max-height:min(72vh,660px);overflow:auto}
+.list button{all:unset;cursor:pointer;background:#fff;border:1px solid var(--line);display:flex;flex-direction:column;align-items:stretch}
+.list button img{width:100%;aspect-ratio:1;object-fit:contain;display:block}
+.list button span{font-size:12px;text-align:center;padding:3px 0 4px;border-top:1px solid var(--line);background:var(--paper2)}
+.list button.on{outline:2px solid var(--red);outline-offset:-2px}
+.list button:focus-visible{outline:2px solid var(--green)}
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:30px 0 10px;border:1px solid var(--line);background:var(--paper2)}
+.flow div{padding:14px 16px;border-left:1px solid var(--line)}
+.flow div:first-child{border-left:0}
+.flow b{display:block;font-family:SS,serif;font-size:17px;letter-spacing:.1em}
+.flow b i{font-style:normal;color:var(--red);margin-right:6px}
+.flow span{font-size:13px;color:var(--ink2)}
+footer{color:var(--mute);font-size:12px;padding:16px 0 40px}
+@media (max-width:860px){
+  .stage{grid-template-columns:1fr}
+  .view{height:62vh;min-height:340px}
+  .list{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:88px;overflow-x:auto;max-height:none;padding-bottom:6px}
+  .flow{grid-template-columns:1fr 1fr}
+  .flow div:nth-child(3){border-left:0}
+  .flow div:nth-child(n+3){border-top:1px solid var(--line)}
+  .src{width:96px;bottom:auto;top:70px}
+  .tools{top:auto;bottom:40px;right:10px}
+  .tools button{padding:6px 9px}
+  .tag b{font-size:22px}
+}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div><h1>国风 <em>3D</em> 资产</h1><div class="sub">白底源图 → 图生 3D → 网页压缩 · 10 件 · 拖动旋转，滚轮或双指缩放</div></div>
+  <div class="links"><a href="../../demos-3d/lingshan-kart/">进游戏看实装效果</a></div>
+</header>
+<div class="stage">
+  <div class="view" id="view">
+    <canvas id="c"></canvas>
+    <div class="tag"><b id="nm"></b><span id="ds"></span></div>
+    <div class="stat" id="st"></div>
+    <div class="tools">
+      <button id="bRot" class="on">自动旋转</button><button id="bClay">白模</button><button id="bWire">线框</button><button id="bSrc">源图</button>
+    </div>
+    <div class="src" id="src"><img id="srcImg" alt="源图"><span>AIGC 白底源图</span></div>
+    <div class="load" id="load">载入中</div>
+  </div>
+  <div class="list" id="list"></div>
+</div>
+<div class="flow">
+  <div><b><i>一</i>源图</b><span>白底、单物体、左上柔光、轮廓清楚，颜色用真实固有色</span></div>
+  <div><b><i>二</i>图生 3D</b><span>每件约 5000 面，贴图按源图对齐</span></div>
+  <div><b><i>三</i>压缩</b><span>网格 meshopt 压缩，贴图转 webp，每件 0.2–0.5 MB</span></div>
+  <div><b><i>四</i>入库</b><span>按高度归一、统一轴心落地，直接进引擎</span></div>
+</div>
+<footer>模型与源图均由 AIGC 生成 · 查看器 three.js（MIT） · 标题字 思源宋体（SIL OFL 1.1）</footer>
+</div>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
+
+const M = [
+  ['paifang','朱柱牌坊','朱漆立柱、灰瓦单檐',287],['gate','琉璃牌楼','绿琉璃顶、彩画额枋',377],['pavilion','重檐六角亭','双层飞檐、石台阶',329],
+  ['pagoda','七层宝塔','砖石塔身、层层出檐',490],['bridge','廊桥','石拱桥上加木构长廊',353],['lanternpost','灯笼柱','铁柱挑红灯笼',227],
+  ['pine','古松','盘曲树干、云片状针叶',426],['boulder','山石堆','苔藓石块组合',331],['rock','太湖石','镂空瘦皱漏透',225],
+  ['rider','斗笠侠客','蹲坐驾舟姿态',317],
+];
+const $ = (id) => document.getElementById(id);
+const canvas = $('c'), view = $('view');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+const scene = new THREE.Scene();
+const pm = new THREE.PMREMGenerator(renderer);
+scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture;
+scene.environmentIntensity = 0.55;
+const sun = new THREE.DirectionalLight(0xfff4e2, 2.2);
+sun.position.set(-3, 5, 3); sun.castShadow = true; sun.shadow.mapSize.set(1024, 1024);
+Object.assign(sun.shadow.camera, { left: -2, right: 2, top: 2, bottom: -2, near: 0.1, far: 20 }); sun.shadow.bias = -0.0005; sun.shadow.radius = 4;
+scene.add(sun, new THREE.HemisphereLight(0xf7f2e7, 0x8e8a84, 0.6));
+const ground = new THREE.Mesh(new THREE.CircleGeometry(3, 64), new THREE.ShadowMaterial({ opacity: 0.18 }));
+ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
+const camera = new THREE.PerspectiveCamera(32, 1, 0.01, 100);
+const controls = new OrbitControls(camera, canvas);
+controls.enableDamping = true; controls.autoRotate = true; controls.autoRotateSpeed = 1.2;
+controls.minDistance = 0.8; controls.maxDistance = 8; controls.maxPolarAngle = Math.PI * 0.495;
+
+const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
+const cache = new Map(); let cur = null, curKey = '', clay = false, wire = false;
+const clayMat = new THREE.MeshStandardMaterial({ color: 0xe9e4da, roughness: 0.85 });
+const wireMat = new THREE.MeshBasicMaterial({ color: 0x4a4845, wireframe: true });
+
+function applyMode() {
+  if (!cur) return;
+  cur.traverse((o) => { if (o.isMesh) o.material = wire ? wireMat : clay ? clayMat : o.userData.mat; });
+}
+function fit(obj) {
+  const box = new THREE.Box3().setFromObject(obj); const size = box.getSize(new THREE.Vector3());
+  const s = 1.6 / Math.max(size.x, size.y, size.z); obj.scale.setScalar(s);
+  const b2 = new THREE.Box3().setFromObject(obj); const c = b2.getCenter(new THREE.Vector3());
+  obj.position.x -= c.x; obj.position.z -= c.z; obj.position.y -= b2.min.y;
+  const h = b2.max.y - b2.min.y;
+  controls.target.set(0, h * 0.45, 0);
+  const asp = view.clientWidth / view.clientHeight, k = Math.max(1, Math.pow(1.35 / asp, 0.9));
+  camera.position.set(2.15 * k, (h * 0.6 + 0.6 - h * 0.45) * k + h * 0.45, 2.95 * k);
+  controls.update();
+}
+async function show(i) {
+  const [k, nm, ds, kb] = M[i]; if (k === curKey) return; curKey = k;
+  document.querySelectorAll('.list button').forEach((b, j) => b.classList.toggle('on', j === i));
+  $('nm').textContent = nm; $('ds').textContent = ds; $('srcImg').src = `img/${k}.webp`;
+  $('load').classList.remove('off');
+  let g = cache.get(k);
+  if (!g) {
+    g = await loader.loadAsync(`models/${k}.glb`);
+    g.scene.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.userData.mat = o.material; } });
+    cache.set(k, g);
+  }
+  if (k !== curKey) return;
+  if (cur) scene.remove(cur);
+  cur = g.scene; scene.add(cur); fit(cur); applyMode();
+  let tris = 0, tex = '';
+  cur.traverse((o) => { if (o.isMesh) { tris += (o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count) / 3;
+    const m = o.userData.mat.map; if (m && m.image) tex = `${m.image.width}×${m.image.height}`; } });
+  $('st').innerHTML = `<span><i>面数</i>${Math.round(tris).toLocaleString()}</span><span><i>贴图</i>${tex} webp</span><span><i>文件</i>${kb} KB</span>`;
+  $('load').classList.add('off');
+  history.replaceState(null, '', '#' + k);
+}
+const list = $('list');
+M.forEach(([k, nm], i) => {
+  const b = document.createElement('button'); b.innerHTML = `<img src="img/${k}.webp" alt="${nm}" loading="lazy"><span>${nm}</span>`;
+  b.onclick = () => show(i); list.appendChild(b);
+});
+const tog = (id, fn) => $(id).addEventListener('click', (e) => { e.currentTarget.classList.toggle('on'); fn(e.currentTarget.classList.contains('on')); });
+tog('bRot', (v) => controls.autoRotate = v);
+tog('bClay', (v) => { clay = v; if (v) { wire = false; $('bWire').classList.remove('on'); } applyMode(); });
+tog('bWire', (v) => { wire = v; if (v) { clay = false; $('bClay').classList.remove('on'); } applyMode(); });
+tog('bSrc', (v) => $('src').classList.toggle('on', v));
+controls.addEventListener('start', () => { controls.autoRotate = false; $('bRot').classList.remove('on'); });
+
+function resize() {
+  const w = view.clientWidth, h = view.clientHeight;
+  renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
+}
+new ResizeObserver(resize).observe(view); resize();
+renderer.setAnimationLoop(() => { controls.update(); renderer.render(scene, camera); });
+const start = Math.max(0, M.findIndex((m) => '#' + m[0] === location.hash));
+show(start);
+window.__viewer = { show, count: M.length, ready: () => $('load').classList.contains('off') };
+</script>
+</body>
+</html>

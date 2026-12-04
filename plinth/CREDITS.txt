@@ -1,0 +1,221 @@
+PLINTH — portfolio demo (fictional studio)
+
+All 3D objects are public-domain (CC0 1.0) photogrammetry / structured-light scans
+published on Sketchfab by the museums and people listed below. They were decimated,
+normalised and compressed for the web (meshopt + WebP); ambient occlusion was baked per vertex.
+Object data on labels follows the publishers' descriptions; scan IDs and scan resolutions
+are part of the fictional studio presentation.
+
+01. Owl-shaped zun wine vessel — China, Shang dynasty, 13th–12th c. BCE
+    Holding: Minneapolis Institute of Art
+    3D scan: "Owl 'Zun' wine vessel, 13th-12th century BCE" by Minneapolis Institute of Art (artsmia) on Sketchfab
+    License: CC0 Public Domain (CC0 1.0)
+    Source: https://sketchfab.com/3d-models/owl-zun-wine-vessel-13th-12th-century-bce-ca77ae1351ca4b1c9a7d403e09e1c4af
+    Shipped as: models/owl-zun.glb (14798 triangles, decimated + re-textured for web)
+
+02. Head of the Buddha — Cambodia, Khmer, 12th–13th c. CE
+    Holding: Minneapolis Institute of Art
+    3D scan: "Head of the Buddha, 12th - 13th C CE" by Minneapolis Institute of Art (artsmia) on Sketchfab
+    License: CC0 Public Domain (CC0 1.0)
+    Source: https://sketchfab.com/3d-models/head-of-the-buddha-12th-13th-c-ce-d1963b3475e24071b338b1ca782f4d82
+    Shipped as: models/khmer-buddha-head.glb (14000 triangles, decimated + re-textured for web)
+
+03. Ganesha — Indonesia, Central Java, 10th–11th c. CE
+    Holding: Minneapolis Institute of Art
+    3D scan: "Ganesha, 10th - 11th C CE" by Minneapolis Institute of Art (artsmia) on Sketchfab
+    License: CC0 Public Domain (CC0 1.0)
+    Source: https://sketchfab.com/3d-models/ganesha-10th-11th-c-ce-375c670515684977b6ec05be115366ac
+    Shipped as: models/ganesha.glb (15992 triangles, decimated + re-textured for web)
+
+04. Owl vessel — Peru, Moche, c. 200 BCE–600 CE
+    Holding: Minneapolis Institute of Art
+    3D scan: "Vessel (Moche Owl), c. 200 BCE - 600 CE" by Minneapolis Institute of Art (artsmia) on Sketchfab
+    License: CC0 Public Domain (CC0 1.0)
+    Source: https://sketchfab.com/3d-models/vessel-moche-owl-c-200-bce-600-ce-98b8bb56f2c54dd0b3cc80d71e3da6a5
+    Shipped as: models/moche-owl.glb (12000 triangles, decimated + re-textured for web)
+
+05. Shōki capturing an oni — Japan, Edo period, 19th c.
+    Holding: Minneapolis Institute of Art
+    3D scan: "Netsuke - Shoki capturing an oni" by Minneapolis Institute of Art (artsmia) on Sketchfab
+    License: CC0 Public Domain (CC0 1.0)
+    Source: https://sketchfab.com/3d-models/netsuke-shoki-capturing-an-oni-350423d0c7d045a7bd89b1814772399d
+    Shipped as: models/shoki-netsuke.glb (12000 triangles, decimated + re-textured for web)
+
+06. Shengding food vessel — China, Eastern Zhou, c. 575 BCE
+    Holding: Minneapolis Institute of Art
+    3D scan: "Shengding Food Vessel, around 575 BCE" by Minneapolis Institute of Art (artsmia) on Sketchfab
+    License: CC0 Public Domain (CC0 1.0)
+    Source: https://sketchfab.com/3d-models/shengding-food-vessel-around-575-bce-8f45c5ab58794f4faca0c242f89fdf22
+    Shipped as: models/shengding.glb (15998 triangles, decimated + re-textured for web)
+
+07. Goddess Sekhmet — Egypt, New Kingdom–Late Period, 1320–656 BCE
+    Holding: Minneapolis Institute of Art
+    3D scan: "Goddess Sekhmet, 1320-656 BCE" by Minneapolis Institute of Art (artsmia) on Sketchfab
+    License: CC0 Public Domain (CC0 1.0)
+    Source: https://sketchfab.com/3d-models/goddess-sekhmet-1320-656-bce-160b5a18fa994fcdb4bef96e5c1f1c4a
+    Shipped as: models/sekhmet.glb (14000 triangles, decimated + re-textured for web)
+
+08. Rearing horse — Italy, Renaissance, 16th c.
+    Holding: The Hunt Museum, Limerick
+    3D scan: "Rearing Horse" by The Hunt Museum (TheHuntMuseum) on Sketchfab
+    License: CC0 Public Domain (CC0 1.0)
+    Source: https://sketchfab.com/3d-models/rearing-horse-9e3bf0e876364988b171f165548735fd
+    Shipped as: models/rearing-horse.glb (15888 triangles, decimated + re-textured for web)
+
+09. Snake curled around a turtle — Japan, Edo period, late 18th–19th c.
+    Holding: Minneapolis Institute of Art
+    3D scan: "Netsuke - Snake curled around a turtle" by Minneapolis Institute of Art (artsmia) on Sketchfab
+    License: CC0 Public Domain (CC0 1.0)
+    Source: https://sketchfab.com/3d-models/netsuke-snake-curled-around-a-turtle-4c379e58642c471fad32406fe90c7cc4
+    Shipped as: models/snake-turtle-netsuke.glb (6396 triangles, decimated + re-textured for web)
+
+10. Amoghasiddhi Buddha — Western or Central Tibet, 13th c. CE
+    Holding: Minneapolis Institute of Art
+    3D scan: "Tibetan Amoghasiddhi Buddha, 13th C CE" by Minneapolis Institute of Art (artsmia) on Sketchfab
+    License: CC0 Public Domain (CC0 1.0)
+    Source: https://sketchfab.com/3d-models/tibetan-amoghasiddhi-buddha-13th-c-ce-a2c46e73a9294f32ab12520c6b87a079
+    Shipped as: models/amoghasiddhi.glb (21322 triangles, decimated + re-textured for web)
+
+11. Bottle vase (yuhuchun) — Vietnam, late 15th c. CE
+    Holding: Minneapolis Institute of Art
+    3D scan: "Vietnamese Bottle Vase (Yu-hu chun), 15th C CE" by Minneapolis Institute of Art (artsmia) on Sketchfab
+    License: CC0 Public Domain (CC0 1.0)
+    Source: https://sketchfab.com/3d-models/vietnamese-bottle-vase-yu-hu-chun-15th-c-ce-49dc9488d3cd465ebc92f6b2d1bc1dc7
+    Shipped as: models/bottle-vase.glb (10000 triangles, decimated + re-textured for web)
+
+12. Statue fragment of Amenhotep III — Egypt, 18th dynasty, c. 1390–1352 BCE
+    Holding: The Hunt Museum, Limerick
+    3D scan: "Statue fragment of Amenhotep III" by The Hunt Museum (TheHuntMuseum) on Sketchfab
+    License: CC0 Public Domain (CC0 1.0)
+    Source: https://sketchfab.com/3d-models/statue-fragment-of-amenhotep-iii-e21e8e13aab64a17b92c6ec4daca7d39
+    Shipped as: models/amenhotep-fragment.glb (13976 triangles, decimated + re-textured for web)
+
+13. Winged dragon, one of a pair — China, Eastern Zhou, 5th–4th c. BCE
+    Holding: Minneapolis Institute of Art
+    3D scan: "Winged Dragon, one of pair, 5th-4th century BCE" by Minneapolis Institute of Art (artsmia) on Sketchfab
+    License: CC0 Public Domain (CC0 1.0)
+    Source: https://sketchfab.com/3d-models/winged-dragon-one-of-pair-5th-4th-century-bce-b390b4046d6c46beb811c8c9e21014d4
+    Shipped as: models/winged-dragon.glb (16000 triangles, decimated + re-textured for web)
+
+14. Bust of Kazimierz Count Potulicki — Poland — Tomasz Oskar Sosnowski, 19th c.
+    Holding: Mazaraki Museum, Chrzanów
+    3D scan: "Sculpture “Bust of Kazimierz Count Potulicki”" by Małopolska Virtual Museums (WirtualneMuzeaMalopolski) on Sketchfab
+    License: CC0 Public Domain (CC0 1.0)
+    Source: https://sketchfab.com/3d-models/sculpture-bust-of-kazimierz-count-potulicki-9facedbad89e4bb19b8331f1f5bd4abf
+    Shipped as: models/potulicki-bust.glb (15998 triangles, decimated + re-textured for web)
+
+15. Baboon of the moon god Thoth — Egypt, Late Period, 7th–6th c. BCE
+    Holding: Minneapolis Institute of Art
+    3D scan: "Baboon (Moon God Thoth)" by Minneapolis Institute of Art (artsmia) on Sketchfab
+    License: CC0 Public Domain (CC0 1.0)
+    Source: https://sketchfab.com/3d-models/baboon-moon-god-thoth-ae5278be3e5845a0987ddec061a1c362
+    Shipped as: models/thoth-baboon.glb (12000 triangles, decimated + re-textured for web)
+
+16. Water buffalo vessel — Central Thailand, c. 1000 BCE
+    Holding: Minneapolis Institute of Art
+    3D scan: "Thai water buffalo vessel, c. 1000 BCE" by Minneapolis Institute of Art (artsmia) on Sketchfab
+    License: CC0 Public Domain (CC0 1.0)
+    Source: https://sketchfab.com/3d-models/thai-water-buffalo-vessel-c-1000-bce-6865dfe0972f46f2ba133ebc9e993fd8
+    Shipped as: models/buffalo-vessel.glb (11999 triangles, decimated + re-textured for web)
+
+17. Shiva Nataraja, Lord of the Dance — South India, Chola, c. 1100 CE
+    Holding: Minneapolis Institute of Art
+    3D scan: "Shiva Nataraja, Lord of the Dance" by Minneapolis Institute of Art (artsmia) on Sketchfab
+    License: CC0 Public Domain (CC0 1.0)
+    Source: https://sketchfab.com/3d-models/shiva-nataraja-lord-of-the-dance-227d1524875042ce90176129ba98de6c
+    Shipped as: models/shiva-nataraja.glb (18000 triangles, decimated + re-textured for web)
+
+18. Monk in the gesture of discourse — China, 10th c.
+    Holding: Minneapolis Institute of Art
+    3D scan: "10th C BCE Chinese monk" by Minneapolis Institute of Art (artsmia) on Sketchfab
+    License: CC0 Public Domain (CC0 1.0)
+    Source: https://sketchfab.com/3d-models/10th-c-bce-chinese-monk-c6efb650b99c45928b3f0c9b89006a60
+    Shipped as: models/standing-monk.glb (10000 triangles, decimated + re-textured for web)
+
+19. Embassy lion — Egypt, Cairo, 19th–20th c.
+    Holding: British Embassy, Cairo (field scan)
+    3D scan: "Lion sculpture" by Daniel Pett (danielpett) on Sketchfab
+    License: CC0 Public Domain (CC0 1.0)
+    Source: https://sketchfab.com/3d-models/lion-sculpture-3d1956be9e724235817f03a1d570f408
+    Shipped as: models/cairo-lion.glb (13967 triangles, decimated + re-textured for web)
+
+20. Terminal in the form of Garuda — Cambodia, Khmer, 12th–13th c. CE
+    Holding: Minneapolis Institute of Art
+    3D scan: "Terminal in the Form of Garuda, 12th-13th C CE" by Minneapolis Institute of Art (artsmia) on Sketchfab
+    License: CC0 Public Domain (CC0 1.0)
+    Source: https://sketchfab.com/3d-models/terminal-in-the-form-of-garuda-12th-13th-c-ce-db9e1456641a4a31bef13e34da9021d5
+    Shipped as: models/garuda.glb (11998 triangles, decimated + re-textured for web)
+
+21. Salt-glazed stoneware jug — Rhineland, 16th c.
+    Holding: The Hunt Museum, Limerick
+    3D scan: "Salt-Glazed Stoneware Jug" by The Hunt Museum (TheHuntMuseum) on Sketchfab
+    License: CC0 Public Domain (CC0 1.0)
+    Source: https://sketchfab.com/3d-models/salt-glazed-stoneware-jug-ea47b45b1086431db13796ef556cc6fe
+    Shipped as: models/stoneware-jug.glb (13048 triangles, decimated + re-textured for web)
+
+22. Ding food vessel — China, Shang dynasty, 12th c. BCE
+    Holding: Minneapolis Institute of Art
+    3D scan: "Ding food vessel, 12th C BCE" by Minneapolis Institute of Art (artsmia) on Sketchfab
+    License: CC0 Public Domain (CC0 1.0)
+    Source: https://sketchfab.com/3d-models/ding-food-vessel-12th-c-bce-c3fbe533144e41feb66876ede6118c1d
+    Shipped as: models/ding.glb (12000 triangles, decimated + re-textured for web)
+
+23. Buddha — Gandhara, 3rd c. CE
+    Holding: Minneapolis Institute of Art
+    3D scan: "3rd C CE Gandhara Buddha" by Minneapolis Institute of Art (artsmia) on Sketchfab
+    License: CC0 Public Domain (CC0 1.0)
+    Source: https://sketchfab.com/3d-models/3rd-c-ce-gandhara-buddha-1cd1470645334a76ae23b755b53fb736
+    Shipped as: models/gandhara-buddha.glb (15998 triangles, decimated + re-textured for web)
+
+24. Isis nursing Horus — Egypt, Late–Ptolemaic, 664 BCE–30 CE
+    Holding: Minneapolis Institute of Art
+    3D scan: "Goddess Isis, c. 664 BCE - 30 CE" by Minneapolis Institute of Art (artsmia) on Sketchfab
+    License: CC0 Public Domain (CC0 1.0)
+    Source: https://sketchfab.com/3d-models/goddess-isis-c-664-bce-30-ce-8cd1f63c87a143c7b6c8cda8cf6b644f
+    Shipped as: models/isis.glb (12000 triangles, decimated + re-textured for web)
+
+25. Torso of a male figure — Italy, Renaissance, 16th c.
+    Holding: The Hunt Museum, Limerick
+    3D scan: "Statue of Male Figure" by The Hunt Museum (TheHuntMuseum) on Sketchfab
+    License: CC0 Public Domain (CC0 1.0)
+    Source: https://sketchfab.com/3d-models/statue-of-male-figure-c6b163d1b94d4e5595ee930de8de75fa
+    Shipped as: models/male-torso.glb (12000 triangles, decimated + re-textured for web)
+
+26. Wolf with deer leg — Japan — Tomotada, mid-19th c.
+    Holding: Minneapolis Institute of Art
+    3D scan: "Wolf netsuke" by Minneapolis Institute of Art (artsmia) on Sketchfab
+    License: CC0 Public Domain (CC0 1.0)
+    Source: https://sketchfab.com/3d-models/wolf-netsuke-9eae8ee8f985439584aa063e5fe33f87
+    Shipped as: models/wolf-netsuke.glb (10000 triangles, decimated + re-textured for web)
+
+27. Green-glazed pottery jar — Medieval, 
+    Holding: The Hunt Museum, Limerick
+    3D scan: "Pottery Jar" by The Hunt Museum (TheHuntMuseum) on Sketchfab
+    License: CC0 Public Domain (CC0 1.0)
+    Source: https://sketchfab.com/3d-models/pottery-jar-0576d43d28924c948ed3bbae02e4e0cb
+    Shipped as: models/green-jar.glb (9953 triangles, decimated + re-textured for web)
+
+28. Bust of Tranquillina — Roman, Villa of Chiragan, 241–244 CE
+    Holding: Musée Saint-Raymond, Toulouse
+    3D scan: "Buste de Tranquillina" by Musée Saint-Raymond (museesaintraymond) on Sketchfab
+    License: CC0 Public Domain (CC0 1.0)
+    Source: https://sketchfab.com/3d-models/buste-de-tranquillina-99885917df7f4008ad8a7eedbf52041d
+    Shipped as: models/tranquillina.glb (15999 triangles, decimated + re-textured for web)
+
+29. Hound of Alcibiades — England, after the antique, 19th c.
+    Holding: Ascott House (field scan)
+    3D scan: "The hound of Alcibiades" by Daniel Pett (danielpett) on Sketchfab
+    License: CC0 Public Domain (CC0 1.0)
+    Source: https://sketchfab.com/3d-models/the-hound-of-alcibiades-21cb14e2560048d1be5a26f2cfda7800
+    Shipped as: models/hound.glb (22364 triangles, decimated + re-textured for web)
+
+30. Venus de Milo, plaster cast — after Hellenistic Greek original, cast 19th c.
+    Holding: SMK — National Gallery of Denmark
+    3D scan: "Venus de Milo #StatuesTexturingChallenge [SMK]" by SMK — National Gallery of Denmark (smkmuseum) on Sketchfab
+    License: CC0 Public Domain (CC0 1.0)
+    Source: https://sketchfab.com/3d-models/venus-de-milo-statuestexturingchallenge-smk-2983d92ac4e744f485492580ca7629f2
+    Shipped as: models/venus-cast.glb (14000 triangles, decimated + re-textured for web)
+
+Environment light: "Studio Small 08" HDRI by Poly Haven (polyhaven.com), CC0 1.0, downsampled to 256×128.
+Fonts: Instrument Serif, Archivo, IBM Plex Mono — SIL Open Font License 1.1.
+Rendering: three.js r170 (MIT), meshoptimizer decoder (MIT).

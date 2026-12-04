@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>shan — kintsugi atelier</title>
+<meta name="theme-color" content="#0c0b0a">
+<link rel="preload" href="fonts/instrument-serif-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="model/bust.glb" as="fetch" crossorigin>
+<style>
+@font-face{font-family:'Instrument Serif';src:url(fonts/instrument-serif-normal.woff2) format('woff2');font-style:normal;font-display:swap}
+@font-face{font-family:'Instrument Serif';src:url(fonts/instrument-serif-italic.woff2) format('woff2');font-style:italic;font-display:swap}
+@font-face{font-family:'Archivo';src:url(fonts/archivo-latin.woff2) format('woff2');font-weight:100 900;font-display:swap}
+:root{--ink:#0c0b0a;--bone:#ece6dc;--dim:rgba(236,230,220,.56);--gold:#cfa75a}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--ink)}
+body{color:var(--bone);font-family:'Archivo',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+
+.hero{position:relative;height:100vh;height:100svh;overflow:hidden;background:var(--ink);cursor:none}
+.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:translateZ(0);pointer-events:none;user-select:none}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 1.6s ease}
+#gl.ready{opacity:1}
+.scrim{position:absolute;inset:0;pointer-events:none;background:
+  radial-gradient(120% 90% at 50% 45%,transparent 40%,rgba(8,7,6,.7) 100%),
+  linear-gradient(180deg,rgba(8,7,6,.55) 0%,rgba(8,7,6,0) 30%,rgba(8,7,6,0) 62%,rgba(8,7,6,.75) 100%)}
+.hero.lit 
+.content{position:relative;z-index:3;height:100%;display:grid;grid-template-rows:auto 1fr auto;padding:40px 56px 36px;pointer-events:none}
+.top{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;font-weight:500;letter-spacing:.08em;text-transform:uppercase}
+.top .l{display:flex;gap:26px;align-items:baseline}
+.top .mark{font-family:'Instrument Serif',serif;font-style:italic;font-size:24px;letter-spacing:0;text-transform:none;font-weight:400}
+.top .r{display:flex;gap:10px;color:var(--dim)}
+.pill{border:1px solid rgba(236,230,220,.5);border-radius:999px;padding:4px 16px;font-size:12px;letter-spacing:.14em}
+
+.mid{position:relative}
+h1{position:absolute;left:0;top:7vh;margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(56px,8.4vw,132px);line-height:.92;letter-spacing:-.015em}
+h1 em{font-style:italic;color:var(--gold)}
+
+.bottom{display:grid;grid-template-columns:1fr minmax(0,410px);gap:48px;align-items:end}
+.caption{font-size:12px;letter-spacing:.08em;line-height:1.7;color:var(--dim);text-transform:uppercase}
+.caption b{display:block;font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;font-size:22px;letter-spacing:0;text-transform:none;color:var(--bone)}
+.bottom p{margin:0;font-size:14.5px;line-height:1.65;text-align:justify;color:rgba(236,230,220,.86);text-shadow:0 1px 14px rgba(8,7,6,.9),0 0 2px rgba(8,7,6,.6)}
+.meta{margin-top:18px;display:flex;justify-content:space-between;gap:16px;white-space:nowrap;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+
+.loader{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;font-family:'Instrument Serif',serif;font-style:italic;font-size:15px;color:var(--dim);transition:opacity .8s}
+.loader.done{opacity:0}
+
+@media (max-width:760px){
+  .hero{cursor:auto}
+  .content{padding:20px 20px calc(22px + env(safe-area-inset-bottom))}
+  .top{font-size:11px;flex-wrap:wrap;row-gap:10px}
+  .top .r{display:none}
+  .pill{font-size:10.5px;padding:3px 12px}
+  h1{top:3vh;font-size:clamp(50px,14.5vw,72px)}
+      .scrim{background:radial-gradient(120% 90% at 50% 45%,transparent 40%,rgba(8,7,6,.7) 100%),linear-gradient(180deg,rgba(8,7,6,.5) 0%,rgba(8,7,6,0) 26%,rgba(8,7,6,0) 52%,rgba(8,7,6,.92) 74%)}
+  .bottom{grid-template-columns:1fr;gap:14px}
+  .bottom p{font-size:13px;line-height:1.6}
+  .caption b{font-size:19px}
+}
+</style>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/":"./vendor/addons/"}}</script>
+</head>
+<body>
+<section class="hero" id="hero">
+  <img class="bg" src="img/lacquer.webp" alt="" draggable="false">
+  <canvas id="gl"></canvas>
+  <div class="scrim"></div>
+  <div class="loader" id="loader">mending…</div>
+
+  <div class="content">
+    <header class="top">
+      <div class="l"><span class="mark">shan</span><span>kintsugi atelier</span></div>
+      <div class="c"><span class="pill">Nº 07 / 12</span></div>
+      <div class="r"><span>plaster</span><span>·</span><span>urushi</span><span>·</span><span>24k leaf</span></div>
+    </header>
+
+    <div class="mid">
+      <h1>what breaks,<br><em>turns gold.</em></h1>
+    </div>
+
+    <div class="bottom">
+      <div class="caption"><b>bust of a young woman</b>plaster cast · c. 1900<br>repaired 2026 · object 07</div>
+      <div>
+        <p>we take in what has fallen — plaster, porcelain, lacquer — and join it back with urushi and gold. the fracture is not hidden but traced, so the object carries its whole history in plain sight. every seam is laid by hand, then left to cure in the dark for weeks.</p>
+        <div class="meta"><span>repair by appointment</span><span>( look closer )</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
